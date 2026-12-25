@@ -10,10 +10,6 @@ import {
   CupSoda,
   Croissant,
   Check,
-  GitBranch,
-  FileCheck2,
-  Mail,
-  ArrowRight,
 } from "lucide-react";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
@@ -450,95 +446,6 @@ export function Workspace({
             <WorkflowDetail product={product} />
           </>
         )}
-      </div>
-    </div>
-  );
-}
-export function TechnologyArt({ id }: { id: string }) {
-  if (id === "ai")
-    return (
-      <svg
-        className="networkArt"
-        viewBox="0 0 520 340"
-        role="img"
-        aria-label="Signals converging into a connected network"
-      >
-        <defs>
-          <linearGradient id="signal">
-            <stop stopColor="#5bf3c8" />
-            <stop offset=".52" stopColor="#668afa" />
-            <stop offset="1" stopColor="#c09cff" />
-          </linearGradient>
-        </defs>
-        {Array.from({ length: 37 }, (_, i) => {
-          const y = 26 + i * 8,
-            end = 170 + Math.round(134 * Math.sin(i * 0.68));
-          return (
-            <g key={i} stroke="url(#signal)" fill="none">
-              <path
-                d={
-                  "M24 " +
-                  y +
-                  " C180 " +
-                  y +
-                  " 150 " +
-                  (315 - y) +
-                  " 260 170 S400 " +
-                  end +
-                  " 496 " +
-                  end
-                }
-                opacity=".57"
-              />
-              <circle cx="24" cy={y} r="2" fill="#5bf3c8" />
-              <circle cx="496" cy={end} r="2" fill="#bda8ff" />
-            </g>
-          );
-        })}
-        <circle cx="260" cy="170" r="38" fill="#10142b" stroke="#809aff" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="260"
-            cy="170"
-            rx="32"
-            ry="13"
-            fill="none"
-            stroke="#8ab9ff"
-            opacity=".67"
-            transform={"rotate(" + i * 15 + " 260 170)"}
-          />
-        ))}
-        <circle cx="260" cy="170" r="6" fill="#66efca" />
-      </svg>
-    );
-  if (id === "automation")
-    return (
-      <div className="workflow">
-        {(
-          [
-            [Mail, "Enquiry"],
-            [GitBranch, "Review"],
-            [FileCheck2, "Follow-up"],
-          ] as const
-        ).map(([Icon, n], i) => (
-          <div key={n}>
-            {i > 0 && <ArrowRight />}
-            <Icon />
-            {n}
-          </div>
-        ))}
-      </div>
-    );
-  return (
-    <div className="analytics">
-      <span>Sample revenue · Jan–Jun · AED</span>
-      <div>
-        {income.map((v, i) => (
-          <span key={i} style={{ height: v * 0.62 + "%" }}>
-            {v}k
-          </span>
-        ))}
       </div>
     </div>
   );

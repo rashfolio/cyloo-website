@@ -281,7 +281,6 @@ em {
 }
 .catalog,
 .editorial,
-.techgrid,
 .applications,
 .story,
 .partner {
@@ -348,23 +347,6 @@ em {
 .night {
   background: #08090c;
   color: var(--text);
-}
-.techgrid article {
-  grid-column: span 5;
-  background: var(--soft);
-  padding: 28px 28px 0;
-  border-radius: 18px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.techgrid article:first-child {
-  grid-column: span 7;
-  grid-row: span 2;
-  justify-content: center;
-}
-.techgrid article p {
-  margin: 10px 0 24px;
 }
 .capabilities {
   display: flex;
@@ -511,9 +493,6 @@ footer a {
   .links {
     gap: 20px;
   }
-  .techgrid article {
-    padding: 20px 20px 0;
-  }
   .footgrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -567,8 +546,7 @@ footer a {
   }
   .editorial,
   .story,
-  .partner,
-  .techgrid {
+  .partner {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -711,65 +689,10 @@ h2 {
   min-height: 260px;
   display: grid;
 }
-.networkArt {
-  width: 100%;
-  margin: auto;
-  background: radial-gradient(ellipse, #3244b644, transparent 68%);
-}
-.workflow,
-.analytics {
-  margin: auto 0 26px;
-  padding: 22px 0;
-  font-size: 14px;
-}
-.workflow {
-  display: flex;
-  justify-content: space-around;
-  background: radial-gradient(ellipse, #344b9855, transparent);
-}
-.workflow > div {
-  position: relative;
-  text-align: center;
-  width: 33%;
-}
-.workflow svg {
-  margin: 0 auto 10px;
-  color: #86ddc2;
-}
-.workflow svg:first-child:not(:last-of-type) {
-  position: absolute;
-  left: -10%;
-  top: 20%;
-  color: #abbcff;
-  animation: signal 2s ease 2;
-}
 @keyframes signal {
   50% {
     translate: 5px;
   }
-}
-.analytics {
-  padding: 0;
-}
-.analytics > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  height: 116px;
-  border-bottom: 1px solid #38435e;
-}
-.analytics > div span {
-  width: 13%;
-  font-size: 12px;
-  text-align: center;
-  background: linear-gradient(#516ad1, #3342a1);
-  color: white;
-  line-height: 1;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  padding-bottom: 6px;
-  border-radius: 5px 5px 0 0;
 }
 .pathPanel {
   padding: clamp(24px, 5vw, 72px);
@@ -1166,10 +1089,6 @@ details[open] summary svg {
   }
 }
 @supports (animation-timeline: view()) {
-  .workflow svg:first-child:not(:last-of-type) {
-    animation-timeline: view();
-    animation-range: entry 0% cover 55%;
-  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   details:not(:focus-within)::details-content {

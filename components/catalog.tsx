@@ -1,6 +1,6 @@
 import { Horizon } from "./geometry";
 import type { Product } from "@/lib/products";
-import { TechnologyArt } from "./visuals";
+import { TechnologyArchitecture } from "./technology-architecture";
 import { Enquiry } from "./interactions";
 import Link from "next/link";
 import {
@@ -21,7 +21,7 @@ export function SectionHeading({
   description,
 }: {
   label?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
 }) {
   return (
@@ -152,34 +152,16 @@ export function TechnologyBentoGrid() {
     <section id="technology" className="night section">
       <div className="wrap">
         <SectionHeading
-          label="02 / Technology"
-          title="Intelligence at the core of everything we build."
+          label="THE TECHNOLOGY BEHIND CYLOO"
+          title={
+            <>
+              Everything connected.
+              <br /> Intelligence at the centre.
+            </>
+          }
+          description="One connected architecture bringing communication, artificial intelligence, automation and business applications together."
         />
-        <div className="techgrid">
-          {[
-            [
-              "ai",
-              "Artificial intelligence",
-              "Bring intelligence closer to everyday business decisions.",
-            ],
-            [
-              "automation",
-              "Business automation",
-              "Connect workflows and simplify repetitive work.",
-            ],
-            [
-              "analytics",
-              "Business intelligence",
-              "Turn business information into meaningful insights.",
-            ],
-          ].map(([id, name, text]) => (
-            <article id={id} key={id}>
-              <h3>{name}</h3>
-              <p>{text}</p>
-              <TechnologyArt id={id} />
-            </article>
-          ))}
-        </div>
+        <TechnologyArchitecture />
         <div className="capabilities">
           {(
             [
