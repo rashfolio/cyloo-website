@@ -21,95 +21,73 @@ export const groups = [
     side: "top",
     title: "AI Intelligence",
     nodes: [
-      ["AI Models", Sparkles, "Interpret the request and suggest a next step."],
-      [
-        "Intelligent Agents",
-        Network,
-        "Coordinate a response using the available business context.",
-      ],
-      [
-        "Business Context",
-        Database,
-        "Bring relevant account history into the conversation.",
-      ],
+      ["AI Models", Sparkles],
+      ["Intelligent Agents", Network],
+      ["Business Context", Database],
     ],
   },
   {
     side: "left",
     title: "Omnichannel",
     nodes: [
-      [
-        "WhatsApp",
-        MessageCircle,
-        "Receive a customer question about an order.",
-      ],
-      ["Email", Mail, "Receive a purchase request from a customer."],
-      [
-        "Live Chat",
-        MessagesSquare,
-        "Bring a support question into the workspace.",
-      ],
-      ["Social Media", Share2, "Route a product enquiry to the right team."],
+      ["WhatsApp", MessageCircle],
+      ["Email", Mail],
+      ["Live Chat", MessagesSquare],
+      ["Social Media", Share2],
     ],
   },
   {
     side: "right",
     title: "Connectivity",
     nodes: [
-      [
-        "API Providers",
-        Braces,
-        "Receive a stock update from an external service.",
-      ],
-      ["Integrations", Plug, "Match incoming data to a business record."],
-      ["Webhooks", Webhook, "Notify a workflow when an order changes."],
-      [
-        "Cloud Services",
-        Cloud,
-        "Supply shared information to a connected application.",
-      ],
+      ["API Providers", Braces],
+      ["Integrations", Plug],
+      ["Webhooks", Webhook],
+      ["Cloud Services", Cloud],
     ],
   },
   {
     side: "bottom",
     title: "Business Applications",
     nodes: [
-      ["Automation", Workflow, "Check the request against a purchasing rule."],
-      [
-        "Intelligent Bots",
-        Bot,
-        "Prepare a reply for the support team to review.",
-      ],
-      ["CRM", UsersRound, "Attach the update to the customer record."],
-      ["ERP", Layers, "Record the approved order in operations."],
-      [
-        "Analytics",
-        ChartNoAxesCombined,
-        "Show how the order changes the sales summary.",
-      ],
+      ["Automation", Workflow],
+      ["Intelligent Bots", Bot],
+      ["CRM", UsersRound],
+      ["ERP", Layers],
+      ["Analytics", ChartNoAxesCombined],
     ],
   },
 ] as const;
 export type NodeName = (typeof groups)[number]["nodes"][number][0];
-export const flows: { title: string; steps: NodeName[] }[] = [
-  {
-    title: "Intelligent Customer Communication",
-    steps: ["WhatsApp", "AI Models", "Intelligent Bots", "CRM"],
-  },
-  {
-    title: "Automated Business Operations",
-    steps: ["Email", "Automation", "ERP", "Analytics"],
-  },
-  {
-    title: "Connected Business Infrastructure",
-    steps: ["API Providers", "Integrations", "Business Context", "CRM"],
-  },
+// Each intermediate stop receives a signal and returns it to the core.
+const workflows: NodeName[][] = [
+  [
+    "WhatsApp",
+    "AI Models",
+    "Business Context",
+    "Intelligent Agents",
+    "CRM",
+    "WhatsApp",
+  ],
+  ["Email", "Intelligent Agents", "Automation", "ERP", "Analytics"],
+  ["API Providers", "Integrations", "Webhooks", "Cloud Services", "ERP"],
+  ["Live Chat", "AI Models", "Intelligent Bots", "CRM", "Live Chat"],
 ];
+export const legs = workflows.flatMap((flow, workflow) =>
+  flow.flatMap((name, i) => {
+    const last = i === flow.length - 1;
+    const leg = { name, workflow, related: flow[i - 1] };
+    return [
+      ...(i > 0 ? [{ ...leg, incoming: false, last }] : []),
+      ...(!last ? [{ ...leg, incoming: true, last: false }] : []),
+    ];
+  }),
+);
 export const nodes = groups.flatMap((g) =>
-  g.nodes.map(([name, Icon, description], i) => ({
+  g.nodes.map(([name, Icon], i) => ({
     name,
     Icon,
-    description,
+
     side: g.side,
     index: i - (g.nodes.length - 1) / 2,
   })),
