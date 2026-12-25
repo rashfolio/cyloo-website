@@ -1,3 +1,4 @@
+import { Horizon } from "./geometry";
 import type { Product } from "@/lib/products";
 import { TechnologyArt } from "./visuals";
 import { Enquiry } from "./interactions";
@@ -47,14 +48,17 @@ export function Hero({
   background?: string;
 }) {
   return (
-    <section className="hero">
+    <section className="hero" data-product={product}>
       <AtmosphericBackdrop variant={background} />
+      <Horizon />
       <div className="wrap">
         <div className="heroCopy">
           <div className="eyebrow">{label}</div>
           <h1>{title}</h1>
-          <p>{description}</p>
-          <div className="actions">{children}</div>
+          <div className="introActions">
+            <p>{description}</p>
+            <div className="actions">{children}</div>
+          </div>
         </div>
         <ProductShowcase
           product={product}
@@ -198,7 +202,7 @@ export function TechnologyBentoGrid() {
 export function ConversionSection({ product }: { product?: Product }) {
   return (
     <section className="section contact" id="contact">
-      <AtmosphericBackdrop variant="horizon" />
+      <Horizon compact />
       <div className="wrap">
         <SectionHeading
           label="05 / Connect"

@@ -1,5 +1,8 @@
 import {
   LayoutGrid,
+  BriefcaseBusiness,
+  CircleCheck,
+  CalendarCheck,
   Users,
   Layers,
   ReceiptText,
@@ -95,6 +98,33 @@ function RevenueChart({ bars = false }: { bars?: boolean }) {
     </div>
   );
 }
+function SalesActivity() {
+  return (
+    <div className="salesActivity">
+      <b>Sales activity</b>
+      <strong>AED {pipelineTotal},000</strong>
+      <span>6 open opportunities</span>
+      <div className="stageTrack">
+        <i />
+        <i />
+        <i />
+      </div>
+      {["New leads", "Proposals", "Negotiations"].map((stage, i) => (
+        <div key={stage} className="share">
+          {stage}
+          <b>{stageTotals[i]}k</b>
+        </div>
+      ))}
+      <div className="nextCall">
+        <CalendarCheck />
+        <div>
+          <b>Vista Works</b>
+          <span>Proposal review · 25 Jun</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 function Finance({ erp = false }: { erp?: boolean }) {
   return (
     <>
@@ -128,24 +158,25 @@ function Finance({ erp = false }: { erp?: boolean }) {
           </div>
           <RevenueChart bars={erp} />
         </div>
-        <div>
-          <b>{erp ? "June expenses" : "Revenue by channel"}</b>
-          <div className="donut">
-            <b>
-              {erp ? "76k" : "128k"}
-              <small>AED</small>
-            </b>
-          </div>
-          {(erp
-            ? ["Purchases", "Payroll", "Other"]
-            : ["Direct", "Retail", "Partners"]
-          ).map((n, i) => (
-            <div className="share" key={n}>
-              {n}
-              <b>{[50, 30, 20][i]}%</b>
+        {!erp ? (
+          <SalesActivity />
+        ) : (
+          <div>
+            <b>June expenses</b>
+            <div className="donut">
+              <b>
+                76k
+                <small>AED</small>
+              </b>
             </div>
-          ))}
-        </div>
+            {["Purchases", "Payroll", "Other"].map((n, i) => (
+              <div className="share" key={n}>
+                {n}
+                <b>{[50, 30, 20][i]}%</b>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <div className="ledger">
         <b>{erp ? "Purchase orders" : "Recent invoices"}</b>
@@ -167,6 +198,13 @@ const deals = [
   ["Vista Works", "Saha Design"],
   ["Northline", "Bay Atelier"],
 ];
+function dealAmount(stage: number, index: number) {
+  return 12 + stage * 4 + index * 2;
+}
+const stageTotals = deals.map((names, stage) =>
+  names.reduce((total, _, index) => total + dealAmount(stage, index), 0),
+);
+const pipelineTotal = stageTotals.reduce((sum, value) => sum + value, 0);
 function PipelineBoard() {
   return (
     <div className="pipeline">
@@ -177,7 +215,7 @@ function PipelineBoard() {
             <div key={name}>
               <span className="avatar">{name[0]}</span>
               <b>{name}</b>
-              <strong>AED {12 + i * 4 + j * 2},000</strong>
+              <strong>AED {dealAmount(i, j)},000</strong>
               <span>
                 <Clock3 />
                 {j ? " Call" : " Review"} · {24 + i + j} Jun
@@ -311,6 +349,73 @@ const activity: Record<string, string[]> = {
     "Plan follow-ups",
   ],
 };
+function StoryFocus({ product }: { product: string }) {
+  if (product === "pipeline")
+    return (
+      <div className="profile">
+        <span className="initials">PP</span>
+        <div>
+          <b>Palm &amp; Pine</b>
+          <span>New lead · Discovery call</span>
+        </div>
+        <strong>AED 12,000</strong>
+      </div>
+    );
+  if (product === "operations")
+    return (
+      <div className="profile">
+        <BriefcaseBusiness />
+        <div>
+          <b>PO-1048</b>
+          <span>Purchasing · 28 June</span>
+        </div>
+        <strong>AED 8,200</strong>
+      </div>
+    );
+  return (
+    <div className="profile">
+      <CircleCheck />
+      <div>
+        <b>Pipeline review</b>
+        <span>6 open opportunities</span>
+      </div>
+      <strong>AED {pipelineTotal},000</strong>
+    </div>
+  );
+}
+function WorkflowDetail({ product }: { product: string }) {
+  if (product === "operations")
+    return (
+      <div className="purchaseSteps">
+        {activity.operations.slice(1).map((step, i) => (
+          <div key={step}>
+            <span>{[24, 26, 28][i]} Jun</span>
+            <Check />
+            <b>{step}</b>
+          </div>
+        ))}
+      </div>
+    );
+  if (product === "intelligence")
+    return (
+      <div className="opportunities">
+        {stageTotals.map((value, i) => (
+          <div key={i}>
+            <span>{["New leads", "Proposals", "Negotiations"][i]}</span>
+            <i
+              style={{ width: (value / Math.max(...stageTotals)) * 100 + "%" }}
+            />
+            <b>{value}k</b>
+          </div>
+        ))}
+        <div className="nextCall">
+          <CalendarCheck />
+          Next review · Vista Works
+        </div>
+      </div>
+    );
+  return <Timeline data={activity[product] || activity.intelligence} />;
+}
 function Timeline({ data }: { data: string[] }) {
   return (
     <div className="timeline">
@@ -403,7 +508,12 @@ export function Workspace({
         ) : product === "pos" ? (
           <Checkout />
         ) : (
-          <Timeline data={activity[product] || activity.intelligence} />
+          <>
+            {["pipeline", "operations", "intelligence"].includes(product) && (
+              <StoryFocus product={product} />
+            )}
+            <WorkflowDetail product={product} />
+          </>
         )}
       </div>
     </div>
@@ -451,7 +561,20 @@ export function TechnologyArt({ id }: { id: string }) {
           );
         })}
         <circle cx="260" cy="170" r="38" fill="#10142b" stroke="#809aff" />
-        <circle cx="260" cy="170" r="15" fill="#a5bcff" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <ellipse
+            key={i}
+            cx="260"
+            cy="170"
+            rx="32"
+            ry="13"
+            fill="none"
+            stroke="#8ab9ff"
+            opacity=".67"
+            transform={"rotate(" + i * 15 + " 260 170)"}
+          />
+        ))}
+        <circle cx="260" cy="170" r="6" fill="#66efca" />
       </svg>
     );
   if (id === "automation")

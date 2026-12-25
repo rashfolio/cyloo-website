@@ -4,7 +4,21 @@ import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, Sun, Moon, X } from "lucide-react";
 import { Button } from "./ui/button";
+import {
+  Users,
+  Layers,
+  ReceiptText,
+  Building2,
+  ShoppingBag,
+} from "lucide-react";
 import { products } from "@/lib/products";
+const productIcons: Record<string, typeof Users> = {
+  crm: Users,
+  erp: Layers,
+  "e-invoicing": ReceiptText,
+  property: Building2,
+  pos: ShoppingBag,
+};
 function Logo() {
   return <span className="logo" role="img" aria-label="Cyloo" />;
 }
@@ -65,19 +79,23 @@ export function Header() {
               Products <ChevronDown size={14} />
             </summary>
             <div>
-              {products.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={"/products/" + p.slug}
-                  onClick={(e) => {
-                    e.currentTarget.closest("details")!.open = false;
-                    setOpen(false);
-                  }}
-                >
-                  {p.name}
-                  <span>{p.summary}</span>
-                </Link>
-              ))}
+              {products.map((p) => {
+                const Icon = productIcons[p.slug];
+                return (
+                  <Link
+                    key={p.slug}
+                    href={"/products/" + p.slug}
+                    onClick={(e) => {
+                      e.currentTarget.closest("details")!.open = false;
+                      setOpen(false);
+                    }}
+                  >
+                    <Icon aria-hidden="true" />
+                    <b>{p.name}</b>
+                    <span>{p.summary}</span>
+                  </Link>
+                );
+              })}
             </div>
           </details>
           {[
@@ -189,6 +207,17 @@ export function Footer() {
     <footer>
       <div className="wrap">
         <div className="footgrid">
+          <div className="footerIdentity">
+            <Link href="/" aria-label="Cyloo home">
+              <Logo />
+            </Link>
+            <p>
+              Connected intelligence.
+              <br />
+              Smarter business.
+            </p>
+            <a href="mailto:hello@cyloo.ai">hello@cyloo.ai</a>
+          </div>
           {Object.entries(groups).map(([title, links]) => (
             <div key={title}>
               <h2>{title}</h2>
@@ -201,7 +230,6 @@ export function Footer() {
           ))}
         </div>
         <div className="footbottom">
-          <Logo />
           <span>In strategic collaboration with Starline Group.</span>
           <span>Dubai, United Arab Emirates</span>
           <span>© {new Date().getFullYear()} Cyloo. All rights reserved.</span>

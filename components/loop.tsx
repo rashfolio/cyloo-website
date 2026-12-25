@@ -1,25 +1,33 @@
 "use client";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const phases = ["Learn", "Think", "Act", "Evolve"];
 const tau = Math.PI * 2;
 // Each strand winds around a tilted, undulating ring.
-const strands = Array.from({ length: 72 }, (_, i) => {
-  const a = (tau * i) / 72;
-  return (
-    Array.from({ length: 121 }, (_, j) => {
-      const t = (tau * j) / 120,
-        b = a + 3 * t;
-      const r = 191 + 32 * Math.sin(3 * t + 0.8) + 64 * Math.cos(b);
-      const x = r * Math.cos(t),
-        y = 0.79 * r * Math.sin(t) + 54 * Math.sin(b) + 33 * Math.cos(2 * t);
-      return (j ? "L" : "M") + Math.round(320 + x) + " " + Math.round(320 + y);
-    }).join("") + "Z"
-  );
-});
+function mesh(stage: number) {
+  return Array.from({ length: 72 }, (_, i) => {
+    const a = (tau * i) / 72;
+    return (
+      Array.from({ length: 121 }, (_, j) => {
+        const t = (tau * j) / 120,
+          b = a + 3 * t + stage * 0.55 * Math.cos(2 * t);
+        const r =
+          191 +
+          (32 - stage * 3) * Math.sin(3 * t + 0.8 + stage * 0.45) +
+          (64 + stage * 6 * Math.cos(t * 2)) * Math.cos(b);
+        const x = r * Math.cos(t),
+          y = 0.79 * r * Math.sin(t) + 54 * Math.sin(b) + 33 * Math.cos(2 * t);
+        return (
+          (j ? "L" : "M") + Math.round(320 + x) + " " + Math.round(320 + y)
+        );
+      }).join("") + "Z"
+    );
+  });
+}
 export function Loop() {
   const [step, set] = useState(0);
+  const strands = useMemo(() => mesh(step), [step]);
   return (
     <div className="art">
       <svg
@@ -35,9 +43,16 @@ export function Loop() {
             <stop offset="1" stopColor="#785aff" />
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#blue)" strokeWidth="1.8" opacity=".85">
+        <g
+          key={step}
+          className={"phase phase-" + step}
+          fill="none"
+          stroke="url(#blue)"
+          strokeWidth="1.45"
+          opacity=".85"
+        >
           {strands.map((d, i) => (
-            <path key={i} d={d} />
+            <path key={i} d={d} pathLength={100} />
           ))}
         </g>
       </svg>
@@ -56,9 +71,9 @@ export function Loop() {
         {
           [
             "Understand information and context.",
-            "Transform information into understanding.",
+            "Interpret information and identify meaning.",
             "Turn understanding into purposeful action.",
-            "Continuously improve through experience.",
+            "Improve through continuous feedback.",
           ][step]
         }
       </p>

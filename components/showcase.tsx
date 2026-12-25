@@ -104,7 +104,10 @@ export function ProductShowcase({
         ? "4/3"
         : "16/10");
   return (
-    <figure className={"showcase " + variant + (device ? " device" : "")}>
+    <figure
+      data-product={product}
+      className={"showcase " + variant + (device ? " device" : "")}
+    >
       {backgroundVariant && <AtmosphericBackdrop variant={backgroundVariant} />}
       {variant === "layered" && (
         <ApplicationWindow

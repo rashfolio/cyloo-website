@@ -49,10 +49,14 @@ function StrategicCollaboration() {
   return (
     <section className="wrap partner section" id="collaboration">
       <SectionHeading
-        label="Cyloo × Starline Group"
+        label="Strategic collaboration"
         title="Built on innovation. Strengthened by experience."
       />
       <div>
+        <div className="lockup">
+          <span className="logo" role="img" aria-label="Cyloo" />
+          <span aria-hidden="true">×</span>Starline Group
+        </div>
         <p>
           Our strategic collaboration brings together Starline Group’s industry
           experience dating back to 2005 and Cyloo’s focus on software and
@@ -111,7 +115,6 @@ export default function Home() {
               description="Follow a purchase from the first stock review to delivery, keeping resources and finance in view."
               product="operations"
               href="/products/erp"
-              reverse
               background="violet"
             />
             <EditorialFeature

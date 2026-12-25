@@ -11,19 +11,47 @@ export function Stories({ children }: { children: React.ReactNode[] }) {
   const [active, set] = useState(0);
   return (
     <div className="stories">
-      <div className="switcher" role="group" aria-label="Business workflows">
+      <div className="switcher" role="tablist" aria-label="Business workflows">
         {names.map((name, index) => (
           <button
             key={name}
-            aria-pressed={active === index}
+            role="tab"
+            aria-selected={active === index}
+            aria-controls={"story-" + index}
+            id={"workflow-" + index}
+            tabIndex={active === index ? 0 : -1}
+            onKeyDown={(e) => {
+              const target = {
+                ArrowRight: (index + 1) % names.length,
+                ArrowLeft: (index + names.length - 1) % names.length,
+                Home: 0,
+                End: names.length - 1,
+              }[e.key];
+              if (target === undefined) return;
+              e.preventDefault();
+              set(target);
+              document.getElementById("workflow-" + target)?.focus();
+            }}
             onClick={() => set(index)}
           >
             {name}
           </button>
         ))}
       </div>
-      <div key={active} aria-live="polite">
-        {children[active]}
+      <div className="panels">
+        {children.map((child, index) => (
+          <div
+            key={index}
+            role="tabpanel"
+            tabIndex={index === active ? 0 : -1}
+            id={"story-" + index}
+            aria-labelledby={"workflow-" + index}
+            inert={active !== index}
+            aria-hidden={active !== index}
+          >
+            {child}
+          </div>
+        ))}
       </div>
     </div>
   );

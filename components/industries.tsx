@@ -1,4 +1,5 @@
 "use client";
+import { IndustryDrawing } from "./geometry";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -66,10 +67,11 @@ function IndustryPath({ index }: { index: number }) {
   const [title, ...steps] = paths[index];
   return (
     <div className="pathPanel">
+      <IndustryDrawing index={index} />
       <span>Example workflow</span>
       <strong>{title}</strong>
       {steps.map((step, i) => (
-        <div key={step}>
+        <div className="pathStep" key={step}>
           <span>0{i + 1}</span>
           {step}
           <ArrowRight size={16} />

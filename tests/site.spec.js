@@ -40,7 +40,7 @@ for (const width of [375, 768, 1440]) {
 }
 
 for (const width of [
-  320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920, 2560,
+  320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1536, 1920, 2560,
 ]) {
   test("Theme and layout " + width, async ({ page }) => {
     test.setTimeout(90000);
@@ -103,14 +103,14 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Business operations" }).click();
-  await expect(page.locator(".stories")).toContainText(
-    "Clarity across every operation.",
-  );
-  await page.getByRole("button", { name: "Connected intelligence" }).click();
-  await expect(page.locator(".stories")).toContainText(
-    "Intelligence where it matters.",
-  );
+  await page.getByRole("tab", { name: "Business operations" }).click();
+  await expect(
+    page.locator(".stories [aria-hidden=false][role=tabpanel]"),
+  ).toContainText("Clarity across every operation.");
+  await page.getByRole("tab", { name: "Connected intelligence" }).click();
+  await expect(
+    page.locator(".stories [aria-hidden=false][role=tabpanel]"),
+  ).toContainText("Intelligence where it matters.");
   for (const button of await page.locator(".industryRow button").all()) {
     await button.click();
     await expect(page.locator("#context h3")).toHaveText(
@@ -142,4 +142,30 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
   );
   expect((await page.goto("/missing-page"))?.status()).toBe(404);
   await expect(page.getByText("Page not found")).toBeVisible();
+});
+test("Keyboard workflows retain focus and panel height", async ({ page }) => {
+  await page.goto("/");
+  const tabs = page.getByRole("tab");
+  await tabs.first().focus();
+  const h = await page.locator(".panels").evaluate((el) => el.clientHeight);
+  for (const [key, i] of [
+    ["ArrowLeft", 2],
+    ["Home", 0],
+    ["ArrowRight", 1],
+    ["End", 2],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(tabs.nth(i)).toBeFocused();
+    await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+    expect(
+      await page.locator(".panels").evaluate((el) => el.clientHeight),
+    ).toBe(h);
+  }
+  await page.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("nav a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("summary")).toBeFocused();
 });
