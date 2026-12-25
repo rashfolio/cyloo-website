@@ -1,4 +1,10 @@
 # Cyloo website
-Initial website implementation. Next.js, React JSX, Tailwind CSS, Radix/CVA shadcn-style button, Framer Motion.
 
-Run `npm install` and `npm run dev`. For production run `npm run build` and `npm start`. Configure public demo URLs using `.env.example`. Until configured, demo CTAs request a demo by email. Brand wordmark and product visuals are placeholders pending official asset integration. Verify legal and product claims before deployment. Build and visual QA pending.
+Use Node.js 22 or newer and npm. Run `npm ci` then `npm run dev`.
+For production use `npm run lint`, `npm run build`, then `npm test` with Google Chrome installed. Playwright starts the production server on port 3187. Run `npm start` for normal hosting.
+
+## Content and launch
+
+Product data lives in `lib/products.js`. Copy `.env.example` to `.env.local` and enter approved public HTTPS demo URLs before building. Empty or invalid values keep the sales email fallback. The tests check CTA targets without opening third-party demos.
+
+The existing text wordmark and workflow overviews await official logo files and product captures. The homepage illustration depicts the Cognitive Loop. Confirm product copy, Starline details and the E-Invoicing disclosure with Cyloo before launch.
