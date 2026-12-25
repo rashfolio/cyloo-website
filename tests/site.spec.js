@@ -12,8 +12,9 @@ for (const width of [375, 768, 1440]) {
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
     await fits();
-    await page.getByLabel("Next phase").click();
-    await expect(page.locator(".controls")).toContainText("Think");
+    await expect(page.locator("#philosophy li")).toHaveCount(4);
+    if (width === 375)
+      await expect(page.locator("#philosophy button")).toHaveCount(0);
     await page.getByLabel("Toggle colour theme").click();
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -168,4 +169,20 @@ test("Keyboard workflows retain focus and panel height", async ({ page }) => {
   await expect(page.locator("nav a").first()).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("summary")).toBeFocused();
+});
+
+test("Cognitive loop advances automatically and pauses from the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const loop = page.locator("#philosophy [data-stage]");
+  await loop.scrollIntoViewIfNeeded();
+  await expect(loop).toHaveAttribute("data-stage", "2");
+  const button = loop.getByRole("button", { name: "Pause cognitive loop" });
+  await button.focus();
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(3000);
+  await expect(loop).toHaveAttribute("data-stage", "2");
+  await page.keyboard.press("Enter");
+  await expect(loop).toHaveAttribute("data-stage", "3");
 });

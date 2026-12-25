@@ -85,8 +85,7 @@ summary {
 summary,
 .actions,
 .more,
-.footbottom,
-.controls {
+.footbottom {
   display: flex;
   align-items: center;
 }
@@ -140,8 +139,7 @@ details a span {
   margin-top: 3px;
 }
 details a:hover,
-.iconbtn:hover,
-.controls button:hover {
+.iconbtn:hover {
   background: var(--soft);
 }
 .links a:hover,
@@ -149,8 +147,7 @@ summary:hover,
 footer a:hover {
   color: var(--accent);
 }
-.iconbtn,
-.controls button {
+.iconbtn {
   display: grid;
   place-items: center;
   width: 44px;
@@ -402,27 +399,6 @@ em {
 .industryPanel p {
   margin: 10px 0;
 }
-.art {
-  position: relative;
-  text-align: center;
-}
-.art > svg {
-  width: 100%;
-  max-height: 510px;
-  transition: transform 0.68s ease-out;
-}
-.controls {
-  justify-content: center;
-  gap: 18px;
-  font-size: 14px;
-}
-.controls span {
-  min-width: 80px;
-}
-.controls button {
-  background: var(--paper);
-  border: 1px solid var(--line);
-}
 .partner .heading {
   margin: 0;
 }
@@ -627,12 +603,6 @@ footer a {
     animation: none !important;
   }
 }
-#philosophy {
-  overflow: clip;
-}
-.art {
-  padding: 0 8px 6px;
-}
 @media (max-width: 620px) {
   .hero h1 {
     letter-spacing: -0.045em;
@@ -743,9 +713,6 @@ h2 {
 }
 .usecases a {
   margin-right: 22px;
-}
-.art p {
-  min-height: 3em;
 }
 dialog {
   margin: auto;
@@ -1043,52 +1010,6 @@ details[open] summary svg {
   .pathPanel strong {
     font-size: 22px;
   }
-}
-.phase {
-  animation: form 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-origin: center;
-}
-.phase-0 {
-  animation-name: gather;
-}
-.phase-1 {
-  animation-name: think;
-}
-.phase-2 {
-  animation-name: direct;
-}
-@keyframes gather {
-  from {
-    transform: scale(1.09);
-    opacity: 0.4;
-  }
-}
-@keyframes think {
-  from {
-    transform: skewX(10deg) scale(0.92);
-  }
-}
-@keyframes direct {
-  from {
-    stroke-dasharray: 64 36;
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dasharray: 100 0;
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes form {
-  from {
-    transform: scale(1, 0.83) rotate(-9deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .art > svg {
-    transform: none !important;
-  }
-}
-@supports (animation-timeline: view()) {
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   details:not(:focus-within)::details-content {
