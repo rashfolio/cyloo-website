@@ -33,6 +33,7 @@ export function SectionHeading({
   );
 }
 export function Hero({
+  showcase,
   product = "hero",
   label,
   title,
@@ -40,6 +41,7 @@ export function Hero({
   children,
   background = "cognitive",
 }: {
+  showcase?: React.ReactNode;
   product?: string;
   label: string;
   title: React.ReactNode;
@@ -60,12 +62,14 @@ export function Hero({
             <div className="actions">{children}</div>
           </div>
         </div>
-        <ProductShowcase
-          product={product}
-          priority
-          variant="floating"
-          backgroundVariant={null}
-        />
+        {showcase ?? (
+          <ProductShowcase
+            product={product}
+            priority
+            variant="floating"
+            backgroundVariant={null}
+          />
+        )}
       </div>
     </section>
   );

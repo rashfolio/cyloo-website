@@ -192,21 +192,6 @@ figcaption {
   height: 1.22em;
   flex-shrink: 0;
 }
-.command {
-  display: grid;
-  grid-template-columns: 18% minmax(0, 1fr);
-  font-size: clamp(12px, 1.26cqw, 15px);
-}
-.rail {
-  padding: 2.2cqw 1.3cqw;
-  border-right: 1px solid var(--line);
-  background: var(--paper);
-}
-.rail .logo {
-  width: 9.8cqw;
-  margin: 0 0.65cqw 3.3cqw;
-}
-.rail > span:not(.logo),
 .topbar,
 .date,
 .kpis div span,
@@ -220,23 +205,6 @@ figcaption {
   display: flex;
   align-items: center;
   gap: 0.6em;
-}
-.rail > span:not(.logo) {
-  padding: 0.95cqw 0.7cqw;
-  border-radius: 7px;
-  margin-bottom: 0.45cqw;
-}
-.rail .selected {
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-  color: var(--accent);
-  font-weight: 550;
-}
-.rail small {
-  display: block;
-  margin: 2.5cqw 0.7cqw 1cqw;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.76em;
 }
 .desk {
   padding: 3cqw;
@@ -540,15 +508,6 @@ figcaption {
   margin: 1em 0;
   border-color: var(--line);
 }
-@container (max-width:760px) {
-  .command {
-    display: block;
-    font-size: clamp(12px, 2.25cqw, 15px);
-  }
-  .rail {
-    display: none;
-  }
-}
 @container (max-width:600px) {
   .reports {
     grid-template-columns: 1fr;
@@ -697,35 +656,6 @@ figcaption {
 .occupancy {
   height: 5px;
 }
-.salesActivity > strong {
-  display: block;
-  margin-top: 0.6em;
-  font-size: 1.65em;
-}
-.salesActivity > span {
-  font-size: 0.9em;
-}
-.stageTrack {
-  display: grid;
-  grid-template-columns: 26fr 34fr 42fr;
-  gap: 3px;
-  margin: 1.3em 0 1em;
-  height: 0.65em;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.stageTrack i,
-.salesActivity .share:before {
-  background: #5264ee;
-}
-.stageTrack i:nth-child(2),
-.salesActivity .share:nth-child(6):before {
-  background: #ad9cf9;
-}
-.stageTrack i:last-child,
-.salesActivity .share:nth-child(7):before {
-  background: #31b98c;
-}
 .nextCall,
 .profile {
   display: flex;
@@ -780,63 +710,6 @@ figcaption {
   border-left: 1px dashed var(--line);
   border-top: 0;
   padding-left: 1em;
-}
-@container (min-width:761px) {
-  .command .kpis > div {
-    position: relative;
-    overflow: hidden;
-  }
-  .command .kpis > div:before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 3px;
-    background: #5365ee;
-  }
-  .command .kpis > div:nth-child(2):before {
-    background: #31b98c;
-  }
-  .command .kpis > div:last-child:before {
-    background: #ad9cf9;
-  }
-  .command .plot svg {
-    height: 16cqw;
-  }
-  .command .desk {
-    padding: 2.35cqw;
-  }
-  .command .topbar {
-    margin-bottom: 1.8cqw;
-  }
-  .command .salesActivity {
-    position: relative;
-    transform: translate(2.9cqw, -0.35cqw);
-    box-shadow: 0 8px 22px #12255714;
-  }
-  .command .reports {
-    margin-right: 2.9cqw;
-    gap: 0;
-  }
-}
-@container (max-width:600px) {
-  .command .reports > .salesActivity {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.4em;
-  }
-  .command .salesActivity .share,
-  .command .salesActivity .nextCall {
-    display: none;
-  }
-  .command .salesActivity > strong {
-    margin: 0;
-    font-size: 1em;
-  }
-  .command .stageTrack {
-    margin: 0;
-    width: 100%;
-  }
 }
 .purchaseSteps,
 .opportunities {

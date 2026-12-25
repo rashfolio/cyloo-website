@@ -1,3 +1,4 @@
+import { CylooInteractiveProductExperience } from "@/components/cyloo-demo";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "Cyloo — Intelligent Business Platform",
@@ -78,6 +79,7 @@ export default function Home() {
   return (
     <>
       <Hero
+        showcase={<CylooInteractiveProductExperience />}
         label="Intelligent business platform"
         title={
           <>

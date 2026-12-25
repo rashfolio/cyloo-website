@@ -13,6 +13,7 @@ type Shot = {
 };
 type Frame = Shot & { showWindowChrome?: boolean; aspectRatio: string };
 type Showcase = Partial<Frame> & {
+  product: string;
   variant?: string;
   backgroundVariant?: string | null;
   caption?: string;
@@ -81,7 +82,7 @@ function ApplicationWindow({ showWindowChrome, aspectRatio, ...props }: Frame) {
   );
 }
 export function ProductShowcase({
-  product = "hero",
+  product,
   src,
   darkSrc,
   alt,

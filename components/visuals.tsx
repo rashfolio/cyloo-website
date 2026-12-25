@@ -1,13 +1,8 @@
 import {
-  LayoutGrid,
   BriefcaseBusiness,
   CircleCheck,
   CalendarCheck,
-  Users,
-  Layers,
   ReceiptText,
-  Building2,
-  ShoppingBag,
   CalendarDays,
   ArrowUpRight,
   Clock3,
@@ -19,11 +14,8 @@ import {
   FileCheck2,
   Mail,
   ArrowRight,
-  ChartNoAxesCombined,
 } from "lucide-react";
-import { products } from "@/lib/products";
 
-const icons = [Users, Layers, ReceiptText, Building2, ShoppingBag];
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 const income = [68, 92, 84, 112, 104, 128];
 const costs = [45, 56, 51, 64, 61, 76];
@@ -98,34 +90,7 @@ function RevenueChart({ bars = false }: { bars?: boolean }) {
     </div>
   );
 }
-function SalesActivity() {
-  return (
-    <div className="salesActivity">
-      <b>Sales activity</b>
-      <strong>AED {pipelineTotal},000</strong>
-      <span>6 open opportunities</span>
-      <div className="stageTrack">
-        <i />
-        <i />
-        <i />
-      </div>
-      {["New leads", "Proposals", "Negotiations"].map((stage, i) => (
-        <div key={stage} className="share">
-          {stage}
-          <b>{stageTotals[i]}k</b>
-        </div>
-      ))}
-      <div className="nextCall">
-        <CalendarCheck />
-        <div>
-          <b>Vista Works</b>
-          <span>Proposal review · 25 Jun</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-function Finance({ erp = false }: { erp?: boolean }) {
+function Finance() {
   return (
     <>
       <div className="kpis">
@@ -151,42 +116,39 @@ function Finance({ erp = false }: { erp?: boolean }) {
       </div>
       <div className="reports">
         <div>
-          <b>{erp ? "Income and expenses" : "Financial performance"}</b>
+          <b>Income and expenses</b>
           <div className="legend">
             AED <span>Revenue</span>
             <span>Expenses</span>
           </div>
-          <RevenueChart bars={erp} />
+          <RevenueChart bars />
         </div>
-        {!erp ? (
-          <SalesActivity />
-        ) : (
-          <div>
-            <b>June expenses</b>
-            <div className="donut">
-              <b>
-                76k
-                <small>AED</small>
-              </b>
-            </div>
-            {["Purchases", "Payroll", "Other"].map((n, i) => (
-              <div className="share" key={n}>
-                {n}
-                <b>{[50, 30, 20][i]}%</b>
-              </div>
-            ))}
+
+        <div>
+          <b>June expenses</b>
+          <div className="donut">
+            <b>
+              76k
+              <small>AED</small>
+            </b>
           </div>
-        )}
+          {["Purchases", "Payroll", "Other"].map((n, i) => (
+            <div className="share" key={n}>
+              {n}
+              <b>{[50, 30, 20][i]}%</b>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="ledger">
-        <b>{erp ? "Purchase orders" : "Recent invoices"}</b>
+        <b>Purchase orders</b>
         {["Palm & Pine", "Harbour Studio", "Northline"].map((n, i) => (
           <div key={n}>
-            {erp ? "PO" : "INV"}-10{48 - i}
+            PO-10{48 - i}
             <b>{n}</b>
             <span>{28 - i} Jun</span>
             <strong>AED {["8,200", "6,400", "3,750"][i]}</strong>
-            <span>{erp ? "Received" : i === 1 ? "Due" : "Paid"}</span>
+            <span>Received</span>
           </div>
         ))}
       </div>
@@ -431,7 +393,6 @@ function Timeline({ data }: { data: string[] }) {
   );
 }
 const labels: Record<string, string> = {
-  hero: "Business overview",
   crm: "Sales pipeline",
   erp: "Finance overview",
   "e-invoicing": "Invoices",
@@ -445,14 +406,11 @@ export function Workspace({
   product: string;
   title: string;
 }) {
-  const main = product === "hero",
-    finance = main || product === "erp";
+  const finance = product === "erp";
   const name = labels[product] || title;
   return (
     <div
-      className={
-        "workspace " + (main ? "command" : "") + (finance ? " financial" : "")
-      }
+      className={"workspace " + (finance ? " financial" : "")}
       role="img"
       aria-label={
         "Illustrative " +
@@ -463,29 +421,6 @@ export function Workspace({
           : activity[product]?.join(". ") || "")
       }
     >
-      {main && (
-        <div className="rail">
-          <span className="logo" />
-          <span className="selected">
-            <LayoutGrid />
-            Overview
-          </span>
-          <small>Applications</small>
-          {products.map((p, i) => {
-            const Icon = icons[i];
-            return (
-              <span key={p.slug}>
-                <Icon />
-                {p.name}
-              </span>
-            );
-          })}
-          <span>
-            <ChartNoAxesCombined />
-            Reports
-          </span>
-        </div>
-      )}
       <div className="desk">
         <div className="topbar">
           <b>{name}</b>
@@ -498,7 +433,7 @@ export function Workspace({
           )}
         </div>
         {finance ? (
-          <Finance erp={!main} />
+          <Finance />
         ) : product === "crm" ? (
           <PipelineBoard />
         ) : product === "e-invoicing" ? (

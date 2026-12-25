@@ -1,6 +1,6 @@
 # Cyloo screenshot handover
 
-V2 uses labelled, fictional examples until approved screenshots are available. All 20 pairs below are optional and currently absent. Six mobile variants share their desktop counterparts by default. Technology and industry diagrams are original components.
+The homepage uses a local interactive CRM simulation in `components/cyloo-demo`. Product pages use labelled, fictional examples until approved screenshots are available. All 18 pairs below are optional and currently absent. Five mobile variants share their desktop counterparts by default. Technology and industry diagrams are original components.
 
 ## Adding approved captures
 
@@ -13,8 +13,6 @@ V2 uses labelled, fictional examples until approved screenshots are available. A
 
 | Product | Placement | Capture | Ratio | Pixels | Light | Dark |
 |---|---|---|---|---|---|---|
-| Platform | Homepage hero | Connected business overview | 16:10 | 2880×1800 | `products/hero/cyloo-platform-desktop.webp` | `products/hero/cyloo-platform-desktop-dark.webp` |
-| Platform | Mobile homepage hero | Native phone overview | 6:13 | 1080×2340 | `products/hero/cyloo-platform-mobile.webp` | `products/hero/cyloo-platform-mobile-dark.webp` |
 | CRM | Product grid and product hero | Lead management | 16:10 | 2400×1500 | `products/crm/crm-overview.webp` | `products/crm/crm-overview-dark.webp` |
 | CRM | Second product editorial | Sales pipeline | 4:3 | 1600×1200 | `products/crm/crm-detail.webp` | `products/crm/crm-detail-dark.webp` |
 | CRM | Phone product hero | Lead management on mobile | 6:13 | 1080×2340 | `products/crm/crm-mobile.webp` | `products/crm/crm-mobile-dark.webp` |
@@ -32,4 +30,3 @@ V2 uses labelled, fictional examples until approved screenshots are available. A
 | POS | Phone product hero | Retail transactions on mobile | 6:13 | 1080×2340 | `products/pos/pos-mobile.webp` | `products/pos/pos-mobile-dark.webp` |
 | CRM | Homepage stories | Pipeline with lead context | 16:10 | 2400×1500 | `products/crm/crm-pipeline.webp` | `products/crm/crm-pipeline-dark.webp` |
 | ERP | Homepage stories | Resource planning and operations | 16:10 | 2400×1500 | `products/erp/erp-operations.webp` | `products/erp/erp-operations-dark.webp` |
-| Platform | Homepage stories | Connected information view | 16:10 | 2400×1500 | `technology/connected-intelligence.webp` | `technology/connected-intelligence-dark.webp` |

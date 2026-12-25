@@ -3,7 +3,6 @@ import path from "node:path";
 
 // Resolved on the server at build time. Keep the public URL list finite.
 const files: Record<string, string> = {
-  hero: "products/hero/cyloo-platform-desktop",
   crm: "products/crm/crm-overview",
   erp: "products/erp/erp-overview",
   "e-invoicing": "products/e-invoicing/invoicing-overview",
@@ -17,7 +16,6 @@ for (const key of ["crm", "erp", "e-invoicing", "property", "pos"]) {
   for (const suffix of ["detail", "mobile"])
     files[key + "-" + suffix] = files[key].replace("overview", suffix);
 }
-files["hero-mobile"] = "products/hero/cyloo-platform-mobile";
 export function asset(src = "") {
   const available = Boolean(
     src?.startsWith("/images/") &&
