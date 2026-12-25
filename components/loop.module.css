@@ -20,17 +20,7 @@
   color: var(--text);
 }
 .meta:last-child {
-  min-height: 44px;
-}
-.meta button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -12px;
-}
-.meta button:hover {
-  color: var(--accent);
+  margin-top: 16px;
 }
 .stack {
   display: flex;
@@ -38,50 +28,46 @@
   align-items: stretch;
   margin-block: clamp(24px, 2.5vw, 40px);
   font-size: clamp(64px, 6vw, 112px);
-  line-height: 0.94;
+  line-height: 1;
   font-weight: 650;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.012em;
   font-kerning: normal;
 }
+/* Trace the filled silhouette rather than the overlapping contours of the
+   variable font. The same text paints both the outline and the gradient. */
 .word {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  margin-left: -0.045em;
-  color: transparent;
-}
-.word > span {
+  --edge: var(--muted);
   display: block;
-  margin-inline: -0.08em;
-  padding-inline: 0.08em;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--muted) 86%, var(--soft));
-}
-/* Compensate for the tight Th pair in Geist at display tracking. */
-.stack li:nth-child(2) .word > span::first-letter {
-  letter-spacing: -0.025em;
-}
-.stack ol[data-initial="true"] li:last-child .word > span:first-child {
-  clip-path: none !important;
-}
-.stack ol[data-initial="true"] li:last-child .word > span:last-child {
-  visibility: hidden;
-}
-.word > span:last-child {
-  position: absolute;
-  inset: 0;
+  width: fit-content;
+  white-space: nowrap;
+  margin-left: -0.05em;
+  padding-inline: 0.05em;
   background: var(--ink);
   background-clip: text;
-  -webkit-text-stroke: 0;
-  user-select: none;
-  pointer-events: none;
+  color: var(--soft);
+  text-shadow:
+    1px 0 var(--edge),
+    -1px 0 var(--edge),
+    0 1px var(--edge),
+    0 -1px var(--edge);
+  transition:
+    color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.word > span::selection {
+.stack li[aria-current] .word {
+  --edge: transparent;
+  color: transparent;
+}
+.word:focus-visible {
+  outline-offset: 1px;
+}
+.word::selection {
   color: var(--paper);
   background: var(--text);
 }
 .circuit {
-  width: 0.64em;
-  height: 3.76em;
+  width: 0.68em;
+  height: 4em;
   color: color-mix(in srgb, var(--muted) 50%, var(--line));
 }
 .track {
@@ -94,7 +80,7 @@
   transform-origin: left;
 }
 .caption {
-  position: relative;
+  display: grid;
   margin-top: 16px;
   min-height: 1.6em;
   font-size: clamp(15px, 1.2vw, 18px);
@@ -102,8 +88,11 @@
   letter-spacing: -0.02em;
 }
 .caption span {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+}
+.caption span[aria-hidden="true"] {
+  pointer-events: none;
+  user-select: none;
 }
 @media (max-width: 850px) {
   .loop {
@@ -111,24 +100,16 @@
     margin: 32px 0 0;
   }
   .stack {
+    letter-spacing: 0;
     font-size: clamp(48px, 12vw, 76px);
   }
 }
-@media (max-width: 390px) {
-  .caption {
-    min-height: 2.8em;
-  }
-}
 @media (forced-colors: active) {
-  .word {
+  .stack li .word {
     color: CanvasText;
-    -webkit-text-stroke: 0;
+    text-shadow: none;
   }
-  .word > span:first-child {
-    clip-path: none !important;
-    -webkit-text-stroke: 0;
-  }
-  .word > span:last-child {
-    display: none;
+  .stack li[aria-current] .word {
+    color: Highlight;
   }
 }

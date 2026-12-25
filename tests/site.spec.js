@@ -13,8 +13,7 @@ for (const width of [375, 768, 1440]) {
       ).toBeLessThanOrEqual(width);
     await fits();
     await expect(page.locator("#philosophy li")).toHaveCount(4);
-    if (width === 375)
-      await expect(page.locator("#philosophy button")).toHaveCount(0);
+    await expect(page.locator("#philosophy button")).toHaveCount(0);
     await page.getByLabel("Toggle colour theme").click();
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -171,18 +170,37 @@ test("Keyboard workflows retain focus and panel height", async ({ page }) => {
   await expect(page.locator("summary")).toBeFocused();
 });
 
-test("Cognitive loop advances automatically and pauses from the keyboard", async ({
+test("Cognitive loop follows scroll and temporary stage previews", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#about");
   const loop = page.locator("#philosophy [data-stage]");
-  await loop.scrollIntoViewIfNeeded();
-  await expect(loop).toHaveAttribute("data-stage", "2");
-  const button = loop.getByRole("button", { name: "Pause cognitive loop" });
-  await button.focus();
-  await page.keyboard.press("Space");
-  await page.waitForTimeout(3000);
-  await expect(loop).toHaveAttribute("data-stage", "2");
-  await page.keyboard.press("Enter");
-  await expect(loop).toHaveAttribute("data-stage", "3");
+  const words = loop.locator("li > span");
+  const active = async (i) =>
+    expect(loop).toHaveAttribute("data-stage", String(i + 1));
+  const scroll = async (i) => {
+    await loop.locator("ol").evaluate((el, i) => {
+      const rect = el.getBoundingClientRect();
+      window.scrollBy(
+        0,
+        rect.top -
+          innerHeight * 0.78 +
+          ((rect.height + innerHeight * 0.5) * (i + 0.5)) / 4,
+      );
+    }, i);
+    await active(i);
+  };
+  for (const i of [0, 1, 2, 3, 2, 1, 0, 3, 0]) await scroll(i);
+  await words.nth(2).hover();
+  await active(2);
+  await page.mouse.move(0, 0);
+  await active(0);
+  await page.keyboard.press("Tab");
+  await words.first().focus();
+  await page.keyboard.press("ArrowDown");
+  await active(1);
+  await page.keyboard.press("End");
+  await active(3);
+  await page.keyboard.press("Tab");
+  await expect(words.last()).not.toBeFocused();
 });

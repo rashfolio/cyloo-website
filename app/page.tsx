@@ -27,16 +27,23 @@ function BrandStory() {
         <div>
           <SectionHeading
             label="04 / Our story"
-            title="Learn. Think. Act. Evolve."
+            title={
+              <>
+                Intelligence.
+                <br />
+                Without limits.
+              </>
+            }
           />
           <h3>Born in Dubai. Built for the world.</h3>
           <p>
-            The Cognitive Loop inspired Cyloo. Each cycle of learning, thinking
-            and acting informs the next decision.
+            Inspired by the Cognitive Loop, Cyloo brings people, software and
+            artificial intelligence together to build a more connected and
+            intelligent business world.
           </p>
           <p>
-            We envision businesses where people, software and AI work together.
-            Our mission is to make that technology accessible in everyday work.
+            Our mission is to make intelligent technology accessible, meaningful
+            and integral to everyday business.
           </p>
         </div>
         <div id="philosophy">
