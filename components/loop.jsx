@@ -5,11 +5,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 const phases = ["Learn", "Think", "Act", "Evolve"];
 const tau = Math.PI * 2;
 // Each strand winds around a tilted, undulating ring.
-const strands = Array.from({ length: 145 }, (_, i) => {
-  const a = (tau * i) / 145;
+const strands = Array.from({ length: 72 }, (_, i) => {
+  const a = (tau * i) / 72;
   return (
-    Array.from({ length: 241 }, (_, j) => {
-      const t = (tau * j) / 240,
+    Array.from({ length: 121 }, (_, j) => {
+      const t = (tau * j) / 120,
         b = a + 3 * t;
       const r = 191 + 32 * Math.sin(3 * t + 0.8) + 64 * Math.cos(b);
       const x = r * Math.cos(t),
@@ -35,7 +35,7 @@ export function Loop() {
             <stop offset="1" stopColor="#785aff" />
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#blue)" strokeWidth=".95" opacity=".85">
+        <g fill="none" stroke="url(#blue)" strokeWidth="1.35" opacity=".85">
           {strands.map((d, i) => (
             <path key={i} d={d} />
           ))}

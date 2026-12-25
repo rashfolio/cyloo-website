@@ -2,167 +2,143 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Loop } from "@/components/loop";
-import { ProductCard } from "@/components/catalog";
-import { Reveal } from "@/components/site";
+import {
+  Hero,
+  SectionHeading,
+  ProductEcosystemGrid,
+  EditorialFeature,
+  TechnologyBentoGrid,
+  ConversionSection,
+} from "@/components/catalog";
+import { ProductShowcase } from "@/components/showcase";
+import { IndustryExplorer } from "@/components/industries";
 import { products } from "@/lib/products";
-const tech = [
-  ["Artificial intelligence", "Make better-informed decisions."],
-  ["Business automation", "Connect workflows and simplify repetitive work."],
-  ["Cloud technology", "Build on flexible digital infrastructure."],
-  ["Business intelligence", "Turn business data into actionable insights."],
-  ["Software engineering", "Purpose-built around real business needs."],
-  ["System integration", "Connect applications, data and operations."],
-  ["Security & reliability", "Designed with resilience and trust in mind."],
-  ["Digital experience", "Human-centred interfaces that simplify technology."],
-];
+
+function BrandStory() {
+  return (
+    <section id="about" className="soft">
+      <div className="wrap story section">
+        <div>
+          <SectionHeading
+            label="04 / Our story"
+            title="Learn. Think. Act. Evolve."
+          />
+          <h3>Born in Dubai. Built for the world.</h3>
+          <p>
+            The Cognitive Loop inspired Cyloo. Each cycle of learning, thinking
+            and acting informs the next decision.
+          </p>
+          <p>
+            We envision businesses where people, software and AI work together.
+            Our mission is to make that technology accessible in everyday work.
+          </p>
+        </div>
+        <div id="philosophy">
+          <Loop />
+        </div>
+      </div>
+    </section>
+  );
+}
+function StrategicCollaboration() {
+  return (
+    <section className="wrap partner section" id="collaboration">
+      <SectionHeading
+        label="Cyloo × Starline Group"
+        title="Built on innovation. Strengthened by experience."
+      />
+      <div>
+        <p>
+          Our strategic collaboration brings together Starline Group’s industry
+          experience dating back to 2005 and Cyloo’s focus on software and
+          automation.
+        </p>
+        <a
+          className="more"
+          href="https://starlinetrack.com/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Explore Starline <ArrowUpRight />
+        </a>
+      </div>
+    </section>
+  );
+}
 export default function Home() {
   return (
     <>
-      <section className="sky">
-        <div className="hero wrap">
-          <div className="heroCopy">
-            <span className="eyebrow">
-              <i /> INTELLIGENT BUSINESS PLATFORM
-            </span>
-            <h1>
-              Connected
-              <br />
-              intelligence.
-              <br />
-              <em>Smarter business.</em>
-            </h1>
-            <p>
-              Software, automation and AI in one ecosystem for sales, operations
-              and finance.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild>
-                <Link href="#products">
-                  Explore products <ArrowRight size={17} />
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="#contact">
-                  Talk to us <ArrowUpRight size={17} />
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <Loop />
+      <Hero
+        label="Intelligent business platform"
+        title={
+          <>
+            Connected intelligence. <em>Smarter business.</em>
+          </>
+        }
+        description="Software, automation and AI in one connected ecosystem for sales, operations and finance."
+      >
+        <Button asChild>
+          <Link href="#products">
+            Explore products <ArrowRight size={17} />
+          </Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="#contact">
+            Talk to us <ArrowUpRight size={17} />
+          </Link>
+        </Button>
+      </Hero>
+      <ProductEcosystemGrid />
+      <section className="soft">
+        <div className="wrap section">
+          <SectionHeading title="Built for the way business moves." />
+          <EditorialFeature
+            label="CRM"
+            title="Every relationship. Every opportunity."
+            description="Bring customer information, sales activities and opportunities into one connected workspace."
+            product="pipeline"
+            href="/products/crm"
+          />
+          <EditorialFeature
+            label="ERP"
+            title="Clarity across every operation."
+            description="Connect business processes and operational information through a unified enterprise experience."
+            product="operations"
+            href="/products/erp"
+            reverse
+            background="violet"
+          />
+          <EditorialFeature
+            label="Connected intelligence"
+            title="Intelligence where it matters."
+            description="Bring information, automation and decision-making closer to everyday business workflows."
+            product="intelligence"
+            href="#technology"
+            background="light"
+          />
         </div>
       </section>
-      <section id="products" className="wrap catalog">
-        <h2>Explore our products</h2>
-        <div className="productgrid">
+      <TechnologyBentoGrid />
+      <section className="wrap section" id="industries">
+        <SectionHeading
+          label="03 / Industries"
+          title="Built around real business."
+          description="Connected technology for the diverse environments in which modern businesses operate."
+        />
+        <IndustryExplorer>
           {products.map((p) => (
-            <Reveal key={p.slug}>
-              <ProductCard p={p} />
-            </Reveal>
+            <ProductShowcase
+              key={p.slug}
+              product={p.slug}
+              backgroundVariant={p.background}
+              variant="split"
+            />
           ))}
-        </div>
+        </IndustryExplorer>
       </section>
-      <section id="technology" className="tech section">
-        <div className="wrap">
-          <Reveal>
-            <span className="eyebrow">02 / TECHNOLOGY</span>
-            <h2>
-              Intelligence at the core
-              <br />
-              of everything we build.
-            </h2>
-          </Reveal>
-          <div className="techgrid">
-            {tech.map(([n, d], i) => (
-              <Reveal key={n} className="techitem">
-                <small>0{i + 1}</small>
-                <h3>{n}</h3>
-                <p>{d}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="industries" className="wrap section">
-        <Reveal>
-          <span className="eyebrow">03 / INDUSTRIES</span>
-          <h2>Built around real business.</h2>
-          <div className="chips">
-            {[
-              "Real estate",
-              "Retail & commerce",
-              "Logistics & transport",
-              "Hospitality",
-              "Government",
-              "Education",
-              "Manufacturing",
-              "Professional services",
-              "Trading & distribution",
-              "Corporate enterprises",
-              "SMEs",
-              "Technology & IT",
-            ].map((n) => (
-              <span key={n}>{n}</span>
-            ))}
-          </div>
-        </Reveal>
-      </section>
-      <section id="about" className="wrap section about">
-        <Reveal>
-          <span className="eyebrow">04 / OUR STORY</span>
-          <h2>
-            Learn. Think.
-            <br />
-            Act. Evolve.
-          </h2>
-          <p>
-            Born in Dubai. Built for the world. Inspired by the Cognitive Loop,
-            Cyloo represents a continuously evolving ecosystem of connected
-            intelligence. Our purpose is to make intelligence an integral part
-            of everyday business.
-          </p>
-          <p>
-            Our vision is to shape the future of connected, automated and
-            AI-driven enterprises. Our mission is to simplify complexity through
-            accessible, scalable technology.
-          </p>
-        </Reveal>
-        <Reveal className="partner">
-          <span className="eyebrow">CYLOO × STARLINE GROUP</span>
-          <h3>
-            Built on innovation.
-            <br />
-            Strengthened by experience.
-          </h3>
-          <p>
-            Our strategic collaboration draws on Starline’s industry heritage
-            dating back to 2005, connecting established enterprise experience
-            with Cyloo’s software and automation focus.
-          </p>
-          <a href="https://starlinetrack.com/" target="_blank" rel="noreferrer">
-            Explore Starline <ArrowUpRight size={16} />
-          </a>
-        </Reveal>
-      </section>
-      <section id="contact" className="wrap section">
-        <div className="contact">
-          <span className="eyebrow">05 / CONNECT</span>
-          <h2>Ready for what comes next?</h2>
-          <p>
-            Let&apos;s explore what connected intelligence can do for your
-            business.
-          </p>
-          <Button asChild className="bg-white text-ink hover:bg-mint">
-            <a href="mailto:sales@cyloo.ai">
-              Start a conversation <ArrowUpRight size={17} />
-            </a>
-          </Button>
-          <p className="address">
-            Dubai, United Arab Emirates
-            <br />
-            <a href="mailto:hello@cyloo.ai">hello@cyloo.ai</a>
-          </p>
-        </div>
-      </section>
+      <BrandStory />
+      <StrategicCollaboration />
+      <ConversionSection />
     </>
   );
 }

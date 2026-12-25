@@ -10,7 +10,14 @@ export const metadata = {
 };
 export default function Layout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("cyloo-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}`,
+          }}
+        />
+      </head>
       <body>
         <a className="sr-only focus:not-sr-only" href="#main">
           Skip to content

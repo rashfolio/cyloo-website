@@ -38,3 +38,60 @@ for (const width of [375, 768, 1440]) {
     }
   });
 }
+
+for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
+  test("Theme and layout " + width, async ({ page }) => {
+    test.setTimeout(90000);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    for (const slug of ["", "crm", "erp", "e-invoicing", "property", "pos"]) {
+      await page.goto(slug ? "/products/" + slug : "/");
+      if (!slug)
+        await expect(page.locator("html")).toHaveAttribute(
+          "data-theme",
+          "dark",
+        );
+      for (const theme of ["dark", "light"]) {
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+        expect(
+          await page
+            .locator("img")
+            .evaluateAll(
+              (images) =>
+                images.filter((img) => img.complete && !img.naturalWidth)
+                  .length,
+            ),
+        ).toBe(0);
+        await page.getByLabel("Toggle colour theme").click();
+      }
+      if (!slug) {
+        await page.getByRole("button", { name: "Retail and commerce" }).focus();
+        await page.keyboard.press("Enter");
+        await expect(page.locator("#context a")).toHaveAttribute(
+          "href",
+          "/products/pos",
+        );
+        expect(
+          await page
+            .locator('a[href*="#"]')
+            .evaluateAll((links) =>
+              links
+                .filter(
+                  (a) => a.hash && !document.getElementById(a.hash.slice(1)),
+                )
+                .map((a) => a.hash),
+            ),
+        ).toEqual([]);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}

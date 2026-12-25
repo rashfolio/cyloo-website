@@ -1,10 +1,15 @@
-import { Preview } from "@/components/catalog";
+import {
+  Hero,
+  SectionHeading,
+  EditorialFeature,
+  ConversionSection,
+} from "@/components/catalog";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { products, demoLinks } from "@/lib/products";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/site";
+import { ProductShowcase } from "@/components/showcase";
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
@@ -20,49 +25,85 @@ export default async function Product({ params }) {
   const url = demoLinks[slug];
   const demo =
     URL.canParse(url) && new URL(url).protocol === "https:" ? url : null;
+
   return (
-    <div className="wrap section">
-      <Link href="/#products" className="flex gap-2 items-center text-sm">
-        <ArrowLeft size={16} /> All products
-      </Link>
-      <section className="producthero">
-        <div>
-          <span className="eyebrow">CYLOO / {p.name.toUpperCase()}</span>
-          <h1>{p.tag}</h1>
-          <p className="intro">{p.desc}</p>
-          <Button asChild>
-            <a
-              href={
-                demo ||
-                "mailto:sales@cyloo.ai?subject=" +
-                  encodeURIComponent("Cyloo " + p.name + " demo request")
-              }
-              target={demo ? "_blank" : undefined}
-              rel={demo ? "noreferrer" : undefined}
-            >
-              {demo ? "Use Demo" : "Request a demo"} <ArrowUpRight size={17} />
-            </a>
-          </Button>
-        </div>
-        <Preview p={p} />
+    <div className="producthero">
+      <Hero
+        label={"Cyloo " + p.name}
+        title={p.tag}
+        description={p.desc}
+        product={slug}
+        background={p.background}
+      >
+        <Button asChild>
+          <a
+            href={
+              demo ||
+              "mailto:sales@cyloo.ai?subject=" +
+                encodeURIComponent("Cyloo " + p.name + " demo request")
+            }
+            target={demo ? "_blank" : undefined}
+            rel={demo ? "noreferrer" : undefined}
+          >
+            {demo ? "Use Demo" : "Request a demo"} <ArrowUpRight size={17} />
+          </a>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/#products">
+            <ArrowLeft size={16} /> All products
+          </Link>
+        </Button>
+      </Hero>
+      <section className="wrap section">
+        <SectionHeading label={"Cyloo " + p.name} title={p.summary} />
+        {slug === "e-invoicing" && (
+          <p className="notice">
+            Cyloo is not an accredited service provider. Regulated invoice
+            exchange and reporting will depend on integration with an accredited
+            ASP and applicable requirements.
+          </p>
+        )}
+
+        <EditorialFeature
+          product={
+            slug === "crm" ? "pipeline" : slug === "erp" ? "operations" : slug
+          }
+          label={p.features[0]}
+          title={p.benefits[0]}
+          description={p.desc}
+          background={p.background}
+        />
+        <EditorialFeature
+          reverse
+          detail
+          product={slug + "-detail"}
+          label={p.features[2]}
+          title={p.benefits[2]}
+          background="horizon"
+        />
       </section>
-      <h2>Designed for connected work.</h2>
-      <div className="techgrid">
-        {p.features.map((f, i) => (
-          <Reveal key={f} className="feature">
-            <small>0{i + 1}</small>
-            <h3 id={"feature-" + i}>{f}</h3>
-            <p>{p.benefits[i]}</p>
-          </Reveal>
-        ))}
-      </div>
-      {slug === "e-invoicing" && (
-        <p className="notice">
-          Cyloo is not an accredited service provider. Regulated invoice
-          exchange and reporting will depend on integration with an accredited
-          ASP and applicable requirements.
-        </p>
-      )}
+      <section className="soft">
+        <div className="wrap section applications">
+          <div>
+            <SectionHeading title="Everyday business applications" />
+            <div className="features">
+              {p.features.map((f, i) => (
+                <article className="feature" key={f} id={"feature-" + i}>
+                  <span className="eyebrow">0{i + 1}</span>
+                  <h3>{f}</h3>
+                  <p>{p.benefits[i]}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <ProductShowcase
+            product={slug}
+            backgroundVariant={p.background}
+            variant="browser"
+          />
+        </div>
+      </section>
+      <ConversionSection product={p} />
     </div>
   );
 }

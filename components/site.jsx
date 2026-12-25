@@ -11,24 +11,42 @@ function Logo() {
 export function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    document.documentElement.dataset.theme =
-      localStorage.getItem("cyloo-theme") || "light";
+    const scroll = () =>
+      document
+        .querySelector("header")
+        .classList.toggle("scrolled", window.scrollY > 12);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    const scheme = matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      if (!localStorage.getItem("cyloo-theme"))
+        document.documentElement.dataset.theme = scheme.matches
+          ? "dark"
+          : "light";
+    };
+    scheme.addEventListener("change", sync);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      scheme.removeEventListener("change", sync);
+    };
   }, []);
   return (
-    <header className="nav">
+    <header
+      className="nav"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          const header = e.currentTarget;
+          header.querySelector("details").open = false;
+          header.querySelector(open ? ".mobile" : "summary").focus();
+        }
+      }}
+    >
       <div className="wrap navinner">
         <Link href="/" aria-label="Cyloo home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <nav
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              setOpen(false);
-              e.currentTarget.querySelector("details").open = false;
-            }
-          }}
-          className={open ? "links open" : "links"}
-        >
+        <nav aria-label="Main" className={open ? "links open" : "links"}>
           <details
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget))
@@ -49,6 +67,7 @@ export function Header() {
                   }}
                 >
                   {p.name}
+                  <span>{p.summary}</span>
                 </Link>
               ))}
             </div>
@@ -88,7 +107,15 @@ export function Header() {
             className="mobile iconbtn"
             aria-label="Toggle menu"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={(e) => {
+              setOpen(!open);
+              if (!open) {
+                const summary = e.currentTarget
+                  .closest("header")
+                  .querySelector("summary");
+                requestAnimationFrame(() => summary.focus());
+              }
+            }}
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -111,35 +138,48 @@ export function Reveal({ children, className = "" }) {
     </motion.div>
   );
 }
+
+const groups = {
+  Products: products.map((p) => [p.name, "/products/" + p.slug]),
+  Technology: [
+    ["Artificial intelligence", "/#ai"],
+    ["Business automation", "/#automation"],
+    ["Business intelligence", "/#analytics"],
+    ["System integration", "/#integration"],
+  ],
+  Company: [
+    ["About Cyloo", "/#about"],
+    ["Our philosophy", "/#philosophy"],
+    ["Strategic collaboration", "/#collaboration"],
+  ],
+  Connect: [
+    ["General enquiries", "hello"],
+    ["Sales and partnerships", "sales"],
+    ["Support", "support"],
+    ["Finance", "finance"],
+  ].map(([label, user]) => [label, "mailto:" + user + "@cyloo.ai"]),
+};
 export function Footer() {
   return (
-    <footer className="footer">
+    <footer>
       <div className="wrap">
         <div className="footgrid">
-          <div>
-            <Logo />
-            <p>Connected intelligence. Smarter business.</p>
-            <p>In strategic collaboration with Starline Group.</p>
-          </div>
-          <div>
-            <h4>Products</h4>
-            {products.map((p) => (
-              <Link key={p.slug} href={"/products/" + p.slug}>
-                {p.name}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <h4>Connect</h4>
-            <a href="mailto:hello@cyloo.ai">General enquiries</a>
-            <a href="mailto:sales@cyloo.ai">Sales & partnerships</a>
-            <a href="mailto:support@cyloo.ai">Support</a>
-            <a href="mailto:finance@cyloo.ai">Finance</a>
-          </div>
+          {Object.entries(groups).map(([title, links]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              {links.map(([name, url]) => (
+                <Link key={name} href={url}>
+                  {name}
+                </Link>
+              ))}
+            </div>
+          ))}
         </div>
         <div className="footbottom">
-          © 2026 Cyloo. All rights reserved.{" "}
+          <Logo />
+          <span>In strategic collaboration with Starline Group.</span>
           <span>Dubai, United Arab Emirates</span>
+          <span>© 2026 Cyloo. All rights reserved.</span>
         </div>
       </div>
     </footer>
