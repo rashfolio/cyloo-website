@@ -5,6 +5,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, Sun, Moon, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { products } from "@/lib/products";
+function Logo() {
+  return <span className="logo" role="img" aria-label="Cyloo" />;
+}
 export function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -15,7 +18,7 @@ export function Header() {
     <header className="nav">
       <div className="wrap navinner">
         <Link href="/" aria-label="Cyloo home" onClick={() => setOpen(false)}>
-          <span className="logo">cyloo.</span>
+          <Logo />
         </Link>
         <nav
           onKeyDown={(e) => {
@@ -114,7 +117,7 @@ export function Footer() {
       <div className="wrap">
         <div className="footgrid">
           <div>
-            <span className="logo">cyloo.</span>
+            <Logo />
             <p>Connected intelligence. Smarter business.</p>
             <p>In strategic collaboration with Starline Group.</p>
           </div>

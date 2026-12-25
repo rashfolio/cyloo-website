@@ -7,4 +7,4 @@ For production use `npm run lint`, `npm run build`, then `npm test` with Google 
 
 Product data lives in `lib/products.js`. Copy `.env.example` to `.env.local` and enter approved public HTTPS demo URLs before building. Empty or invalid values keep the sales email fallback. The tests check CTA targets without opening third-party demos.
 
-The existing text wordmark and workflow overviews await official logo files and product captures. The homepage illustration depicts the Cognitive Loop. Confirm product copy, Starline details and the E-Invoicing disclosure with Cyloo before launch.
+Official primary and reverse logos live in `public/brand`. The primary symbol provides the site icon. Workflow overviews await official product captures. The homepage illustration depicts the Cognitive Loop. Confirm product copy, Starline details and the E-Invoicing disclosure with Cyloo before launch.

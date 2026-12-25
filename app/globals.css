@@ -58,10 +58,13 @@ figcaption {
   height: 80px;
 }
 .logo {
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.085em;
-  color: var(--accent);
+  display: block;
+  width: 132px;
+  aspect-ratio: 600/175.8419;
+  background: center/contain no-repeat url("/brand/cyloo-primary.svg");
+}
+[data-theme="dark"] .logo {
+  background-image: url("/brand/cyloo-reverse.svg");
 }
 .links {
   gap: 36px;
