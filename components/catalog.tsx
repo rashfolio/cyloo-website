@@ -1,7 +1,9 @@
+import type { Product } from "@/lib/products";
+import { TechnologyArt } from "./visuals";
+import { Enquiry } from "./interactions";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Cloud,
   Network,
   ShieldCheck,
@@ -12,7 +14,15 @@ import { products } from "@/lib/products";
 import { AtmosphericBackdrop, ProductShowcase } from "./showcase";
 import { Reveal } from "./site";
 import { Button } from "./ui/button";
-export function SectionHeading({ label, title, description }) {
+export function SectionHeading({
+  label,
+  title,
+  description,
+}: {
+  label?: string;
+  title: string;
+  description?: string;
+}) {
   return (
     <div className="heading">
       {label && <span className="eyebrow">{label}</span>}
@@ -28,6 +38,13 @@ export function Hero({
   description,
   children,
   background = "cognitive",
+}: {
+  product?: string;
+  label: string;
+  title: React.ReactNode;
+  description: string;
+  children: React.ReactNode;
+  background?: string;
 }) {
   return (
     <section className="hero">
@@ -49,7 +66,7 @@ export function Hero({
     </section>
   );
 }
-function ProductCard({ p }) {
+function ProductCard({ p }: { p: Product }) {
   return (
     <Link className="product" href={"/products/" + p.slug}>
       <ProductShowcase
@@ -90,6 +107,15 @@ export function EditorialFeature({
   reverse,
   background,
   detail,
+}: {
+  label: string;
+  title: string;
+  description?: string;
+  product: string;
+  href?: string;
+  reverse?: boolean;
+  background?: string;
+  detail?: boolean;
 }) {
   return (
     <Reveal className={"editorial " + (reverse ? "reverse" : "")}>
@@ -126,45 +152,36 @@ export function TechnologyBentoGrid() {
             [
               "ai",
               "Artificial intelligence",
-              "Make better-informed decisions.",
-              "intelligence",
-              "deep",
+              "Bring intelligence closer to everyday business decisions.",
             ],
             [
               "automation",
               "Business automation",
               "Connect workflows and simplify repetitive work.",
-              "automation",
-              "violet",
             ],
             [
               "analytics",
               "Business intelligence",
-              "Turn business data into actionable insights.",
-              "analytics",
-              "light",
+              "Turn business information into meaningful insights.",
             ],
-          ].map(([id, name, text, key, bg]) => (
+          ].map(([id, name, text]) => (
             <article id={id} key={id}>
               <h3>{name}</h3>
               <p>{text}</p>
-              <ProductShowcase
-                product={key}
-                title={name}
-                backgroundVariant={bg}
-                variant="bento"
-              />
+              <TechnologyArt id={id} />
             </article>
           ))}
         </div>
         <div className="capabilities">
-          {[
-            [Cloud, "Cloud technology"],
-            [Network, "System integration"],
-            [ShieldCheck, "Security & reliability"],
-            [Code2, "Software engineering"],
-            [PanelsTopLeft, "Digital experience"],
-          ].map(([Icon, name]) => (
+          {(
+            [
+              [Cloud, "Cloud technology"],
+              [Network, "System integration"],
+              [ShieldCheck, "Security & reliability"],
+              [Code2, "Software engineering"],
+              [PanelsTopLeft, "Digital experience"],
+            ] as const
+          ).map(([Icon, name]) => (
             <div
               key={name}
               id={name === "System integration" ? "integration" : undefined}
@@ -178,7 +195,7 @@ export function TechnologyBentoGrid() {
     </section>
   );
 }
-export function ConversionSection({ product }) {
+export function ConversionSection({ product }: { product?: Product }) {
   return (
     <section className="section contact" id="contact">
       <AtmosphericBackdrop variant="horizon" />
@@ -193,18 +210,7 @@ export function ConversionSection({ product }) {
           description="Let’s explore what connected intelligence can do for your business."
         />
         <div className="actions">
-          <Button asChild>
-            <a
-              href={
-                "mailto:sales@cyloo.ai" +
-                (product
-                  ? "?subject=" + encodeURIComponent("Cyloo " + product.name)
-                  : "")
-              }
-            >
-              Start a conversation <ArrowUpRight size={16} />
-            </a>
-          </Button>
+          <Enquiry product={product?.name} />
           <Button asChild variant="outline">
             <Link href="/#products">Explore products</Link>
           </Button>

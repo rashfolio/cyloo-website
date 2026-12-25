@@ -14,7 +14,15 @@ const variants = cva(
     defaultVariants: { variant: "default" },
   },
 );
-export function Button({ asChild, variant, className, ...props }) {
+export function Button({
+  asChild,
+  variant,
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<"button"> & {
+  asChild?: boolean;
+  variant?: "default" | "outline";
+}) {
   const C = asChild ? Slot : "button";
   return (
     <C className={twMerge(clsx(variants({ variant }), className))} {...props} />

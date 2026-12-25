@@ -7,10 +7,10 @@
   --paper: white;
   --text: #10131d;
   --muted: #505969;
-  --accent: #293dd5;
+  --accent: #2f40cf;
   --soft: #f5f7fb;
   --line: #dce1ec;
-  --space: clamp(64px, 9vw, 136px);
+  --space: clamp(60px, 7.5vw, 116px);
   --gap: clamp(20px, 2vw, 32px);
 }
 [data-theme="dark"],
@@ -25,12 +25,11 @@
 }
 html {
   scroll-padding-top: 76px;
-  scroll-behavior: smooth;
 }
 body {
   background: var(--paper);
   color: var(--text);
-  font-family: Arial, sans-serif;
+
   letter-spacing: -0.016em;
 }
 .wrap {
@@ -176,7 +175,7 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(48px, 5.2vw, 88px);
+  font-size: clamp(48px, 5.6vw, 88px);
   max-width: 1000px;
   margin: 18px auto 20px;
 }
@@ -365,18 +364,6 @@ em {
 .techgrid article p {
   margin: 10px 0 24px;
 }
-.techgrid .showcase {
-  border-radius: 14px 14px 0 0;
-  max-height: 180px;
-  margin-top: auto;
-}
-.techgrid article:first-child .showcase {
-  max-height: none;
-  margin: 24px -28px 0;
-  flex: 1;
-  display: grid;
-  align-items: center;
-}
 .capabilities {
   display: flex;
   flex-wrap: wrap;
@@ -493,7 +480,7 @@ footer a {
   color: var(--muted);
 }
 .applications > div,
-.applications figure {
+.applications aside {
   grid-column: span 6;
 }
 .features {
@@ -529,7 +516,7 @@ footer a {
     grid-template-columns: repeat(2, 1fr);
   }
   .applications > div,
-  .applications figure {
+  .applications aside {
     grid-column: span 12;
   }
 }
@@ -592,9 +579,7 @@ footer a {
   .partner > div:last-child {
     max-width: 580px;
   }
-  .techgrid .showcase {
-    max-height: 300px;
-  }
+
   .explorer {
     padding: 0;
   }
@@ -694,5 +679,252 @@ footer a {
   }
   .navinner > div {
     justify-self: end;
+  }
+}
+.hero h1,
+h2 {
+  font-weight: 550;
+}
+.hero .atmosphere:before,
+.hero .atmosphere:after {
+  animation-iteration-count: 1;
+}
+.hero .atmosphere:after {
+  background: repeating-radial-gradient(
+    ellipse 105% 92% at 20% -40%,
+    transparent 0 8px,
+    #ffffff38 9px,
+    transparent 10px 14px
+  );
+  mask: linear-gradient(black, transparent 62%);
+}
+.contact .atmosphere {
+  background:
+    radial-gradient(ellipse 80% 96% at 50% 114%, #4f70ef70, transparent 70%),
+    var(--soft);
+}
+.contact .atmosphere:before {
+  display: none;
+}
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.switcher button {
+  min-height: 48px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.switcher button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.stories .editorial {
+  margin-top: 40px;
+  animation: enter 0.35s ease-out;
+}
+.stories .screen:has(.workspace) {
+  min-height: 260px;
+  display: grid;
+}
+.networkArt {
+  width: 100%;
+  margin: auto;
+  background: radial-gradient(ellipse, #3244b644, transparent 68%);
+}
+.workflow,
+.analytics {
+  margin: auto 0 26px;
+  padding: 22px 0;
+  font-size: 14px;
+}
+.workflow {
+  display: flex;
+  justify-content: space-around;
+  background: radial-gradient(ellipse, #344b9855, transparent);
+}
+.workflow > div {
+  position: relative;
+  text-align: center;
+  width: 33%;
+}
+.workflow svg {
+  margin: 0 auto 10px;
+  color: #86ddc2;
+}
+.workflow svg:first-child:not(:last-of-type) {
+  position: absolute;
+  left: -10%;
+  top: 20%;
+  color: #abbcff;
+  animation: signal 2s ease 2;
+}
+@keyframes signal {
+  50% {
+    translate: 5px;
+  }
+}
+.analytics {
+  padding: 0;
+}
+.analytics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  height: 116px;
+  border-bottom: 1px solid #38435e;
+}
+.analytics > div span {
+  width: 13%;
+  font-size: 12px;
+  text-align: center;
+  background: linear-gradient(#516ad1, #3342a1);
+  color: white;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: 6px;
+  border-radius: 5px 5px 0 0;
+}
+.pathPanel {
+  padding: clamp(24px, 5vw, 72px);
+  background: linear-gradient(
+    125deg,
+    var(--soft),
+    color-mix(in srgb, var(--accent) 14%, var(--paper))
+  );
+  border-radius: 16px;
+}
+.pathPanel strong {
+  display: block;
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0.4em 0 1em;
+}
+.pathPanel span {
+  color: var(--accent);
+  font-size: 14px;
+}
+.pathPanel > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--paper);
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.pathPanel svg {
+  margin-left: auto;
+  rotate: 90deg;
+}
+.pathPanel > div:last-child svg {
+  display: none;
+}
+.usecases {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 56px);
+}
+.usecases h3 {
+  margin-bottom: 20px;
+}
+.usecases p {
+  margin: 4px 0 22px;
+}
+.usecases a {
+  margin-right: 22px;
+}
+.art p {
+  min-height: 3em;
+}
+dialog {
+  margin: auto;
+  border-radius: 16px;
+  width: min(92vw, 480px);
+  background: var(--paper);
+  color: var(--text);
+  text-align: left;
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #060e2877;
+}
+dialog h2 {
+  font-size: 30px;
+}
+dialog .iconbtn {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+dialog label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+dialog input,
+dialog textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--muted);
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+  background: var(--paper);
+  font-size: 16px;
+}
+dialog p a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+@media (max-width: 620px) {
+  .switcher {
+    display: grid;
+    gap: 0;
+  }
+  .switcher button {
+    text-align: left;
+  }
+  .showcase.split,
+  .showcase.detail {
+    padding: 4%;
+  }
+  .hero h1 {
+    font-size: 8.15vw;
+  }
+  .hero .actions a {
+    padding-inline: 12px;
+  }
+  .footgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 14px;
+  }
+}
+@media (min-width: 621px) {
+  .catalog {
+    row-gap: 32px;
+  }
+  .product {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0;
+  }
+  .product .bento {
+    display: grid;
+    align-items: center;
+  }
+  .product h3 {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 850px) {
+  .links a {
+    touch-action: manipulation;
   }
 }

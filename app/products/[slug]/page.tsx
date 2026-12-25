@@ -1,3 +1,6 @@
+import { pageMetadata, StructuredData } from "@/lib/seo";
+import { industries } from "@/lib/industries";
+type Props = { params: Promise<{ slug: string }> };
 import {
   Hero,
   SectionHeading,
@@ -9,25 +12,33 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { products, demoLinks } from "@/lib/products";
 import { Button } from "@/components/ui/button";
-import { ProductShowcase } from "@/components/showcase";
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = products.find((p) => p.slug === slug);
-  return p ? { title: p.name, description: p.desc } : {};
+  return p ? pageMetadata("Cyloo " + p.name, p.desc, "/products/" + slug) : {};
 }
-export default async function Product({ params }) {
+export default async function Product({ params }: Props) {
   const { slug } = await params;
   const p = products.find((p) => p.slug === slug);
   if (!p) notFound();
   const url = demoLinks[slug];
   const demo =
-    URL.canParse(url) && new URL(url).protocol === "https:" ? url : null;
+    url && URL.canParse(url) && new URL(url).protocol === "https:" ? url : null;
 
   return (
     <div className="producthero">
+      <StructuredData
+        value={{
+          "@type": "SoftwareApplication",
+          name: "Cyloo " + p.name,
+          description: p.desc,
+          applicationCategory: "BusinessApplication",
+        }}
+      />
       <Hero
         label={"Cyloo " + p.name}
         title={p.tag}
@@ -55,7 +66,7 @@ export default async function Product({ params }) {
         </Button>
       </Hero>
       <section className="wrap section">
-        <SectionHeading label={"Cyloo " + p.name} title={p.summary} />
+        <SectionHeading label={"Cyloo " + p.name} title={p.position} />
         {slug === "e-invoicing" && (
           <p className="notice">
             Cyloo is not an accredited service provider. Regulated invoice
@@ -65,20 +76,12 @@ export default async function Product({ params }) {
         )}
 
         <EditorialFeature
-          product={
-            slug === "crm" ? "pipeline" : slug === "erp" ? "operations" : slug
-          }
-          label={p.features[0]}
-          title={p.benefits[0]}
-          description={p.desc}
-          background={p.background}
-        />
-        <EditorialFeature
           reverse
           detail
           product={slug + "-detail"}
           label={p.features[2]}
           title={p.benefits[2]}
+          description={p.workflow}
           background="horizon"
         />
       </section>
@@ -96,11 +99,30 @@ export default async function Product({ params }) {
               ))}
             </div>
           </div>
-          <ProductShowcase
-            product={slug}
-            backgroundVariant={p.background}
-            variant="browser"
-          />
+          <aside className="usecases">
+            <h3>Industry examples</h3>
+            {industries
+              .filter(([, key]) => key === slug)
+              .map(([name, , text]) => (
+                <div key={name}>
+                  <b>{name}</b>
+                  <p>{text}</p>
+                </div>
+              ))}
+            <h3>Related products</h3>
+            {products
+              .filter((item) => item.slug !== slug)
+              .map((item) => (
+                <Link
+                  className="more"
+                  key={item.slug}
+                  href={"/products/" + item.slug}
+                >
+                  {item.name}
+                  <ArrowUpRight />
+                </Link>
+              ))}
+          </aside>
         </div>
       </section>
       <ConversionSection product={p} />

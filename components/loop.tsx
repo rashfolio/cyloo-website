@@ -25,17 +25,17 @@ export function Loop() {
       <svg
         viewBox="0 0 640 640"
         aria-hidden="true"
-        style={{ transform: "rotate(" + (-30 + step * 90) + "deg)" }}
+        style={{ transform: "rotate(" + (-30 + step * 17) + "deg)" }}
       >
         <defs>
           <linearGradient id="blue" x2="85%" y2="100%">
-            <stop stopColor="#86ecff" />
+            <stop stopColor="#3ece90" />
             <stop offset=".32" stopColor="#368dff" />
             <stop offset=".6" stopColor="#243aff" />
             <stop offset="1" stopColor="#785aff" />
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#blue)" strokeWidth="1.35" opacity=".85">
+        <g fill="none" stroke="url(#blue)" strokeWidth="1.8" opacity=".85">
           {strands.map((d, i) => (
             <path key={i} d={d} />
           ))}
@@ -52,6 +52,16 @@ export function Loop() {
           <ArrowRight size={16} />
         </button>
       </div>
+      <p aria-live="polite">
+        {
+          [
+            "Understand information and context.",
+            "Transform information into understanding.",
+            "Turn understanding into purposeful action.",
+            "Continuously improve through experience.",
+          ][step]
+        }
+      </p>
     </div>
   );
 }

@@ -1,3 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata(
+  "Cyloo — Intelligent Business Platform",
+  "Explore connected business software, automation and AI from Dubai for sales, operations and finance in the UAE and beyond.",
+  "/",
+);
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,9 +16,8 @@ import {
   TechnologyBentoGrid,
   ConversionSection,
 } from "@/components/catalog";
-import { ProductShowcase } from "@/components/showcase";
+import { Stories } from "@/components/interactions";
 import { IndustryExplorer } from "@/components/industries";
-import { products } from "@/lib/products";
 
 function BrandStory() {
   return (
@@ -92,30 +97,32 @@ export default function Home() {
       <section className="soft">
         <div className="wrap section">
           <SectionHeading title="Built for the way business moves." />
-          <EditorialFeature
-            label="CRM"
-            title="Every relationship. Every opportunity."
-            description="Bring customer information, sales activities and opportunities into one connected workspace."
-            product="pipeline"
-            href="/products/crm"
-          />
-          <EditorialFeature
-            label="ERP"
-            title="Clarity across every operation."
-            description="Connect business processes and operational information through a unified enterprise experience."
-            product="operations"
-            href="/products/erp"
-            reverse
-            background="violet"
-          />
-          <EditorialFeature
-            label="Connected intelligence"
-            title="Intelligence where it matters."
-            description="Bring information, automation and decision-making closer to everyday business workflows."
-            product="intelligence"
-            href="#technology"
-            background="light"
-          />
+          <Stories>
+            <EditorialFeature
+              label="CRM"
+              title="Every relationship. Every opportunity."
+              description="See the conversations behind a deal before making your next call."
+              product="pipeline"
+              href="/products/crm"
+            />
+            <EditorialFeature
+              label="ERP"
+              title="Clarity across every operation."
+              description="Follow a purchase from the first stock review to delivery, keeping resources and finance in view."
+              product="operations"
+              href="/products/erp"
+              reverse
+              background="violet"
+            />
+            <EditorialFeature
+              label="Connected intelligence"
+              title="Intelligence where it matters."
+              description="Use sales activity to decide which opportunities need attention and what to do next."
+              product="intelligence"
+              href="#technology"
+              background="light"
+            />
+          </Stories>
         </div>
       </section>
       <TechnologyBentoGrid />
@@ -125,16 +132,7 @@ export default function Home() {
           title="Built around real business."
           description="Connected technology for the diverse environments in which modern businesses operate."
         />
-        <IndustryExplorer>
-          {products.map((p) => (
-            <ProductShowcase
-              key={p.slug}
-              product={p.slug}
-              backgroundVariant={p.background}
-              variant="split"
-            />
-          ))}
-        </IndustryExplorer>
+        <IndustryExplorer />
       </section>
       <BrandStory />
       <StrategicCollaboration />

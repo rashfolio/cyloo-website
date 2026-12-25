@@ -13,8 +13,17 @@ export function Header() {
   useEffect(() => {
     const scroll = () =>
       document
-        .querySelector("header")
+        .querySelector("header")!
         .classList.toggle("scrolled", window.scrollY > 12);
+    const header = document.querySelector("header")!;
+    const closeOutside = (event: Event) => {
+      if (!(event.target instanceof Node)) return;
+      const menu = header.querySelector("details")!;
+      if (!menu.contains(event.target)) menu.open = false;
+      if (!header.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     const scheme = matchMedia("(prefers-color-scheme: dark)");
@@ -26,6 +35,8 @@ export function Header() {
     };
     scheme.addEventListener("change", sync);
     return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       window.removeEventListener("scroll", scroll);
       scheme.removeEventListener("change", sync);
     };
@@ -37,8 +48,10 @@ export function Header() {
         if (e.key === "Escape") {
           setOpen(false);
           const header = e.currentTarget;
-          header.querySelector("details").open = false;
-          header.querySelector(open ? ".mobile" : "summary").focus();
+          header.querySelector("details")!.open = false;
+          header
+            .querySelector<HTMLElement>(open ? ".mobile" : "summary")
+            ?.focus();
         }
       }}
     >
@@ -47,12 +60,7 @@ export function Header() {
           <Logo />
         </Link>
         <nav aria-label="Main" className={open ? "links open" : "links"}>
-          <details
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget))
-                e.currentTarget.open = false;
-            }}
-          >
+          <details>
             <summary>
               Products <ChevronDown size={14} />
             </summary>
@@ -62,7 +70,7 @@ export function Header() {
                   key={p.slug}
                   href={"/products/" + p.slug}
                   onClick={(e) => {
-                    e.currentTarget.closest("details").open = false;
+                    e.currentTarget.closest("details")!.open = false;
                     setOpen(false);
                   }}
                 >
@@ -81,6 +89,13 @@ export function Header() {
               {n}
             </Link>
           ))}
+          <Link
+            className="sm:hidden"
+            href="/#contact"
+            onClick={() => setOpen(false)}
+          >
+            Let’s talk
+          </Link>
         </nav>
         <div className="flex items-center gap-3">
           <button
@@ -92,7 +107,11 @@ export function Header() {
                   ? "light"
                   : "dark";
               document.documentElement.dataset.theme = theme;
-              localStorage.setItem("cyloo-theme", theme);
+              try {
+                localStorage.setItem("cyloo-theme", theme);
+              } catch {
+                /* Session-only preference */
+              }
             }}
           >
             <Sun className="sun" size={19} />
@@ -111,9 +130,9 @@ export function Header() {
               setOpen(!open);
               if (!open) {
                 const summary = e.currentTarget
-                  .closest("header")
+                  .closest("header")!
                   .querySelector("summary");
-                requestAnimationFrame(() => summary.focus());
+                requestAnimationFrame(() => summary?.focus());
               }
             }}
           >
@@ -124,7 +143,13 @@ export function Header() {
     </header>
   );
 }
-export function Reveal({ children, className = "" }) {
+export function Reveal({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -179,7 +204,7 @@ export function Footer() {
           <Logo />
           <span>In strategic collaboration with Starline Group.</span>
           <span>Dubai, United Arab Emirates</span>
-          <span>© 2026 Cyloo. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Cyloo. All rights reserved.</span>
         </div>
       </div>
     </footer>

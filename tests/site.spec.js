@@ -39,7 +39,9 @@ for (const width of [375, 768, 1440]) {
   });
 }
 
-for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
+for (const width of [
+  320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920, 2560,
+]) {
   test("Theme and layout " + width, async ({ page }) => {
     test.setTimeout(90000);
     const errors = [];
@@ -95,3 +97,49 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("Workflow stories, enquiry, navigation and discovery", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Business operations" }).click();
+  await expect(page.locator(".stories")).toContainText(
+    "Clarity across every operation.",
+  );
+  await page.getByRole("button", { name: "Connected intelligence" }).click();
+  await expect(page.locator(".stories")).toContainText(
+    "Intelligence where it matters.",
+  );
+  for (const button of await page.locator(".industryRow button").all()) {
+    await button.click();
+    await expect(page.locator("#context h3")).toHaveText(
+      await button.innerText(),
+    );
+  }
+  await page.getByText("Start a conversation").click();
+  await page.getByText("Prepare email").click();
+  await expect(page.locator("input:invalid")).toHaveCount(2);
+  await page.getByLabel("Your name").fill("Example");
+  await page.getByLabel("Email address").fill("sample@example.org");
+  await page.getByLabel("How can we help?").fill("CRM & ERP");
+  await page.getByText("Prepare email").click();
+  await expect(page.getByText("Open email app")).toHaveAttribute(
+    "href",
+    /^mailto:sales@cyloo.ai.*CRM%20%26%20ERP/,
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).not.toBeVisible();
+  await page.locator(".product").first().click();
+  await expect(page).toHaveURL("/products/crm");
+  await page.goBack();
+  await expect(page.locator(".product")).toHaveCount(5);
+  await page.goForward();
+  await expect(page).toHaveURL("/products/crm");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    "https://cyloo-website-kcg4.vercel.app/products/crm",
+  );
+  expect((await page.goto("/missing-page"))?.status()).toBe(404);
+  await expect(page.getByText("Page not found")).toBeVisible();
+});

@@ -1,9 +1,4 @@
-"use client";
-import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { products } from "@/lib/products";
-const industries = [
+export const industries = [
   [
     "Real estate",
     "property",
@@ -61,32 +56,3 @@ const industries = [
     "Review sales opportunities alongside interaction history.",
   ],
 ];
-export function IndustryExplorer({ children }) {
-  const [active, set] = useState(0);
-  const [name, slug, description] = industries[active];
-  const index = products.findIndex((p) => p.slug === slug);
-  const panel = (
-    <div className="industryPanel" key={name} id="context" aria-live="polite">
-      {children[index]}
-      <h3>{name}</h3>
-      <p>{description}</p>
-      <Link href={"/products/" + slug} className="more">
-        Explore Cyloo {products[index].name}
-        <ArrowRight />
-      </Link>
-    </div>
-  );
-  return (
-    <div className="explorer">
-      {industries.map(([label], i) => (
-        <div className="industryRow" key={label}>
-          <button aria-pressed={i === active} onClick={() => set(i)}>
-            {label}
-            <ArrowRight size={18} />
-          </button>
-          {active === i && panel}
-        </div>
-      ))}
-    </div>
-  );
-}
