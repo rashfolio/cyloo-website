@@ -1,6 +1,4 @@
-# Cyloo website rebuild
-Next.js App Router, React JSX, Tailwind CSS, CSS, shadcn-style Radix/CVA Button, Framer Motion.
+# Cyloo website
+Initial website implementation. Next.js, React JSX, Tailwind CSS, Radix/CVA shadcn-style button, Framer Motion.
 
-Run `npm install`, copy `.env.example` to `.env.local`, fill verified demo URLs, then `npm run dev`. Production: `npm run build` and `npm start`.
-
-Five individual product routes, responsive navigation, theme switch, motion reveals, metadata and contact email links. Demo buttons fall back to email requests until actual URLs are supplied. Product visuals are conceptual, not screenshots. No backend, live deployment, or verified ASP partnership is included. Confirm legal identity, licence activities, feature claims, address, privacy/terms and partner permissions before publishing. No client logos or unverified customer claims included.
+Run `npm install` and `npm run dev`. For production run `npm run build` and `npm start`. Configure public demo URLs using `.env.example`. Until configured, demo CTAs request a demo by email. Brand wordmark and product visuals are placeholders pending official asset integration. Verify legal and product claims before deployment. Build and visual QA pending.
