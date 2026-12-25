@@ -1,4 +1,5 @@
 "use client";
+import { emails } from "@/lib/contact";
 import { useState, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Button } from "./ui/button";
@@ -63,7 +64,7 @@ export function Enquiry({ product }: { product?: string }) {
   const subject = encodeURIComponent(
     "Cyloo " + (product || "business software") + " enquiry",
   );
-  const href = "mailto:sales@cyloo.ai?subject=" + subject;
+  const href = "mailto:" + emails.sales + "?subject=" + subject;
   return (
     <>
       <Button asChild>
@@ -112,7 +113,7 @@ export function Enquiry({ product }: { product?: string }) {
           </button>
           <h2 id="enquiryTitle">Contact Cyloo</h2>
           <p>
-            Prepare a message for <a href={href}>sales@cyloo.ai</a>. You’ll send
+            Prepare a message for <a href={href}>{emails.sales}</a>. You’ll send
             it from your email app.
           </p>
           <label>

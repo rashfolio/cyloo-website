@@ -1,3 +1,4 @@
+import { office, phones, profiles } from "@/lib/contact";
 import { origin, preview, StructuredData } from "@/lib/seo";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
@@ -30,7 +31,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           value={{
             "@type": "Organization",
             name: "Cyloo",
-            url: origin.href,
+            url: "https://cyloo.ai",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: office.street + ", " + office.area,
+              addressLocality: office.city,
+              addressRegion: office.city,
+              addressCountry: office.countryCode,
+              postOfficeBoxNumber: office.box,
+            },
+            contactPoint: phones.map(({ number }) => ({
+              "@type": "ContactPoint",
+              telephone: number,
+            })),
+            sameAs: profiles.map(({ url }) => url),
             logo: new URL("/brand/cyloo-primary.svg", origin).href,
           }}
         />

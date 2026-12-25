@@ -1,3 +1,5 @@
+import { office } from "@/lib/contact";
+import { OfficePhones } from "./office-phones";
 import { Horizon } from "./geometry";
 import type { Product } from "@/lib/products";
 import { TechnologyArchitecture } from "./technology-architecture";
@@ -204,6 +206,10 @@ export function ConversionSection({ product }: { product?: Product }) {
           <Button asChild variant="outline">
             <Link href="/#products">Explore products</Link>
           </Button>
+        </div>
+        <div className="contactPhones">
+          <a href="#dubai-office">{office.label}</a>
+          <OfficePhones />
         </div>
       </div>
     </section>

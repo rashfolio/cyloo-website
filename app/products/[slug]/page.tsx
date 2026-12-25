@@ -1,3 +1,4 @@
+import { emails } from "@/lib/contact";
 import { pageMetadata, StructuredData } from "@/lib/seo";
 import { industries } from "@/lib/industries";
 type Props = { params: Promise<{ slug: string }> };
@@ -50,7 +51,9 @@ export default async function Product({ params }: Props) {
           <a
             href={
               demo ||
-              "mailto:sales@cyloo.ai?subject=" +
+              "mailto:" +
+                emails.sales +
+                "?subject=" +
                 encodeURIComponent("Cyloo " + p.name + " demo request")
             }
             target={demo ? "_blank" : undefined}

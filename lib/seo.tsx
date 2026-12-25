@@ -34,7 +34,7 @@ export function pageMetadata(
     },
   };
 }
-export function StructuredData({ value }: { value: Record<string, string> }) {
+export function StructuredData({ value }: { value: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"

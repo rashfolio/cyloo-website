@@ -1023,7 +1023,7 @@ details[open] summary svg {
   width: fit-content;
 }
 .footgrid {
-  grid-template-columns: 1.4fr repeat(4, 1fr);
+  grid-template-columns: minmax(235px, 1.4fr) repeat(4, 1fr);
 }
 @media (max-width: 1024px) {
   .footgrid {
@@ -1099,5 +1099,67 @@ details[open] summary svg {
   }
   details[open]:not(:focus-within)::details-content {
     opacity: 1;
+  }
+}
+
+.footerIdentity h2 {
+  margin: 24px 0 6px;
+}
+.footerIdentity address {
+  color: var(--muted);
+  font-style: normal;
+  line-height: 1.65;
+}
+.socialLinks,
+.contactPhones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.socialLinks a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.contactPhones {
+  margin-top: 16px;
+  column-gap: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.contactPhones a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.contactPhones a:first-child {
+  font-weight: 600;
+}
+.contactPhones a:hover {
+  color: var(--accent);
+}
+a[href^="tel:"] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1024px) {
+  .footgrid a[href^="tel:"] {
+    min-height: 44px;
+  }
+  .socialLinks {
+    order: -1;
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .contactPhones a:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+  .contactPhones,
+  .footgrid a[href^="tel:"] {
+    font-size: 13px;
   }
 }

@@ -1,4 +1,6 @@
 "use client";
+import { emails, office, profiles } from "@/lib/contact";
+import { OfficePhones } from "./office-phones";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -196,11 +198,11 @@ const groups = {
     ["Strategic collaboration", "/#collaboration"],
   ],
   Connect: [
-    ["General enquiries", "hello"],
-    ["Sales and partnerships", "sales"],
-    ["Support", "support"],
-    ["Finance", "finance"],
-  ].map(([label, user]) => [label, "mailto:" + user + "@cyloo.ai"]),
+    ["General enquiries", emails.general],
+    ["Sales and partnerships", emails.sales],
+    ["Support", emails.support],
+    ["Finance", emails.finance],
+  ].map(([label, address]) => [label, "mailto:" + address]),
 };
 export function Footer() {
   return (
@@ -216,7 +218,14 @@ export function Footer() {
               <br />
               Smarter business.
             </p>
-            <a href="mailto:hello@cyloo.ai">hello@cyloo.ai</a>
+            <h2 id="dubai-office">{office.label}</h2>
+            <address>
+              {office.street}
+              <br />
+              P.O. Box: {office.box}, {office.area}
+              <br />
+              {office.city}, {office.country}
+            </address>
           </div>
           {Object.entries(groups).map(([title, links]) => (
             <div key={title}>
@@ -226,12 +235,32 @@ export function Footer() {
                   {name}
                 </Link>
               ))}
+              {title === "Connect" && <OfficePhones />}
             </div>
           ))}
         </div>
         <div className="footbottom">
           <span>In strategic collaboration with Starline Group.</span>
-          <span>Dubai, United Arab Emirates</span>
+          <nav className="socialLinks" aria-label="Social profiles">
+            {profiles.map(({ name, url }) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"Cyloo on " + name + " (opens in a new tab)"}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <use href={"/brand/social.svg#" + name.toLowerCase()} />
+                </svg>
+              </a>
+            ))}
+          </nav>
           <span>© {new Date().getFullYear()} Cyloo. All rights reserved.</span>
         </div>
       </div>
