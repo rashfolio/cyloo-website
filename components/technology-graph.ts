@@ -59,35 +59,10 @@ export const groups = [
   },
 ] as const;
 export type NodeName = (typeof groups)[number]["nodes"][number][0];
-// Each intermediate stop receives a signal and returns it to the core.
-const workflows: NodeName[][] = [
-  [
-    "WhatsApp",
-    "AI Models",
-    "Business Context",
-    "Intelligent Agents",
-    "CRM",
-    "WhatsApp",
-  ],
-  ["Email", "Intelligent Agents", "Automation", "ERP", "Analytics"],
-  ["API Providers", "Integrations", "Webhooks", "Cloud Services", "ERP"],
-  ["Live Chat", "AI Models", "Intelligent Bots", "CRM", "Live Chat"],
-];
-export const legs = workflows.flatMap((flow, workflow) =>
-  flow.flatMap((name, i) => {
-    const last = i === flow.length - 1;
-    const leg = { name, workflow, related: flow[i - 1] };
-    return [
-      ...(i > 0 ? [{ ...leg, incoming: false, last }] : []),
-      ...(!last ? [{ ...leg, incoming: true, last: false }] : []),
-    ];
-  }),
-);
 export const nodes = groups.flatMap((g) =>
   g.nodes.map(([name, Icon], i) => ({
     name,
     Icon,
-
     side: g.side,
     index: i - (g.nodes.length - 1) / 2,
   })),
@@ -159,8 +134,6 @@ export function connect(
     start,
     end,
     d,
-    length:
-      Math.abs(dest - origin) +
-      Math.abs((vertical ? end[0] : end[1]) - across - offset),
+    side: node.side,
   };
 }

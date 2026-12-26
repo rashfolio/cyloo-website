@@ -1,27 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Accessibility } from "lucide-react";
-import {
-  connect,
-  groups,
-  legs,
-  nodes,
-  type NodeName,
-} from "./technology-graph";
+import { connect, groups, nodes, type NodeName } from "./technology-graph";
 import "./technology.css";
 
 function useConnections() {
   const canvas = useRef<HTMLDivElement>(null),
     core = useRef<HTMLDivElement>(null),
-    buttons = useRef(new Map<NodeName, HTMLSpanElement>());
+    anchors = useRef(new Map<NodeName, HTMLSpanElement>());
   const [paths, draw] = useState<ReturnType<typeof connect>[]>([]);
   useEffect(() => {
     const board = canvas.current!,
@@ -34,7 +21,7 @@ function useConnections() {
           nodes.map((n) =>
             connect(
               n,
-              buttons.current.get(n.name)!.getBoundingClientRect(),
+              anchors.current.get(n.name)!.getBoundingClientRect(),
               circle,
               box,
             ),
@@ -42,7 +29,7 @@ function useConnections() {
         );
     }
     const observer = new ResizeObserver(measure);
-    [board, hub, ...buttons.current.values()].forEach((el) =>
+    [board, hub, ...anchors.current.values()].forEach((el) =>
       observer.observe(el),
     );
     document.fonts.addEventListener("loadingdone", measure);
@@ -51,18 +38,15 @@ function useConnections() {
       document.fonts.removeEventListener("loadingdone", measure);
     };
   }, []);
-  return { canvas, core, buttons, paths };
+  return { canvas, core, anchors, paths };
 }
 
 function useNetworkMotion(visible: boolean) {
   const [disabled, toggle] = useState(false),
     [reduced, reduce] = useState(false),
     [hidden, hide] = useState(false);
-  const [index, advance] = useState(-1);
-  const progress = useMotionValue(0);
   const stationary = disabled || reduced;
   const stopped = stationary || hidden || !visible;
-  const clock = useRef<ReturnType<typeof animate<number>> | null>(null);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => reduce(media.matches),
@@ -76,79 +60,61 @@ function useNetworkMotion(visible: boolean) {
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
-  useEffect(() => {
-    if (stationary) return;
-    const leg = legs[index];
-    const duration = leg ? 1.1 : 0.4;
-    const hold = leg?.last ? 0.9 : 0;
-    progress.set(0);
-    const animation = animate(progress, [0, 1, 1], {
-      duration: duration + hold,
-      times: [0, duration / (duration + hold), 1],
-      ease: "linear",
-      onComplete: () => advance((index + 1) % legs.length),
-    });
-    animation.pause();
-    clock.current = animation;
-    return () => {
-      animation.stop();
-      clock.current = null;
-    };
-  }, [index, stationary, progress]);
-  useEffect(() => {
-    if (stopped) clock.current?.pause();
-    else clock.current?.play();
-  }, [stopped, index, stationary]);
-  return {
-    disabled,
-    toggle,
-    reduced,
-    stationary,
-    stopped,
-    progress,
-    leg: stationary ? undefined : legs[index],
-  };
+  return { disabled, toggle, reduced, stationary, stopped };
+}
+
+// Two signals per path. Nested dashes share a leading edge, so the fade
+// follows the actual elbows instead of a gradient fixed to the SVG viewport.
+const trail = [13, 11, 9, 7, 5, 3, 1] as const;
+const speed = 150;
+
+function Trace({
+  route,
+  phase,
+  emphasized,
+  stationary,
+}: {
+  route: ReturnType<typeof connect>;
+  phase: number;
+  emphasized: boolean;
+  stationary: boolean;
+}) {
+  const line = useRef<SVGPathElement>(null);
+  useLayoutEffect(() => {
+    const path = line.current!;
+    const period = path.getTotalLength() / (2 * speed);
+    path.parentElement!.style.setProperty("--period", period + "s");
+    path.parentElement!.style.setProperty("--delay", -phase * period + "s");
+  }, [route.d, phase]);
+  return (
+    <g data-link={route.name} data-group={route.side} data-hover={emphasized}>
+      <path className="arch-trace" ref={line} d={route.d} />
+      {!stationary && (
+        <g className="arch-pulse">
+          {trail.map((size, i) => (
+            <path
+              key={size}
+              d={route.d}
+              pathLength="100"
+              strokeDasharray={size + " " + (50 - size)}
+              strokeOpacity={0.12 + i * 0.065}
+            />
+          ))}
+        </g>
+      )}
+      <circle cx={route.start[0]} cy={route.start[1]} r="3" />
+      <circle cx={route.end[0]} cy={route.end[1]} r="2.6" />
+    </g>
+  );
 }
 
 export function TechnologyArchitecture() {
-  const { canvas, core, buttons, paths } = useConnections();
-  const visible = useInView(canvas, { amount: 0.25 });
-  const { disabled, toggle, reduced, stationary, stopped, progress, leg } =
-    useNetworkMotion(visible && !!paths.length);
-  const route = paths.find((p) => p.name === leg?.name);
-  const x = useSpring(0, { stiffness: 220, damping: 30 }),
-    y = useSpring(0, { stiffness: 220, damping: 30 });
-  const offset = useTransform(
-    progress,
-    [0, 1],
-    leg?.incoming ? [-100, 8] : [8, -100],
+  const { canvas, core, anchors, paths } = useConnections();
+  const visible = useInView(canvas);
+  const { disabled, toggle, reduced, stationary, stopped } = useNetworkMotion(
+    visible && !!paths.length,
   );
-  const opacity = useTransform(progress, [0, 0.08, 0.9, 1], [0, 1, 1, 0]);
-  useEffect(() => {
-    if (!route || stopped) {
-      x.jump(0);
-      y.jump(0);
-      return;
-    }
-    const dx = route.end[0] - canvas.current!.clientWidth / 2,
-      dy = route.end[1] - canvas.current!.clientHeight / 2;
-    const factor = 3.9 / Math.hypot(dx, dy);
-    x.set(dx * factor);
-    y.set(dy * factor);
-  }, [route, stopped, x, y, canvas]);
-  const active = (name: NodeName) =>
-    stationary
-      ? ["WhatsApp", "AI Models", "CRM"].includes(name)
-      : name === leg?.name;
-  const state = !leg
-    ? "idle"
-    : leg.incoming
-      ? "listening"
-      : leg.last
-        ? "success"
-        : leg.name.startsWith("AI") || leg.name === "Business Context"
-          ? "processing"
-          : "executing";
+  const [hover, setHover] = useState<NodeName | null>(null);
   return (
     <>
       <button
@@ -165,7 +131,6 @@ export function TechnologyArchitecture() {
         className="architecture"
         role="group"
         aria-label="Conceptual Cyloo technology ecosystem"
-        data-state={state}
         data-stop={stopped}
       >
         <span className="sr-only">
@@ -174,28 +139,15 @@ export function TechnologyArchitecture() {
         </span>
         <div className="arch-board" ref={canvas}>
           <svg className="arch-wires" aria-hidden="true">
-            {paths.map((p) => (
-              <g
+            {paths.map((p, i) => (
+              <Trace
                 key={p.name}
-                data-link={p.name}
-                data-active={active(p.name)}
-                data-related={leg?.related === p.name}
-              >
-                <path d={p.d} />
-                <circle cx={p.start[0]} cy={p.start[1]} r="3" />
-                <circle cx={p.end[0]} cy={p.end[1]} r="2.6" />
-              </g>
+                route={p}
+                phase={(i * 0.382) % 1}
+                emphasized={hover === p.name}
+                stationary={stationary}
+              />
             ))}
-            {route && (
-              <motion.g style={{ strokeDashoffset: offset, opacity }}>
-                <path
-                  className="arch-pulse"
-                  d={route.d}
-                  pathLength="100"
-                  strokeDasharray={1200 / route.length + " 100"}
-                />
-              </motion.g>
-            )}
           </svg>
           {groups.map((g) => (
             <div
@@ -203,6 +155,7 @@ export function TechnologyArchitecture() {
               role="group"
               aria-label={g.title}
               className={"arch-group " + g.side}
+              data-group={g.side}
             >
               <div className="arch-title">{g.title}</div>
               {g.nodes.map(([name, Icon]) => (
@@ -210,8 +163,8 @@ export function TechnologyArchitecture() {
                   key={name}
                   className="arch-node"
                   ref={(el) => {
-                    if (el) buttons.current.set(name, el);
-                    else buttons.current.delete(name);
+                    if (el) anchors.current.set(name, el);
+                    else anchors.current.delete(name);
                   }}
                   id={
                     name === "AI Models"
@@ -222,8 +175,11 @@ export function TechnologyArchitecture() {
                           ? "analytics"
                           : undefined
                   }
-                  data-active={active(name)}
-                  data-related={leg?.related === name}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "touch") setHover(name);
+                  }}
+                  onPointerLeave={() => setHover(null)}
+                  onPointerCancel={() => setHover(null)}
                 >
                   <Icon size={17} strokeWidth={1.5} />
                   {name}
@@ -244,7 +200,18 @@ export function TechnologyArchitecture() {
               }
             >
               <use href="/brand/cyloo-mascot.svg#part0" />
-              <motion.g style={{ x, y }}>
+              <motion.g
+                animate={
+                  stopped
+                    ? { x: 0, y: 0 }
+                    : { x: [0, -3.8, 0, 3.8, 0], y: [0, -0.4, -3.8, 0.4, 0] }
+                }
+                transition={
+                  stopped
+                    ? { duration: 0 }
+                    : { duration: 12, repeat: Infinity, ease: "easeInOut" }
+                }
+              >
                 <g className="arch-eyes">
                   <use href="/brand/cyloo-mascot.svg#part1" />
                   <use href="/brand/cyloo-mascot.svg#part2" />

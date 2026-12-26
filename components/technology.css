@@ -26,10 +26,20 @@
 .architecture {
   container-type: inline-size;
   color: var(--text);
-  --mint: #72e6bd;
-  --wire: #879edb;
-
-  --edge: #364560;
+  --highlight: #e9f6ff;
+  --energy: #507dff;
+}
+.architecture [data-group="top"] {
+  --circuit: #628bff;
+}
+.architecture [data-group="left"] {
+  --circuit: #42d7c2;
+}
+.architecture [data-group="right"] {
+  --circuit: #44a9ff;
+}
+.architecture [data-group="bottom"] {
+  --circuit: #8d83ff;
 }
 .arch-board {
   position: relative;
@@ -57,36 +67,43 @@
   inset: 0;
   pointer-events: none;
   fill: none;
-  stroke: var(--wire);
+
   stroke-linecap: round;
 }
-.arch-wires g[data-link] {
-  opacity: 0.68;
-  transition: opacity 0.18s;
+.arch-wires [data-link] {
+  stroke: var(--circuit);
 }
-.arch-wires g[data-link] path {
-  stroke-dasharray: 3 5;
+.arch-trace {
+  stroke-width: 1.2;
+  stroke-opacity: 0.4;
+  transition: stroke-opacity 0.18s;
+}
+.arch-wires [data-hover="true"] .arch-trace {
+  stroke-opacity: 0.95;
 }
 .arch-wires circle {
-  fill: #172548;
-  stroke-width: 1.4;
-}
-.arch-wires g[data-active="true"] {
-  opacity: 1;
-  stroke: var(--mint);
-}
-.arch-wires g[data-active="true"] path {
-  stroke-dasharray: none;
-  stroke-width: 1.4;
-}
-.arch-wires g[data-active="true"] circle {
-  fill: var(--mint);
+  fill: var(--circuit);
+  stroke-width: 1;
 }
 .arch-pulse {
-  stroke: white;
-  stroke-width: 2.5;
-
-  filter: drop-shadow(0 0 4px #3ece90);
+  stroke-width: 2;
+  animation: incoming-signal var(--period) linear var(--delay) infinite;
+}
+.arch-pulse path:nth-last-child(2) {
+  stroke: color-mix(in srgb, var(--highlight) 40%, var(--circuit));
+}
+.arch-pulse path:last-child {
+  stroke: var(--highlight);
+  stroke-opacity: 1;
+}
+/* Paths start at the core. Increasing the offset moves both heads inward. */
+@keyframes incoming-signal {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 50;
+  }
 }
 .arch-group,
 .arch-core {
@@ -134,8 +151,9 @@
   top: calc(100% + 14px);
 }
 .arch-node {
-  border: 1px solid var(--edge);
-  background: linear-gradient(#192640, #141e34);
+  border: 1px solid color-mix(in srgb, var(--circuit) 53%, #1b2842);
+  background: color-mix(in srgb, var(--circuit) 8%, #111c32);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--circuit) 7%, transparent);
   border-radius: 8px;
   min-height: 46px;
   padding: 0 14px;
@@ -143,8 +161,6 @@
   font-size: 14px;
   letter-spacing: -0.01em;
   color: #eef2ff;
-}
-.arch-node {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -163,7 +179,7 @@
   justify-content: start;
 }
 .arch-group svg {
-  color: #acbded;
+  color: var(--circuit);
   flex: none;
 }
 @container (min-width:660px) {
@@ -176,35 +192,11 @@
     padding-inline: 6px;
   }
 }
-.arch-group.top svg {
-  color: #bbb3ff;
-}
-.arch-group.left svg {
-  color: #83d8c1;
-}
-
-.arch-node:hover {
-  border-color: #849bce;
-}
-.arch-node[data-active="true"] {
-  background: #152f39;
-  border-color: #65cdaf;
-  box-shadow: 0 0 20px #3ece9018;
-}
-.arch-node[data-active="true"] svg {
-  color: var(--mint);
-}
-.arch-node[data-related="true"] {
-  border-color: #828fd7;
-}
-.arch-wires g[data-related="true"] {
-  stroke: #a3b2ff;
-  opacity: 0.9;
-}
-.arch-wires g[data-link] {
-  transition:
-    stroke 0.3s,
-    opacity 0.3s;
+@media (hover: hover) {
+  .arch-node:hover {
+    border-color: var(--circuit);
+    background: color-mix(in srgb, var(--circuit) 17%, #111c32);
+  }
 }
 #technology .wrap {
   position: relative;
@@ -248,7 +240,7 @@
   border-radius: 50%;
   background: radial-gradient(#293773, #131e46 70%);
   box-shadow:
-    0 0 60px #4154f14d,
+    0 0 60px color-mix(in srgb, var(--energy) 32%, transparent),
     inset 0 0 20px #4154f133;
   transition:
     box-shadow 0.3s,
@@ -264,27 +256,30 @@
 }
 .arch-core:after {
   inset: -1px;
-  border: 2px solid transparent;
+  padding: 1.5px;
+  border: none;
+  background: conic-gradient(#628bff, #8d83ff, #44a9ff, #42d7c2, #628bff);
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+  animation: orbit 22s linear infinite;
+  pointer-events: none;
 }
 .arch-core svg {
   width: 55%;
   height: auto;
 }
-.architecture:is(
-    [data-state="listening"],
-    [data-state="executing"],
-    [data-state="success"]
-  )
-  .arch-core {
-  box-shadow:
-    0 0 48px #3ece9055,
-    inset 0 0 24px #3ece902c;
-  border-color: var(--mint);
+.arch-core:before {
+  box-shadow: inset 0 0 24px #507dff38;
+  animation: core-light 5s ease-in-out infinite alternate;
 }
-.architecture:is([data-state="thinking"], [data-state="processing"])
-  .arch-core:after {
-  border-top-color: #bfcbff;
-  animation: orbit 2s linear infinite;
+@keyframes core-light {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes orbit {
   to {
@@ -308,6 +303,7 @@
   }
 }
 .architecture[data-stop="true"] *,
+.architecture[data-stop="true"] *:before,
 .architecture[data-stop="true"] *:after {
   animation-play-state: paused !important;
 }
@@ -332,6 +328,12 @@
   }
 }
 @container (max-width:659.99px) {
+  .arch-node {
+    box-shadow: none;
+  }
+  .arch-core {
+    box-shadow: 0 0 32px #507dff42;
+  }
   .arch-board {
     height: 888px;
   }
