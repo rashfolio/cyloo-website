@@ -1,0 +1,78 @@
+.section {
+  padding-top: var(--space);
+  text-align: center;
+}
+.section h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 52px);
+}
+.section p {
+  margin: 16px auto clamp(28px, 3vw, 48px);
+  text-wrap: balance;
+}
+.strip {
+  --width: 160;
+  --gap: 32;
+  overflow: clip;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+.strip:focus-visible {
+  mask-image: none;
+}
+.track {
+  display: flex;
+  width: max-content;
+  /* The trailing space belongs to each copy so the seam has the same gap. */
+  animation: travel calc((var(--width) + var(--gap)) * var(--count) * 1s / 35)
+    linear infinite paused;
+}
+.track ul {
+  display: flex;
+  gap: calc(var(--gap) * 1px);
+  padding-right: calc(var(--gap) * 1px);
+}
+.track img {
+  width: calc(var(--width) * 1px);
+  height: auto;
+  object-fit: contain;
+}
+.strip[data-running="true"]:not(:focus-within) .track {
+  animation-play-state: running;
+}
+@media (hover: hover) {
+  .strip[data-running="true"]:hover .track {
+    animation-play-state: paused;
+  }
+}
+@keyframes travel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 700px) {
+  .strip {
+    --width: 120;
+    --gap: 20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .track {
+    animation: none;
+  }
+  .track ul {
+    padding-right: 0;
+  }
+  .track ul[aria-hidden="true"] {
+    display: none;
+  }
+}

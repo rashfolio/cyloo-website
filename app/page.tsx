@@ -18,6 +18,7 @@ import {
   ConversionSection,
 } from "@/components/catalog";
 import { Stories } from "@/components/interactions";
+import { IntegrationMarquee } from "@/components/integration-marquee";
 import { IndustryExplorer } from "@/components/industries";
 
 function BrandStory() {
@@ -138,6 +139,7 @@ export default function Home() {
         </div>
       </section>
       <TechnologyBentoGrid />
+      <IntegrationMarquee />
       <section className="wrap section" id="industries">
         <SectionHeading
           label="03 / Industries"
