@@ -10,13 +10,14 @@
   justify-content: space-between;
   color: var(--muted);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--weight-control);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
 }
 .meta b {
   display: inline-block;
+  font-weight: var(--weight-emphasis);
   color: var(--text);
 }
 .meta:last-child {
@@ -29,7 +30,7 @@
   margin-block: clamp(24px, 2.5vw, 40px);
   font-size: clamp(64px, 6vw, 112px);
   line-height: 1;
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   letter-spacing: -0.012em;
   font-kerning: normal;
 }

@@ -15,7 +15,7 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html className={GeistSans.variable} lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
       </head>
-      <body className={GeistSans.className}>
+      <body>
         <a className="sr-only focus:not-sr-only" href="#main">
           Skip to content
         </a>

@@ -204,3 +204,48 @@ test("Cognitive loop follows scroll and temporary stage previews", async ({
   await page.keyboard.press("Tab");
   await expect(words.last()).not.toBeFocused();
 });
+
+test("Marketing typography uses real Geist weights and a two-line desktop hero", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const styles = await page.evaluate(() => {
+    const hero = document.querySelector(".hero h1");
+    const headings = [
+      ...document.querySelectorAll(
+        "h1,h2,h3,.links,.type-control,#philosophy li",
+      ),
+    ].filter((el) => !el.closest(".cyloo-demo,.story h3"));
+    return {
+      font: [...document.fonts].some(
+        (f) =>
+          f.family === "GeistSans" &&
+          f.weight === "100 900" &&
+          f.status === "loaded",
+      ),
+      realWeights: headings.every((el) => {
+        const style = getComputedStyle(el);
+        return (
+          style.fontFamily.includes("GeistSans") &&
+          style.fontWeight === "500" &&
+          style.fontSynthesisWeight === "none"
+        );
+      }),
+      lines: Math.round(
+        hero.clientHeight / parseFloat(getComputedStyle(hero).lineHeight),
+      ),
+      display: getComputedStyle(hero).fontSize,
+      section: getComputedStyle(document.querySelector("#products h2"))
+        .fontSize,
+    };
+  });
+  expect(styles).toEqual({
+    font: true,
+    realWeights: true,
+    lines: 2,
+    display: "72px",
+    section: "56px",
+  });
+});

@@ -4,6 +4,35 @@
 @tailwind utilities;
 
 :root {
+  --weight-body: 400;
+  --weight-heading: 500;
+  --weight-control: 500;
+  --weight-emphasis: 600;
+
+  --type-display: clamp(2.5rem, 5vw, 4.5rem);
+  --type-section: clamp(2rem, 4vw, 3.5rem);
+  --type-feature: clamp(1.75rem, 3vw, 2.75rem);
+  --type-card: clamp(1.25rem, 2vw, 1.75rem);
+  --type-subheading: clamp(1.125rem, 1.6vw, 1.5rem);
+  --type-lead: clamp(1rem, 1.4vw, 1.25rem);
+  --type-body: 1rem;
+  --type-control: 0.875rem;
+  --type-eyebrow: 0.8125rem;
+  --type-footer: 0.875rem;
+
+  --leading-display: 1.08;
+  --leading-section: 1.12;
+  --leading-feature: 1.15;
+  --leading-card: 1.25;
+  --leading-compact: 1.4;
+  --leading-body: 1.6;
+  --tracking-display: -0.045em;
+  --tracking-section: -0.035em;
+  --tracking-feature: -0.03em;
+  --tracking-card: -0.02em;
+  --tracking-subheading: -0.015em;
+  --tracking-lead: -0.01em;
+
   --paper: white;
   --text: #10131d;
   --muted: #505969;
@@ -31,9 +60,83 @@ html {
 body {
   background: var(--paper);
   color: var(--text);
-
-  letter-spacing: -0.016em;
+  font-synthesis-weight: none;
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
+  font-kerning: normal;
 }
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-heading);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--type-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+h2 {
+  font-size: var(--type-section);
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-section);
+}
+.editorial h3 {
+  font-size: var(--type-feature);
+  line-height: var(--leading-feature);
+  letter-spacing: var(--tracking-feature);
+}
+h3 {
+  font-size: var(--type-card);
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-card);
+}
+.story h3 {
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-compact);
+  letter-spacing: var(--tracking-subheading);
+}
+p {
+  text-wrap: pretty;
+}
+.heading p,
+.introActions p,
+.editorial p,
+.story p,
+.partner p {
+  font-size: var(--type-lead);
+  letter-spacing: var(--tracking-lead);
+}
+.type-control,
+.links,
+.more,
+.switcher button,
+.industryRow button,
+.contactPhones {
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+  line-height: var(--leading-compact);
+  letter-spacing: normal;
+}
+.eyebrow {
+  font-size: var(--type-eyebrow);
+  font-weight: var(--weight-control);
+  line-height: var(--leading-compact);
+  letter-spacing: 0.02em;
+}
+footer {
+  font-size: var(--type-footer);
+  line-height: var(--leading-body);
+}
+footer h2 {
+  font-size: var(--type-footer);
+  letter-spacing: normal;
+  line-height: var(--leading-compact);
+}
+
 .wrap {
   width: min(90%, 1280px);
   margin: auto;
@@ -98,7 +201,6 @@ summary,
 }
 .links {
   gap: 36px;
-  font-size: 15px;
 }
 summary {
   gap: 6px;
@@ -126,15 +228,16 @@ details > div {
   overflow: auto;
 }
 details a {
-  display: block;
+  display: grid;
+  grid-template-columns: 36px auto;
+  gap: 0 8px;
   padding: 12px;
   border-radius: 10px;
-  font-weight: 600;
 }
 details a span {
   display: block;
-  font-size: 13px;
-  font-weight: 400;
+  font-size: var(--type-eyebrow);
+  font-weight: var(--weight-body);
   color: var(--muted);
   margin-top: 3px;
 }
@@ -165,30 +268,14 @@ footer a:hover {
 .navinner .bg-brand {
   padding: 11px 20px;
 }
-h1,
-h2,
-h3 {
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
 h1 {
-  font-size: clamp(48px, 5.6vw, 88px);
   max-width: 1000px;
   margin: 18px auto 20px;
 }
 h2 {
-  font-size: clamp(36px, 4vw, 64px);
   margin-top: 18px;
 }
-h3 {
-  font-size: clamp(24px, 2vw, 32px);
-  letter-spacing: -0.035em;
-}
 p {
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.6;
   color: var(--muted);
   margin: 16px 0;
 }
@@ -201,9 +288,6 @@ p {
 }
 .eyebrow {
   color: var(--accent);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 .hero,
 .contact {
@@ -241,8 +325,6 @@ em {
   max-width: 560px;
   margin: auto;
   color: var(--muted);
-  font-size: clamp(17px, 1.45vw, 20px);
-  line-height: 1.48;
   text-wrap: balance;
 }
 .actions {
@@ -265,7 +347,6 @@ em {
   display: inline-flex;
   gap: 10px;
   color: var(--accent);
-  font-size: 15px;
   min-height: 44px;
 }
 .more svg {
@@ -325,9 +406,7 @@ em {
   max-width: 440px;
 }
 .editorial h3 {
-  font-size: clamp(32px, 3.2vw, 54px);
   margin-top: 16px;
-  letter-spacing: -0.05em;
 }
 .editorial figure,
 .partner .heading,
@@ -374,7 +453,8 @@ em {
   text-align: left;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 18px;
+  font-size: var(--type-body);
+  min-height: 48px;
   color: var(--muted);
 }
 .industryRow button svg {
@@ -410,7 +490,6 @@ em {
   margin-bottom: 18px;
 }
 footer {
-  font-size: 14px;
   padding-top: 72px;
 }
 .footgrid,
@@ -421,9 +500,6 @@ footer {
 }
 footer h2 {
   margin: 0 0 18px;
-  font-weight: 600;
-  letter-spacing: 0;
-  font-size: 15px;
 }
 footer a {
   display: block;
@@ -452,7 +528,7 @@ footer a {
 }
 .feature h3 {
   margin-top: 12px;
-  font-size: 22px;
+  font-size: min(1.5rem, var(--type-card));
 }
 .notice {
   border-left: 3px solid var(--accent);
@@ -554,12 +630,6 @@ footer a {
   }
 }
 @media (max-width: 620px) {
-  h1 {
-    font-size: clamp(32px, 8.4vw, 48px);
-  }
-  h2 {
-    font-size: 34px;
-  }
   .hero .wrap {
     width: 94%;
   }
@@ -604,20 +674,14 @@ footer a {
   }
 }
 @media (max-width: 620px) {
-  .hero h1 {
-    letter-spacing: -0.045em;
-  }
   .contact .atmosphere {
     opacity: 0.44;
   }
 }
 @media (max-width: 360px) {
-  .hero h1 {
-    font-size: 30px;
-  }
   .hero .actions a {
     padding-inline: 11px;
-    font-size: 13px;
+    font-size: var(--type-eyebrow);
   }
 }
 @media (min-width: 851px) {
@@ -631,10 +695,6 @@ footer a {
   .navinner > div {
     justify-self: end;
   }
-}
-.hero h1,
-h2 {
-  font-weight: 550;
 }
 .switcher {
   display: flex;
@@ -675,14 +735,14 @@ h2 {
 }
 .pathPanel strong {
   display: block;
-  font-size: clamp(24px, 2.4vw, 36px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-feature);
   margin: 0.4em 0 1em;
 }
 .pathPanel span {
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--type-control);
 }
 .pathPanel > .pathStep {
   display: flex;
@@ -727,7 +787,7 @@ dialog::backdrop {
   background: #060e2877;
 }
 dialog h2 {
-  font-size: 30px;
+  font-size: var(--type-card);
 }
 dialog .iconbtn {
   position: absolute;
@@ -737,7 +797,7 @@ dialog .iconbtn {
 dialog label {
   display: block;
   margin-bottom: 16px;
-  font-size: 14px;
+  font-size: var(--type-control);
 }
 dialog input,
 dialog textarea {
@@ -748,7 +808,7 @@ dialog textarea {
   border-radius: 8px;
   margin-top: 6px;
   background: var(--paper);
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 dialog p a {
   color: var(--accent);
@@ -765,9 +825,6 @@ dialog p a {
   .showcase.split,
   .showcase.detail {
     padding: 4%;
-  }
-  .hero h1 {
-    font-size: 8.15vw;
   }
   .hero .actions a {
     padding-inline: 12px;
@@ -796,17 +853,14 @@ dialog p a {
   }
 }
 @media (max-width: 850px) {
-  .links a {
-    touch-action: manipulation;
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.65vw, 3.5rem);
+  }
+  .producthero h1 {
+    text-wrap: pretty;
   }
 }
 
-details a {
-  display: grid;
-  grid-template-columns: 36px auto;
-  gap: 0 8px;
-  font-weight: 500;
-}
 details a svg {
   grid-row: span 2;
   padding: 7px;
@@ -818,7 +872,7 @@ details a svg {
   stroke-width: 1.5;
 }
 details a b {
-  font-weight: 550;
+  font-weight: inherit;
 }
 details summary svg {
   transition: rotate 0.2s;
@@ -850,16 +904,9 @@ details[open] summary svg {
   .heroCopy h1 {
     grid-column: span 8;
     margin: 0;
-    font-size: clamp(44px, 5.56vw, 79px);
-    letter-spacing: -0.055em;
-    text-wrap: pretty;
   }
   .introActions {
     grid-column: span 4;
-  }
-  .introActions p {
-    font-size: clamp(16px, 1.35vw, 19px);
-    text-wrap: pretty;
   }
   .introActions .actions {
     justify-content: flex-start;
@@ -868,15 +915,11 @@ details[open] summary svg {
   .introActions a {
     padding-inline: clamp(12px, 1.42vw, 24px);
   }
-  .producthero .hero h1 {
-    font-size: clamp(44px, 4.7vw, 68px);
-    text-wrap: balance;
-  }
 }
 @media (min-width: 851px) and (max-width: 1130px) {
   .heroCopy h1 {
     grid-column: span 7;
-    font-size: 4.85vw;
+    font-size: min(4.85vw, var(--type-display));
   }
   .introActions {
     grid-column: span 5;
@@ -885,7 +928,7 @@ details[open] summary svg {
     gap: 8px;
   }
   .introActions a {
-    font-size: 13px;
+    font-size: var(--type-eyebrow);
     padding-inline: 12px;
   }
 }
@@ -938,7 +981,7 @@ details[open] summary svg {
 .pathPanel strong {
   width: 60%;
   min-height: 2.6em;
-  line-height: 1.15;
+  line-height: var(--leading-feature);
 }
 .pathStep {
   position: relative;
@@ -955,22 +998,19 @@ details[open] summary svg {
   align-items: center;
   gap: 18px;
   margin-bottom: 24px;
-  font-size: clamp(18px, 1.65vw, 26px);
-  font-weight: 550;
-  letter-spacing: -0.04em;
+  font-size: var(--type-subheading);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-card);
 }
 .lockup span + span {
   color: var(--muted);
-  font-weight: 400;
+  font-weight: var(--weight-body);
 }
 .lockup .logo {
   width: clamp(92px, 8vw, 124px);
 }
 .partner {
   border-top: 1px solid var(--line);
-}
-.partner h2 {
-  font-size: clamp(34px, 3.6vw, 54px);
 }
 .contact {
   background: var(--soft);
@@ -981,8 +1021,8 @@ details[open] summary svg {
   mask: linear-gradient(90deg, black, transparent 28%, transparent 72%, black);
 }
 .footerIdentity p {
-  font-size: 16px;
-  letter-spacing: -0.035em;
+  font-size: var(--type-body);
+  letter-spacing: var(--tracking-lead);
   color: var(--text);
   margin-bottom: 8px;
 }
@@ -1007,9 +1047,6 @@ details[open] summary svg {
   .contact .horizonLines {
     opacity: 0.35;
   }
-  .pathPanel strong {
-    font-size: 22px;
-  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   details:not(:focus-within)::details-content {
@@ -1029,7 +1066,7 @@ details[open] summary svg {
 .footerIdentity address {
   color: var(--muted);
   font-style: normal;
-  line-height: 1.65;
+  line-height: var(--leading-body);
 }
 .socialLinks,
 .contactPhones {
@@ -1047,7 +1084,6 @@ details[open] summary svg {
 .contactPhones {
   margin-top: 16px;
   column-gap: 20px;
-  font-size: 14px;
   color: var(--muted);
 }
 .contactPhones a {
@@ -1056,7 +1092,7 @@ details[open] summary svg {
   min-height: 44px;
 }
 .contactPhones a:first-child {
-  font-weight: 600;
+  font-weight: var(--weight-emphasis);
 }
 .contactPhones a:hover {
   color: var(--accent);
@@ -1081,6 +1117,6 @@ a[href^="tel:"] {
   }
   .contactPhones,
   .footgrid a[href^="tel:"] {
-    font-size: 13px;
+    font-size: var(--type-eyebrow);
   }
 }

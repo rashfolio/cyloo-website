@@ -10,18 +10,15 @@
 }
 #technology .eyebrow {
   grid-column: 1/-1;
-  font-size: 11px;
-  letter-spacing: 0.13em;
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
 }
 #technology h2 {
-  font-size: clamp(38px, 4.3vw, 64px);
-  line-height: 1.06;
   margin: 0;
-  letter-spacing: -0.046em;
 }
 #technology p {
   margin: 0;
-  font-size: 17px;
+  color: #c4cfe4;
 }
 .architecture {
   container-type: inline-size;
@@ -144,7 +141,7 @@
   text-transform: uppercase;
   color: #afbfdf;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: var(--weight-control);
 }
 .bottom .arch-title {
   bottom: auto;
@@ -157,8 +154,8 @@
   border-radius: 8px;
   min-height: 46px;
   padding: 0 14px;
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: var(--weight-control);
+  font-size: var(--type-control);
   letter-spacing: -0.01em;
   color: #eef2ff;
   display: flex;
@@ -383,5 +380,10 @@
   }
   #technology h2 {
     margin: 16px 0;
+  }
+}
+@media (max-width: 389px) {
+  #technology h2 br {
+    display: none;
   }
 }
