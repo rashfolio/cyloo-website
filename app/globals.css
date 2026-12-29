@@ -1081,6 +1081,26 @@ details[open] summary svg {
   height: 44px;
   padding: 0;
 }
+/* Lighter silhouettes need slightly more area than the solid marks. */
+.socialLinks svg[data-brand="Instagram"],
+.socialLinks svg[data-brand="X"] {
+  width: 19px;
+  height: 19px;
+}
+.socialLinks svg[data-brand="Threads"] {
+  width: 20px;
+  height: 20px;
+}
+.socialLinks a:focus-visible {
+  color: var(--accent);
+  border-radius: 8px;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .socialLinks a {
+    transition: none;
+  }
+}
 .contactPhones {
   margin-top: 16px;
   column-gap: 20px;

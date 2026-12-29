@@ -179,7 +179,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
                 <option key={topic}>{topic}</option>
               ))}
             </select>
-            <ChevronDown size={16} />
+            <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
           </div>
           {error("interest")}
         </div>
@@ -201,7 +201,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
       <div className={s.submit}>
         <Button type="submit" disabled={disabled}>
           {pending ? "Sending…" : enabled ? "Send enquiry" : "Prepare email"}
-          <ArrowUpRight size={16} />
+          <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
         </Button>
         <p>Your information will only be used to respond to your enquiry.</p>
       </div>

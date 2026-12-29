@@ -290,3 +290,81 @@ for (const colorScheme of ["light", "dark"])
       ).toBe("none");
     },
   );
+
+test("Contact icons share their optical grid and preserve filled brand glyphs", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  const icons = page.locator("#teams svg");
+  await expect(icons).toHaveCount(5);
+  for (const [i, name] of [
+    "mail",
+    "briefcase-business",
+    "handshake",
+    "headset",
+    "wallet",
+  ].entries()) {
+    await expect(icons.nth(i)).toHaveClass(new RegExp("lucide-" + name));
+    await expect(icons.nth(i)).toHaveAttribute("width", "22");
+  }
+  for (const icon of await page.locator("main .lucide").all()) {
+    await expect(icon).toHaveAttribute("stroke-width", "1.75");
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+  }
+  const office = page.locator("main address a[href^='https://wa.me/']");
+  const floating = page.locator(".whatsapp");
+  await expect(office).toHaveAttribute(
+    "href",
+    await floating.getAttribute("href"),
+  );
+  await expect(office.locator("path")).toHaveAttribute(
+    "d",
+    await floating.locator("path").getAttribute("d"),
+  );
+  await expect(floating.locator("svg")).toHaveAttribute("width", "28");
+  await expect(page.locator("main textarea")).toHaveCSS("min-height", "104px");
+  for (const [index, brand] of [
+    "linkedin",
+    "instagram",
+    "facebook",
+    "x",
+    "pinterest",
+    "threads",
+  ].entries()) {
+    const link = page.locator(".socialLinks a").nth(index);
+    await expect(link.locator("use")).toHaveAttribute(
+      "href",
+      "/brand/social.svg#" + brand,
+    );
+    await expect(link.locator("svg")).toHaveAttribute("fill", "currentColor");
+    await expect(link).toHaveCSS("width", "44px");
+  }
+});
+test("Map framing, accessible actions and shortcut clearance", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  await expect(page.locator("figcaption")).toContainText(
+    "Al-Zarooni Building · Office 703",
+  );
+  for (const name of ["Get directions", "Open in Google Maps"]) {
+    const action = page.getByRole("link", { name });
+    await expect(action).toHaveAttribute("target", "_blank");
+    await expect(action).toHaveAttribute("rel", "noopener noreferrer");
+    await action.focus();
+    await expect(action).toBeFocused();
+    await expect(action.locator("svg")).toHaveAttribute("width", "16");
+  }
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 844 });
+    const map = await page.locator("iframe").boundingBox();
+    const button = await page.locator(".whatsapp").boundingBox();
+    expect(map.x + map.width).toBeLessThanOrEqual(button.x);
+    expect(button.width).toBeGreaterThanOrEqual(width <= 850 ? 48 : 52);
+    expect(button.height).toBe(button.width);
+    expect(map.height).toBeCloseTo(
+      Math.max(280, map.width * (width <= 620 ? 0.75 : 0.625)),
+      0,
+    );
+  }
+});

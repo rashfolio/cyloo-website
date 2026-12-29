@@ -1,14 +1,16 @@
 import {
   ArrowDown,
-  ArrowUpRight,
+  BriefcaseBusiness,
   Handshake,
   Headset,
-  MessageSquare,
-  Receipt,
+  Mail,
+  Wallet,
   MapPin,
-  MessageCircle,
+  Navigation,
+  ExternalLink,
   Phone,
 } from "lucide-react";
+import { WhatsAppGlyph } from "@/components/whatsapp";
 import { OfficePhones } from "@/components/office-phones";
 import { emails, office, phones, whatsapp } from "@/lib/contact";
 import { origin, pageMetadata, StructuredData } from "@/lib/seo";
@@ -28,13 +30,13 @@ const directions =
   "https://www.google.com/maps/dir/?api=1&destination=" + query;
 const contacts = [
   [
-    MessageSquare,
+    Mail,
     "General enquiries",
     "For questions, information and general assistance.",
     emails.general,
   ],
   [
-    ArrowUpRight,
+    BriefcaseBusiness,
     "Sales and product enquiries",
     "Explore Cyloo products and enterprise solutions.",
     emails.sales,
@@ -51,7 +53,7 @@ const contacts = [
     "Get assistance with Cyloo products and services.",
     emails.support,
   ],
-  [Receipt, "Finance", "For billing and financial enquiries.", emails.finance],
+  [Wallet, "Finance", "For billing and financial enquiries.", emails.finance],
 ] as const;
 
 function SignalLines() {
@@ -105,7 +107,8 @@ export default function Contact() {
               here to help you move forward.
             </p>
             <a href="#teams">
-              Contact a team directly <ArrowDown size={16} />
+              Contact a team directly{" "}
+              <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <SignalLines />
           </div>
@@ -125,7 +128,7 @@ export default function Contact() {
           {contacts.map(([Icon, label, detail, email]) => (
             <li key={label}>
               <a href={"mailto:" + email}>
-                <Icon size={21} strokeWidth={1.5} />
+                <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
                 <span>
                   <strong>{label}</strong>
                   <span>{detail}</span>
@@ -143,7 +146,7 @@ export default function Contact() {
               Based in Dubai. <span>Built for what&apos;s next.</span>
             </h2>
             <address>
-              <MapPin size={18} />
+              <MapPin size={20} strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <strong>{office.label}</strong>
                 {office.street}
@@ -152,13 +155,13 @@ export default function Contact() {
                 <br />
                 {office.city}, United Arab Emirates
               </div>
-              <Phone size={18} />
+              <Phone size={20} strokeWidth={1.75} aria-hidden="true" />
               <div className={s.calls}>
                 <OfficePhones />
               </div>
-              <MessageCircle size={18} />
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp {phones[0].display}
+                <WhatsAppGlyph size={20} />
+                <span>WhatsApp {phones[0].display}</span>
               </a>
             </address>
             <a
@@ -167,20 +170,23 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get directions <ArrowUpRight size={16} />
+              <Navigation size={16} strokeWidth={1.75} aria-hidden="true" /> Get
+              directions
             </a>
           </div>
-          <div>
+          <figure className={s.place}>
             <iframe
               className={s.map}
               title="Google Maps search for Cyloo Dubai Office at Al-Zarooni Building, Al-Rigga"
-              src={"https://www.google.com/maps?q=" + query + "&output=embed"}
+              src={
+                "https://www.google.com/maps?q=" + query + "&z=15&output=embed"
+              }
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
-            <div className={s.caption}>
-              <span>Building location · Office 703</span>
+            <figcaption className={s.caption}>
+              <span>Al-Zarooni Building · Office 703</span>
               <a
                 href={
                   "https://www.google.com/maps/search/?api=1&query=" + query
@@ -188,10 +194,11 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in Google Maps <ArrowUpRight size={16} />
+                Open in Google Maps{" "}
+                <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </>
