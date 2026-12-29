@@ -102,7 +102,7 @@ export default function Home() {
           </Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="#contact">
+          <Link href="/contact">
             Talk to us <ArrowUpRight size={17} />
           </Link>
         </Button>

@@ -104,18 +104,12 @@ export function Header() {
             ["Technology", "/#technology"],
             ["Industries", "/#industries"],
             ["About", "/#about"],
+            ["Contact", "/contact"],
           ].map(([n, u]) => (
             <Link key={n} href={u} onClick={() => setOpen(false)}>
               {n}
             </Link>
           ))}
-          <Link
-            className="sm:hidden"
-            href="/#contact"
-            onClick={() => setOpen(false)}
-          >
-            Let’s talk
-          </Link>
         </nav>
         <div className="flex items-center gap-3">
           <button
@@ -138,7 +132,7 @@ export function Header() {
             <Moon className="moon" size={19} />
           </button>
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/#contact" onClick={() => setOpen(false)}>
+            <Link href="/contact" onClick={() => setOpen(false)}>
               Let&apos;s talk <ArrowUpRight size={16} />
             </Link>
           </Button>
@@ -194,6 +188,7 @@ const groups = {
   ],
   Company: [
     ["About Cyloo", "/#about"],
+    ["Contact", "/contact"],
     ["Our philosophy", "/#philosophy"],
     ["Strategic collaboration", "/#collaboration"],
   ],

@@ -62,3 +62,99 @@ test("Office links and organisation metadata share the approved details", async 
   });
   expect(org[0].address).not.toHaveProperty("postalCode");
 });
+
+test("Contact navigation, metadata, directions and local handoff", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.getByText("Talk to us", { exact: true })).toHaveAttribute(
+    "href",
+    "/contact",
+  );
+  await page.getByLabel("Toggle menu").click();
+  await page
+    .locator("header nav")
+    .getByText("Contact", { exact: true })
+    .click();
+  await expect(page.getByLabel("Toggle menu")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(page).toHaveURL("/contact");
+  await expect(page).toHaveTitle(
+    "Contact Cyloo | Intelligent Business Technology",
+  );
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    "https://cyloo-website-kcg4.vercel.app/contact",
+  );
+  await expect(page.locator("footer a[href='/contact']")).toHaveCount(1);
+  const map = new URL(
+    await page.getByText("Get directions").getAttribute("href"),
+  );
+  expect(map.searchParams.get("destination")).toBe(
+    "Office No. 703, Al-Zarooni Building, Al-Rigga, Dubai, UAE",
+  );
+  const form = page.locator("form");
+  await form.locator("button").click();
+  await expect(form.locator("input:invalid")).toHaveCount(2);
+  await page.getByLabel("Full name").fill("Sample Visitor");
+  await page.getByLabel("Work email").fill("test@example.org");
+  await page.getByLabel("How can we help?").selectOption("CRM");
+  await page.getByLabel("Tell us more").fill("CRM & ERP");
+  await page.getByLabel("Phone number").fill("+971 50 000 0000");
+  if (await form.getByText("Prepare email").count()) {
+    await form.locator("button").click();
+    await expect(form.getByRole("status")).toContainText(
+      "Nothing has been sent",
+    );
+    await expect(form.getByText("Open email app")).toHaveAttribute(
+      "href",
+      /^mailto:hello@cyloo.ai.*CRM%20%26%20ERP/,
+    );
+  }
+});
+test("Every public page includes a single accessible WhatsApp shortcut", async ({
+  page,
+}) => {
+  for (const path of [
+    "/",
+    "/contact",
+    ...["crm", "property", "erp", "pos", "e-invoicing"].map(
+      (s) => "/products/" + s,
+    ),
+  ]) {
+    await page.goto(path);
+    const link = page.getByRole("link", {
+      name: "Chat with Cyloo on WhatsApp",
+    });
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute("target", "_blank");
+    const url = new URL(await link.getAttribute("href"));
+    expect(url.origin + url.pathname).toBe("https://wa.me/971541693343");
+    expect(url.searchParams.get("text")).toBe(
+      "Hi Cyloo, I'd like to know more about your products and solutions.",
+    );
+    await link.focus();
+    await expect(link).toBeFocused();
+  }
+});
+
+test("The WhatsApp shortcut clears form actions and footer links", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 820 });
+    const covered = await page.evaluate(() => {
+      const edge = document
+        .querySelector(".whatsapp")
+        .getBoundingClientRect().left;
+      return [...document.querySelectorAll("form button,footer a")]
+        .filter((a) => a.getBoundingClientRect().right > edge + 1)
+        .map((a) => a.textContent);
+    });
+    expect(covered, String(width)).toEqual([]);
+  }
+});

@@ -23,7 +23,7 @@
 .architecture {
   container-type: inline-size;
   color: var(--text);
-  --highlight: #e9f6ff;
+  --cycle: 4.8s ease-in-out infinite;
   --energy: #507dff;
 }
 .architecture [data-group="top"] {
@@ -71,35 +71,25 @@
   stroke: var(--circuit);
 }
 .arch-trace {
-  stroke-width: 1.2;
-  stroke-opacity: 0.4;
-  transition: stroke-opacity 0.18s;
+  stroke-width: 1.25;
+  stroke-opacity: 0.58;
+  animation: circuit-light var(--cycle);
 }
 .arch-wires [data-hover="true"] .arch-trace {
-  stroke-opacity: 0.95;
+  stroke-width: 1.8;
+  stroke: color-mix(in srgb, var(--circuit), #a1deff 40%);
 }
 .arch-wires circle {
   fill: var(--circuit);
-  stroke-width: 1;
+  stroke: none;
 }
-.arch-pulse {
-  stroke-width: 2;
-  animation: incoming-signal var(--period) linear var(--delay) infinite;
-}
-.arch-pulse path:nth-last-child(2) {
-  stroke: color-mix(in srgb, var(--highlight) 40%, var(--circuit));
-}
-.arch-pulse path:last-child {
-  stroke: var(--highlight);
-  stroke-opacity: 1;
-}
-/* Paths start at the core. Increasing the offset moves both heads inward. */
-@keyframes incoming-signal {
-  from {
-    stroke-dashoffset: 0;
+@keyframes circuit-light {
+  0%,
+  100% {
+    stroke-opacity: 0.42;
   }
-  to {
-    stroke-dashoffset: 50;
+  48% {
+    stroke-opacity: 0.87;
   }
 }
 .arch-group,
@@ -148,7 +138,8 @@
   top: calc(100% + 14px);
 }
 .arch-node {
-  border: 1px solid color-mix(in srgb, var(--circuit) 53%, #1b2842);
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--circuit) 30%, #1b2842);
   background: color-mix(in srgb, var(--circuit) 8%, #111c32);
   box-shadow: 0 0 16px color-mix(in srgb, var(--circuit) 7%, transparent);
   border-radius: 8px;
@@ -166,6 +157,37 @@
     border-color 0.2s,
     box-shadow 0.2s;
   white-space: nowrap;
+}
+.arch-node::before,
+.arch-core::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+}
+.arch-node::before {
+  background: linear-gradient(
+    115deg,
+    var(--circuit),
+    var(--energy) 55%,
+    var(--circuit)
+  );
+  animation: node-light var(--cycle);
+  opacity: 0.45;
+}
+@keyframes node-light {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  48% {
+    opacity: 0.64;
+  }
 }
 .arch-group .arch-node {
   min-width: clamp(112px, 12cqw, 154px);
@@ -209,13 +231,20 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0 10px;
-  color: #bac3d4;
+  color: #bacbe8;
+  justify-content: center;
+  border-radius: 50%;
+  background: #96b6ff0d;
+  border: 1px solid #96b6ff30;
+  transition: background-color 0.2s;
   font-size: 12px;
   z-index: 1;
 }
 .arch-preference span {
   position: absolute;
-  right: 42px;
+  right: 48px;
+  padding: 4px 8px;
+  border-radius: 6px;
   white-space: nowrap;
   background: #090e1b;
   opacity: 0;
@@ -225,6 +254,7 @@
   opacity: 1;
 }
 .arch-preference[aria-pressed="true"] {
+  background: #42d7c215;
   color: #72e6bd;
 }
 .arch-core {
@@ -243,61 +273,44 @@
     box-shadow 0.3s,
     border-color 0.3s;
 }
-.arch-core:before,
-.arch-core:after {
+.arch-core:before {
   content: "";
   position: absolute;
-  border-radius: 50%;
   inset: 7px;
+  border-radius: 50%;
   border: 1px solid #8198f568;
+  box-shadow: inset 0 0 24px #507dff28;
 }
-.arch-core:after {
-  inset: -1px;
+.arch-core::after {
   padding: 1.5px;
-  border: none;
-  background: conic-gradient(#628bff, #8d83ff, #44a9ff, #42d7c2, #628bff);
-  mask:
-    linear-gradient(black 0 0) content-box exclude,
-    linear-gradient(black 0 0);
-  animation: orbit 22s linear infinite;
-  pointer-events: none;
+  background: conic-gradient(
+    #628bff,
+    #44a9ff,
+    #42d7c2,
+    #628bff,
+    #8d83ff,
+    #628bff
+  );
+  opacity: 0.76;
+  animation: hub-light var(--cycle);
 }
 .arch-core svg {
   width: 55%;
   height: auto;
 }
-.arch-core:before {
-  box-shadow: inset 0 0 24px #507dff38;
-  animation: core-light 5s ease-in-out infinite alternate;
-}
-@keyframes core-light {
-  from {
-    opacity: 0.5;
+@keyframes hub-light {
+  0%,
+  100% {
+    opacity: 0.44;
   }
-  to {
+  59% {
     opacity: 1;
   }
 }
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.arch-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 6s infinite;
-}
-@keyframes blink {
-  0%,
-  96%,
-  99%,
-  100% {
-    transform: scaleY(1);
-  }
-  97.5% {
-    transform: scaleY(0.06);
-  }
+.architecture[data-static="true"] .arch-trace,
+.architecture[data-static="true"] .arch-node::before,
+.architecture[data-static="true"] .arch-core::after {
+  animation: none;
 }
 .architecture[data-stop="true"] *,
 .architecture[data-stop="true"] *:before,

@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { Accessibility } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { AudioWaveform } from "lucide-react";
 import { connect, groups, nodes, type NodeName } from "./technology-graph";
 import "./technology.css";
 
@@ -63,51 +63,6 @@ function useNetworkMotion(visible: boolean) {
   return { disabled, toggle, reduced, stationary, stopped };
 }
 
-// Two signals per path. Nested dashes share a leading edge, so the fade
-// follows the actual elbows instead of a gradient fixed to the SVG viewport.
-const trail = [13, 11, 9, 7, 5, 3, 1] as const;
-const speed = 150;
-
-function Trace({
-  route,
-  phase,
-  emphasized,
-  stationary,
-}: {
-  route: ReturnType<typeof connect>;
-  phase: number;
-  emphasized: boolean;
-  stationary: boolean;
-}) {
-  const line = useRef<SVGPathElement>(null);
-  useLayoutEffect(() => {
-    const path = line.current!;
-    const period = path.getTotalLength() / (2 * speed);
-    path.parentElement!.style.setProperty("--period", period + "s");
-    path.parentElement!.style.setProperty("--delay", -phase * period + "s");
-  }, [route.d, phase]);
-  return (
-    <g data-link={route.name} data-group={route.side} data-hover={emphasized}>
-      <path className="arch-trace" ref={line} d={route.d} />
-      {!stationary && (
-        <g className="arch-pulse">
-          {trail.map((size, i) => (
-            <path
-              key={size}
-              d={route.d}
-              pathLength="100"
-              strokeDasharray={size + " " + (50 - size)}
-              strokeOpacity={0.12 + i * 0.065}
-            />
-          ))}
-        </g>
-      )}
-      <circle cx={route.start[0]} cy={route.start[1]} r="3" />
-      <circle cx={route.end[0]} cy={route.end[1]} r="2.6" />
-    </g>
-  );
-}
-
 export function TechnologyArchitecture() {
   const { canvas, core, anchors, paths } = useConnections();
   const visible = useInView(canvas);
@@ -124,7 +79,7 @@ export function TechnologyArchitecture() {
         onClick={() => toggle(!disabled)}
         title="Reduce diagram motion"
       >
-        <Accessibility size={17} />
+        <AudioWaveform size={17} />
         <span>Reduce diagram motion</span>
       </button>
       <div
@@ -132,6 +87,7 @@ export function TechnologyArchitecture() {
         role="group"
         aria-label="Conceptual Cyloo technology ecosystem"
         data-stop={stopped}
+        data-static={stationary}
       >
         <span className="sr-only">
           The diagram illustrates possible connections through Cyloo. Channels
@@ -139,14 +95,17 @@ export function TechnologyArchitecture() {
         </span>
         <div className="arch-board" ref={canvas}>
           <svg className="arch-wires" aria-hidden="true">
-            {paths.map((p, i) => (
-              <Trace
-                key={p.name}
-                route={p}
-                phase={(i * 0.382) % 1}
-                emphasized={hover === p.name}
-                stationary={stationary}
-              />
+            {paths.map(({ name, side, d, start, end }) => (
+              <g
+                key={name}
+                data-link={name}
+                data-group={side}
+                data-hover={hover === name}
+              >
+                <path className="arch-trace" d={d} />
+                <circle cx={start[0]} cy={start[1]} r="2.5" />
+                <circle cx={end[0]} cy={end[1]} r="2" />
+              </g>
             ))}
           </svg>
           {groups.map((g) => (
@@ -188,37 +147,11 @@ export function TechnologyArchitecture() {
             </div>
           ))}
           <div className="arch-core" ref={core} role="img" aria-label="Cyloo">
-            <motion.svg
-              viewBox="0 0 186 176"
-              width="82"
-              aria-hidden="true"
-              animate={{ scale: stopped ? 1 : [1, 1.015, 1] }}
-              transition={
-                stopped
-                  ? { duration: 0 }
-                  : { duration: 5, repeat: Infinity, ease: "easeInOut" }
-              }
-            >
-              <use href="/brand/cyloo-mascot.svg#part0" />
-              <motion.g
-                animate={
-                  stopped
-                    ? { x: 0, y: 0 }
-                    : { x: [0, -3.8, 0, 3.8, 0], y: [0, -0.4, -3.8, 0.4, 0] }
-                }
-                transition={
-                  stopped
-                    ? { duration: 0 }
-                    : { duration: 12, repeat: Infinity, ease: "easeInOut" }
-                }
-              >
-                <g className="arch-eyes">
-                  <use href="/brand/cyloo-mascot.svg#part1" />
-                  <use href="/brand/cyloo-mascot.svg#part2" />
-                </g>
-              </motion.g>
-              <use href="/brand/cyloo-mascot.svg#part3" />
-            </motion.svg>
+            <svg viewBox="0 0 186 176" width="82" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <use key={i} href={"/brand/cyloo-mascot.svg#part" + i} />
+              ))}
+            </svg>
           </div>
         </div>
       </div>

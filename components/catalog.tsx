@@ -7,6 +7,7 @@ import { Enquiry } from "./interactions";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Cloud,
   Network,
   ShieldCheck,
@@ -202,7 +203,15 @@ export function ConversionSection({ product }: { product?: Product }) {
           description="Let’s explore what connected intelligence can do for your business."
         />
         <div className="actions">
-          <Enquiry product={product?.name} />
+          {product ? (
+            <Enquiry product={product.name} />
+          ) : (
+            <Button asChild>
+              <Link href="/contact">
+                Start a conversation <ArrowUpRight size={16} />
+              </Link>
+            </Button>
+          )}
           <Button asChild variant="outline">
             <Link href="/#products">Explore products</Link>
           </Button>

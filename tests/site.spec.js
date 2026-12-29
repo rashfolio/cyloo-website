@@ -118,18 +118,8 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
     );
   }
   await page.getByText("Start a conversation").click();
-  await page.getByText("Prepare email").click();
-  await expect(page.locator("input:invalid")).toHaveCount(2);
-  await page.getByLabel("Your name").fill("Example");
-  await page.getByLabel("Email address").fill("sample@example.org");
-  await page.getByLabel("How can we help?").fill("CRM & ERP");
-  await page.getByText("Prepare email").click();
-  await expect(page.getByText("Open email app")).toHaveAttribute(
-    "href",
-    /^mailto:sales@cyloo.ai.*CRM%20%26%20ERP/,
-  );
-  await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).not.toBeVisible();
+  await expect(page).toHaveURL("/contact");
+  await page.goBack();
   await page.locator(".product").first().click();
   await expect(page).toHaveURL("/products/crm");
   await page.goBack();

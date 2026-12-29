@@ -3,7 +3,9 @@ import { products } from "@/lib/products";
 export default function sitemap() {
   return preview
     ? []
-    : ["/", ...products.map((p) => "/products/" + p.slug)].map((path) => ({
-        url: new URL(path, origin).href,
-      }));
+    : ["/", "/contact", ...products.map((p) => "/products/" + p.slug)].map(
+        (path) => ({
+          url: new URL(path, origin).href,
+        }),
+      );
 }

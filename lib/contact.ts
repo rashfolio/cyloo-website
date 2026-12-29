@@ -33,3 +33,24 @@ export const profiles = [
   { name: "Pinterest", url: "https://www.pinterest.com/cylooai/" },
   { name: "Threads", url: "https://www.threads.com/@cyloo.ai" },
 ] as const;
+
+export const whatsapp =
+  "https://wa.me/" +
+  phones[0].number.slice(1) +
+  "?text=" +
+  encodeURIComponent(
+    "Hi Cyloo, I'd like to know more about your products and solutions.",
+  ).replaceAll("'", "%27");
+
+export const interests = [
+  "CRM",
+  "ERP",
+  "E-Invoicing",
+  "Property Management",
+  "POS",
+  "Artificial Intelligence",
+  "Business Automation",
+  "System Integration",
+  "Strategic Partnership",
+  "General Enquiry",
+];

@@ -1,3 +1,4 @@
+import { WhatsApp } from "@/components/whatsapp";
 import { office, phones, profiles } from "@/lib/contact";
 import { origin, preview, StructuredData } from "@/lib/seo";
 import { GeistSans } from "geist/font/sans";
@@ -51,6 +52,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsApp />
       </body>
     </html>
   );
