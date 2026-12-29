@@ -71,57 +71,62 @@
   stroke: var(--circuit);
 }
 .arch-trace {
-  stroke-width: 1.35;
-  stroke-opacity: 0.46;
-  animation: circuit-light 5s ease-in-out infinite;
+  stroke-width: 1.55;
+  stroke-opacity: 0.18;
+  animation: circuit-light 3.6s ease-in-out infinite;
+  will-change: stroke-opacity, stroke-width, filter;
 }
 .arch-wires [data-group="top"] .arch-trace {
   animation-delay: 0s;
 }
 .arch-wires [data-group="left"] .arch-trace {
-  animation-delay: -1.25s;
+  animation-delay: -0.9s;
 }
 .arch-wires [data-group="right"] .arch-trace {
-  animation-delay: -2.5s;
+  animation-delay: -1.8s;
 }
 .arch-wires [data-group="bottom"] .arch-trace {
-  animation-delay: -3.75s;
+  animation-delay: -2.7s;
 }
 .arch-wires [data-hover="true"] .arch-trace {
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke: color-mix(in srgb, var(--circuit), #a1deff 40%);
 }
 .arch-wires circle {
   fill: var(--circuit);
   stroke: none;
-  animation: endpoint-light 5s ease-in-out infinite;
+  animation: endpoint-light 3.6s ease-in-out infinite;
+  will-change: opacity;
 }
 .arch-wires [data-group="top"] circle {
   animation-delay: 0s;
 }
 .arch-wires [data-group="left"] circle {
-  animation-delay: -1.25s;
+  animation-delay: -0.9s;
 }
 .arch-wires [data-group="right"] circle {
-  animation-delay: -2.5s;
+  animation-delay: -1.8s;
 }
 .arch-wires [data-group="bottom"] circle {
-  animation-delay: -3.75s;
+  animation-delay: -2.7s;
 }
 @keyframes circuit-light {
   0%,
   100% {
-    stroke-opacity: 0.4;
+    stroke-opacity: 0.18;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 0 transparent);
   }
   48% {
-    stroke-opacity: 0.96;
-    stroke-width: 1.8;
+    stroke-opacity: 1;
+    stroke-width: 2.25;
+    filter: drop-shadow(0 0 3px var(--circuit));
   }
 }
 @keyframes endpoint-light {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.28;
   }
   48% {
     opacity: 1;
@@ -308,6 +313,13 @@
     box-shadow 0.3s,
     border-color 0.3s;
 }
+.architecture:not([data-static="true"]) .arch-core {
+  animation: core-energy 3.6s ease-in-out infinite;
+}
+@keyframes core-energy {
+  0%, 100% { box-shadow: 0 0 36px #507dff35, inset 0 0 18px #4154f133; }
+  52% { box-shadow: 0 0 58px #507dff75, inset 0 0 30px #4154f166; }
+}
 .arch-core:before {
   content: "";
   position: absolute;
@@ -344,7 +356,8 @@
 }
 .architecture[data-static="true"] .arch-trace,
 .architecture[data-static="true"] .arch-node::before,
-.architecture[data-static="true"] .arch-core::after {
+.architecture[data-static="true"] .arch-core::after,
+.architecture[data-static="true"] .arch-core {
   animation: none;
 }
 .architecture[data-stop="true"] *,

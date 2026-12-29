@@ -39,7 +39,7 @@ for (const width of [375, 1440]) {
       );
       expect(new Set(styles.map((v) => v[1])).size).toBe(1);
       expect(styles[0][0]).toBe("none");
-      expect(styles[0][1]).toBe("5s");
+      expect(styles[0][1]).toBe("3.6s");
       expect(
         new Set(
           await signals.evaluateAll((lines) =>
