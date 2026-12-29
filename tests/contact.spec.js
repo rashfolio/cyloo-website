@@ -91,10 +91,17 @@ test("Contact navigation, metadata, directions and local handoff", async ({
   );
   await expect(page.locator("footer a[href='/contact']")).toHaveCount(1);
   const map = new URL(
-    await page.getByText("Get directions").getAttribute("href"),
+    await page
+      .getByRole("link", { name: "Get directions" })
+      .first()
+      .getAttribute("href"),
   );
   expect(map.searchParams.get("destination")).toBe(
     "Office No. 703, Al-Zarooni Building, Al-Rigga, Dubai, UAE",
+  );
+  await expect(page.getByTitle(/Google Maps search for Cyloo/)).toHaveAttribute(
+    "src",
+    /www\.google\.com\/maps\?q=/,
   );
   const form = page.locator("form");
   await form.locator("button").click();
@@ -114,6 +121,22 @@ test("Contact navigation, metadata, directions and local handoff", async ({
       /^mailto:hello@cyloo.ai.*CRM%20%26%20ERP/,
     );
   }
+});
+
+test("Contact map is a lazy responsive interactive Google Maps embed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/contact");
+  const map = page.getByTitle(/Google Maps search for Cyloo Dubai Office/);
+  await expect(map).toHaveAttribute("loading", "lazy");
+  await expect(map).toHaveAttribute("allowfullscreen", "");
+  const source = new URL(await map.getAttribute("src"));
+  expect(source.hostname).toBe("www.google.com");
+  expect(source.searchParams.get("output")).toBe("embed");
+  const box = await map.boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(280);
+  expect(box.width).toBeLessThanOrEqual(390);
 });
 test("Every public page includes a single accessible WhatsApp shortcut", async ({
   page,

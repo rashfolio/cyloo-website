@@ -1,5 +1,5 @@
 .intro {
-  padding-block: var(--space);
+  padding-block: clamp(54px, 7vw, 88px);
   background:
     radial-gradient(ellipse 52% 115% at 93% 100%, #3ece901b, transparent),
     linear-gradient(115deg, transparent 22%, #628bff15);
@@ -23,23 +23,28 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-  gap: clamp(40px, 7vw, 116px);
+  gap: clamp(40px, 6vw, 88px);
 }
 .grid h2 {
   font-size: var(--type-feature);
   margin: 0 0 14px;
 }
 .grid dl {
-  margin: 32px 0 36px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0 32px;
   font-size: var(--type-control);
 }
 .grid dl div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  justify-content: space-between;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  align-content: center;
+  min-height: 70px;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 82%, var(--soft));
 }
 .grid a,
 .location a {
@@ -71,7 +76,7 @@
 .form fieldset {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 18px;
+  gap: 18px 16px;
   min-width: 0;
 }
 .form label {
@@ -118,6 +123,42 @@
   width: fit-content;
   gap: 6px;
 }
+.mapHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.mapHeader h2 {
+  margin: 0;
+}
+.mapHeader p {
+  margin: 8px 0 0;
+}
+.mapActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mapActions a {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+.mapNote {
+  font-size: var(--type-eyebrow);
+  margin-top: 10px !important;
+}
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
@@ -127,6 +168,16 @@
   }
 }
 @media (max-width: 540px) {
+  .grid dl {
+    grid-template-columns: 1fr;
+  }
+  .mapHeader {
+    align-items: start;
+    flex-direction: column;
+  }
+  .map {
+    height: 300px;
+  }
   .form fieldset {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;

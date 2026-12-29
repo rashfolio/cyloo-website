@@ -100,15 +100,38 @@ export default function Contact() {
       </div>
       <section className={"soft section " + s.location}>
         <div className="wrap">
-          <h2>Find us in Dubai.</h2>
-          <p>{address}</p>
-          <a
-            href={"https://www.google.com/maps/search/?api=1&query=" + query}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Search this address on Google Maps <ArrowUpRight size={17} />
-          </a>
+          <div className={s.mapHeader}>
+            <div>
+              <h2>Find us in Dubai.</h2>
+              <p>{address}</p>
+            </div>
+            <div className={s.mapActions}>
+              <a href={directions} target="_blank" rel="noopener noreferrer">
+                Get directions <ArrowUpRight size={17} />
+              </a>
+              <a
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" + query
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Google Maps <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+          <iframe
+            className={s.map}
+            title="Google Maps search for Cyloo Dubai Office at Al-Zarooni Building, Al-Rigga"
+            src={"https://www.google.com/maps?q=" + query + "&output=embed"}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <p className={s.mapNote}>
+            Address-based map search. Confirm the exact office entrance with the
+            building before travelling.
+          </p>
         </div>
       </section>
     </>

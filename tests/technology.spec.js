@@ -37,8 +37,16 @@ for (const width of [375, 1440]) {
           ];
         }),
       );
-      expect(new Set(styles.map((v) => v.join())).size).toBe(1);
-      expect(styles[0].slice(0, 2)).toEqual(["none", "4.8s"]);
+      expect(new Set(styles.map((v) => v[1])).size).toBe(1);
+      expect(styles[0][0]).toBe("none");
+      expect(styles[0][1]).toBe("5s");
+      expect(
+        new Set(
+          await signals.evaluateAll((lines) =>
+            lines.map((line) => getComputedStyle(line).animationDelay),
+          ),
+        ).size,
+      ).toBe(4);
       await expect(diagram.locator(".arch-wires path")).toHaveCount(16);
       await expect(diagram.locator(".arch-core svg")).toHaveCSS(
         "transform",
