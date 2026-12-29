@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { emails, interests } from "@/lib/contact";
+import { recipient, interests } from "@/lib/contact";
 
 // Bound memory and burst traffic per warm instance. Vercel supplies the client IP.
 const attempts = new Map<string, { until: number; count: number }>();
@@ -20,6 +20,7 @@ function limited(ip: string) {
 
 export async function sendEnquiry(data: FormData) {
   const read = (name: string) => String(data.get(name) ?? "").trim();
+  const requestId = read("request_id");
   const name = read("full_name"),
     email = read("work_email"),
     company = read("company"),
@@ -28,6 +29,7 @@ export async function sendEnquiry(data: FormData) {
     message = read("message");
   if (
     read("website") ||
+    !/^[a-f0-9-]{36}$/i.test(requestId) ||
     !name ||
     name.length > 100 ||
     email.length > 254 ||
@@ -51,12 +53,13 @@ export async function sendEnquiry(data: FormData) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Idempotency-Key": "contact/" + requestId,
         Authorization: "Bearer " + key,
       },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
         from,
-        to: [emails.general],
+        to: [recipient(interest)],
         reply_to: email,
         subject: "Cyloo enquiry — " + interest,
         text:

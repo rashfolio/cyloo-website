@@ -1,6 +1,7 @@
 export const office = {
   label: "Dubai Office",
   street: "Office No. 703, Al-Zarooni Building",
+  mapBuilding: "Al Zarooni Building, 71 Al Rigga Road",
   area: "Al-Rigga",
   city: "Dubai",
   country: "UAE",
@@ -48,9 +49,23 @@ export const interests = [
   "E-Invoicing",
   "Property Management",
   "POS",
-  "Artificial Intelligence",
-  "Business Automation",
-  "System Integration",
-  "Strategic Partnership",
+  "AI and Automation",
+  "Enterprise Solutions",
+  "Product Demonstration",
+  "Strategic Partnerships",
+  "Investment Opportunities",
+  "Technical Support",
   "General Enquiry",
 ];
+
+export function recipient(interest: string) {
+  switch (interest) {
+    case "Technical Support":
+      return emails.support;
+    case "General Enquiry":
+    case "Investment Opportunities":
+      return emails.general;
+    default:
+      return interests.includes(interest) ? emails.sales : emails.general;
+  }
+}

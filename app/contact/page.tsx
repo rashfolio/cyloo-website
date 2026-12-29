@@ -1,4 +1,14 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Handshake,
+  Headset,
+  MessageSquare,
+  Receipt,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { OfficePhones } from "@/components/office-phones";
 import { emails, office, phones, whatsapp } from "@/lib/contact";
 import { origin, pageMetadata, StructuredData } from "@/lib/seo";
@@ -12,19 +22,65 @@ export const metadata = {
   ...pageMetadata(title, description, "/contact"),
   title: { absolute: title },
 };
-const address = [office.street, office.area, office.city, office.country].join(
-  ", ",
-);
+const address = [office.mapBuilding, office.city, office.country].join(", ");
 const query = encodeURIComponent(address);
 const directions =
   "https://www.google.com/maps/dir/?api=1&destination=" + query;
 const contacts = [
-  ["General enquiries", emails.general],
-  ["Sales and product enquiries", emails.sales],
-  ["Strategic partnerships", emails.sales],
-  ["Technical support", emails.support],
-  ["Finance", emails.finance],
-];
+  [
+    MessageSquare,
+    "General enquiries",
+    "For questions, information and general assistance.",
+    emails.general,
+  ],
+  [
+    ArrowUpRight,
+    "Sales and product enquiries",
+    "Explore Cyloo products and enterprise solutions.",
+    emails.sales,
+  ],
+  [
+    Handshake,
+    "Strategic partnerships",
+    "Explore opportunities to build and grow together.",
+    emails.sales,
+  ],
+  [
+    Headset,
+    "Technical support",
+    "Get assistance with Cyloo products and services.",
+    emails.support,
+  ],
+  [Receipt, "Finance", "For billing and financial enquiries.", emails.finance],
+] as const;
+
+function SignalLines() {
+  return (
+    <svg
+      className={s.signal}
+      aria-hidden="true"
+      viewBox="0 0 720 230"
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="signal" x1="0" y1="0" x2="1" y2="0">
+          <stop stopColor="currentColor" stopOpacity="0" />
+          <stop offset=".32" stopColor="currentColor" />
+          <stop offset=".77" stopColor="#3ece90" />
+          <stop offset="1" stopColor="#3ece90" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 21 }, (_, i) => (
+        <path
+          key={i}
+          stroke="url(#signal)"
+          strokeWidth="1"
+          d={`M0 ${90 + i * 6} H${165 + i * 7} q28 0 48 -20 l${44 + i * 3} -${44 + i * 3} q20 -20 48 -20 H720`}
+        />
+      ))}
+    </svg>
+  );
+}
 
 export default function Contact() {
   return (
@@ -37,78 +93,94 @@ export default function Contact() {
           url: new URL("/contact", origin).href,
         }}
       />
-      <div className={s.intro}>
-        <div className="wrap">
-          <div className="eyebrow">Contact Cyloo</div>
-          <h1>
-            Let&apos;s build <span>what&apos;s next.</span>
-          </h1>
-          <p>
-            Whether you&apos;re exploring our products, transforming your
-            operations or building something new, we&apos;d love to hear from
-            you.
-          </p>
+      <section className={s.hero}>
+        <div className={"wrap " + s.grid}>
+          <div className={s.copy}>
+            <div className={"eyebrow " + s.label}>CONTACT CYLOO</div>
+            <h1>
+              Let&apos;s build <span>what&apos;s next.</span>
+            </h1>
+            <p>
+              From intelligent business systems to new possibilities, we&apos;re
+              here to help you move forward.
+            </p>
+            <a href="#teams">
+              Contact a team directly <ArrowDown size={16} />
+            </a>
+            <SignalLines />
+          </div>
+          <ContactForm
+            enabled={Boolean(
+              process.env.RESEND_API_KEY && process.env.CYLOO_CONTACT_FROM,
+            )}
+          />
         </div>
-      </div>
-      <div className={"wrap section " + s.grid}>
-        <section>
-          <h2>Start a conversation.</h2>
-          <p>
-            Tell us what you&apos;re working on. Let&apos;s explore how Cyloo
-            can help.
-          </p>
-          <dl>
-            {contacts.map(([label, email]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <a href={"mailto:" + email}>{email}</a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <h3>{office.label}</h3>
-          <address>
-            {office.street}
-            <br />
-            P.O. Box: {office.box}, {office.area}
-            <br />
-            {office.city}, United Arab Emirates
-          </address>
-          <div className={s.line}>
-            <Phone size={17} />
-            <OfficePhones />
-          </div>
-          <div className={s.line}>
-            <MessageCircle size={17} />
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp {phones[0].display}
-            </a>
-          </div>
-          <div className={s.line}>
-            <MapPin size={17} />
-            <a href={directions} target="_blank" rel="noopener noreferrer">
-              Get directions
-            </a>
-          </div>
-        </section>
-        <ContactForm
-          enabled={Boolean(
-            process.env.RESEND_API_KEY && process.env.CYLOO_CONTACT_FROM,
-          )}
-        />
-      </div>
-      <section className={"soft section " + s.location}>
-        <div className="wrap">
-          <div className={s.mapHeader}>
-            <div>
-              <h2>Find us in Dubai.</h2>
-              <p>{address}</p>
-            </div>
-            <div className={s.mapActions}>
-              <a href={directions} target="_blank" rel="noopener noreferrer">
-                Get directions <ArrowUpRight size={17} />
+      </section>
+      <section id="teams" className={"wrap section " + s.grid}>
+        <div className={s.heading}>
+          <h2>The right conversation starts here.</h2>
+          <p>Connect directly with the team that can help.</p>
+        </div>
+        <ul className={s.directory}>
+          {contacts.map(([Icon, label, detail, email]) => (
+            <li key={label}>
+              <a href={"mailto:" + email}>
+                <Icon size={21} strokeWidth={1.5} />
+                <span>
+                  <strong>{label}</strong>
+                  <span>{detail}</span>
+                </span>
+                <span className={s.email}>{email}</span>
               </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className={"soft section " + s.location}>
+        <div className={"wrap " + s.grid}>
+          <div className={s.heading}>
+            <h2>
+              Based in Dubai. <span>Built for what&apos;s next.</span>
+            </h2>
+            <address>
+              <MapPin size={18} />
+              <div>
+                <strong>{office.label}</strong>
+                {office.street}
+                <br />
+                P.O. Box: {office.box}, {office.area}
+                <br />
+                {office.city}, United Arab Emirates
+              </div>
+              <Phone size={18} />
+              <div className={s.calls}>
+                <OfficePhones />
+              </div>
+              <MessageCircle size={18} />
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp {phones[0].display}
+              </a>
+            </address>
+            <a
+              className={s.action}
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div>
+            <iframe
+              className={s.map}
+              title="Google Maps search for Cyloo Dubai Office at Al-Zarooni Building, Al-Rigga"
+              src={"https://www.google.com/maps?q=" + query + "&output=embed"}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <div className={s.caption}>
+              <span>Building location · Office 703</span>
               <a
                 href={
                   "https://www.google.com/maps/search/?api=1&query=" + query
@@ -116,22 +188,10 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in Google Maps <ArrowUpRight size={17} />
+                Open in Google Maps <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
-          <iframe
-            className={s.map}
-            title="Google Maps search for Cyloo Dubai Office at Al-Zarooni Building, Al-Rigga"
-            src={"https://www.google.com/maps?q=" + query + "&output=embed"}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-          <p className={s.mapNote}>
-            Address-based map search. Confirm the exact office entrance with the
-            building before travelling.
-          </p>
         </div>
       </section>
     </>

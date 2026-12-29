@@ -97,7 +97,7 @@ test("Contact navigation, metadata, directions and local handoff", async ({
       .getAttribute("href"),
   );
   expect(map.searchParams.get("destination")).toBe(
-    "Office No. 703, Al-Zarooni Building, Al-Rigga, Dubai, UAE",
+    "Al Zarooni Building, 71 Al Rigga Road, Dubai, UAE",
   );
   await expect(page.getByTitle(/Google Maps search for Cyloo/)).toHaveAttribute(
     "src",
@@ -108,8 +108,8 @@ test("Contact navigation, metadata, directions and local handoff", async ({
   await expect(form.locator("input:invalid")).toHaveCount(2);
   await page.getByLabel("Full name").fill("Sample Visitor");
   await page.getByLabel("Work email").fill("test@example.org");
-  await page.getByLabel("How can we help?").selectOption("CRM");
-  await page.getByLabel("Tell us more").fill("CRM & ERP");
+  await page.getByLabel("I'm interested in").selectOption("CRM");
+  await page.getByLabel("How can we help?").fill("CRM & ERP");
   await page.getByLabel("Phone number").fill("+971 50 000 0000");
   if (await form.getByText("Prepare email").count()) {
     await form.locator("button").click();
@@ -118,7 +118,7 @@ test("Contact navigation, metadata, directions and local handoff", async ({
     );
     await expect(form.getByText("Open email app")).toHaveAttribute(
       "href",
-      /^mailto:hello@cyloo.ai.*CRM%20%26%20ERP/,
+      /^mailto:sales@cyloo.ai.*CRM%20%26%20ERP/,
     );
   }
 });
@@ -174,10 +174,119 @@ test("The WhatsApp shortcut clears form actions and footer links", async ({
       const edge = document
         .querySelector(".whatsapp")
         .getBoundingClientRect().left;
-      return [...document.querySelectorAll("form button,footer a")]
+      return [
+        ...document.querySelectorAll(
+          "form button,form input,form select,form textarea,footer a",
+        ),
+      ]
         .filter((a) => a.getBoundingClientRect().right > edge + 1)
         .map((a) => a.textContent);
     });
     expect(covered, String(width)).toEqual([]);
   }
 });
+
+test("Office map and actions resolve to one building, directory routes to approved mailboxes", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  const target = new URL(
+    await page.locator("iframe").getAttribute("src"),
+  ).searchParams.get("q");
+  expect(target).toBe("Al Zarooni Building, 71 Al Rigga Road, Dubai, UAE");
+  for (const [name, param] of [
+    ["Get directions", "destination"],
+    ["Open in Google Maps", "query"],
+  ]) {
+    const link = page.getByRole("link", { name });
+    expect(
+      new URL(await link.getAttribute("href")).searchParams.get(param),
+    ).toBe(target);
+  }
+  expect(
+    await page
+      .locator("#teams a")
+      .evaluateAll((links) => links.map((a) => a.href)),
+  ).toEqual(
+    ["hello", "sales", "sales", "support", "finance"].map(
+      (s) => "mailto:" + s + "@cyloo.ai",
+    ),
+  );
+  await expect(page.locator('main address a[href^="tel:"]')).toHaveCount(2);
+  await expect(
+    page.locator('main address a[href^="https://wa.me/"]'),
+  ).toHaveAttribute("href", /^https:\/\/wa.me\/971541693343\?/);
+});
+
+test("Accessible errors, keyboard correction and topic-specific drafts", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  const form = page.locator("form");
+  const submit = form.locator("button");
+  await submit.click();
+  const name = page.getByLabel("Full name");
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAccessibleDescription("Enter your full name.");
+  await expect(form.locator("[aria-invalid=true]")).toHaveCount(4);
+  await name.fill("Example");
+  await page.keyboard.press("Tab");
+  const email = page.getByLabel("Work email");
+  await expect(email).toBeFocused();
+  await email.fill("name@localhost");
+  await submit.click();
+  await expect(email).toBeFocused();
+  await email.fill("name@example.org");
+  await page.getByLabel("How can we help?").fill("Test enquiry");
+  const topic = form.locator("select");
+  await expect(topic.locator("option:not(:disabled)")).toHaveCount(12);
+  if ((await submit.innerText()) === "Prepare email") {
+    for (const [label, box] of [
+      ["Technical Support", "support"],
+      ["Investment Opportunities", "hello"],
+      ["Strategic Partnerships", "sales"],
+      ["General Enquiry", "hello"],
+    ]) {
+      await topic.selectOption(label);
+      await expect(form.getByRole("link")).toHaveCount(0);
+      await submit.click();
+      const draft = new URL(await form.getByRole("link").getAttribute("href"));
+      expect(draft.pathname).toBe(box + "@cyloo.ai");
+      expect(draft.searchParams.get("subject")).toContain(label);
+      await expect(submit).toBeDisabled();
+    }
+  }
+});
+for (const colorScheme of ["light", "dark"])
+  test(
+    "Contact layout and reduced motion in " + colorScheme,
+    async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/contact");
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        colorScheme,
+      );
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 844 });
+        const issues = await page.evaluate(() =>
+          [
+            ...document.querySelectorAll(
+              "html,main h1,main h2,form,main a,main p,form label,form select",
+            ),
+          ]
+            .filter(
+              (e) => e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1,
+            )
+            .map((e) => e.tagName),
+        );
+        expect(issues, String(width)).toEqual([]);
+      }
+      expect(
+        await page
+          .locator("form")
+          .evaluate((el) => getComputedStyle(el).animationName),
+      ).toBe("none");
+    },
+  );
