@@ -23,7 +23,6 @@
 .architecture {
   container-type: inline-size;
   color: var(--text);
-  --cycle: 4.8s ease-in-out infinite;
   --energy: #507dff;
 }
 .architecture [data-group="top"] {
@@ -71,65 +70,61 @@
   stroke: var(--circuit);
 }
 .arch-trace {
-  stroke-width: 1.55;
-  stroke-opacity: 0.18;
-  animation: circuit-light 3.6s ease-in-out infinite;
-  will-change: stroke-opacity, stroke-width, filter;
-}
-.arch-wires [data-group="top"] .arch-trace {
-  animation-delay: 0s;
-}
-.arch-wires [data-group="left"] .arch-trace {
-  animation-delay: -0.9s;
-}
-.arch-wires [data-group="right"] .arch-trace {
-  animation-delay: -1.8s;
-}
-.arch-wires [data-group="bottom"] .arch-trace {
-  animation-delay: -2.7s;
+  stroke-width: 1.4;
+  stroke-opacity: 0.38;
 }
 .arch-wires [data-hover="true"] .arch-trace {
-  stroke-width: 2;
-  stroke: color-mix(in srgb, var(--circuit), #a1deff 40%);
+  stroke-opacity: 0.78;
 }
 .arch-wires circle {
   fill: var(--circuit);
   stroke: none;
-  animation: endpoint-light 3.6s ease-in-out infinite;
-  will-change: opacity;
+  opacity: 0.75;
 }
-.arch-wires [data-group="top"] circle {
-  animation-delay: 0s;
+.arch-flow {
+  stroke: var(--circuit);
+  stroke-linecap: butt;
+  stroke-width: 2.35;
+  stroke-opacity: 0.32;
+  animation: circuit-flow 2.8s linear infinite;
 }
-.arch-wires [data-group="left"] circle {
-  animation-delay: -0.9s;
+.arch-flow path:first-child {
+  stroke-opacity: 0.12;
 }
-.arch-wires [data-group="right"] circle {
-  animation-delay: -1.8s;
+.arch-flow path:last-child {
+  stroke: color-mix(in srgb, var(--circuit) 78%, white);
+  stroke-opacity: 0.85;
 }
-.arch-wires [data-group="bottom"] circle {
-  animation-delay: -2.7s;
+.arch-flow[data-group="left"] {
+  animation-direction: reverse;
 }
-@keyframes circuit-light {
-  0%,
-  100% {
-    stroke-opacity: 0.18;
-    stroke-width: 1.5;
-    filter: drop-shadow(0 0 0 transparent);
+.arch-flow[data-group="top"] {
+  animation-direction: alternate;
+}
+@keyframes circuit-flow {
+  from {
+    stroke-dashoffset: 30;
   }
-  48% {
-    stroke-opacity: 1;
-    stroke-width: 2.25;
-    filter: drop-shadow(0 0 3px var(--circuit));
+  to {
+    stroke-dashoffset: -100;
   }
 }
-@keyframes endpoint-light {
-  0%,
-  100% {
-    opacity: 0.28;
+@container (max-width: 659.99px) {
+  .arch-trace {
+    stroke-opacity: 0.22;
   }
-  48% {
-    opacity: 1;
+  .arch-flow {
+    stroke-width: 2.7;
+  }
+}
+@media (min-width: 768px) {
+  .arch-flow {
+    filter: drop-shadow(0 0 2px var(--circuit));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-flow {
+    display: none;
   }
 }
 .arch-group,
@@ -217,17 +212,7 @@
     var(--energy) 55%,
     var(--circuit)
   );
-  animation: node-light var(--cycle);
   opacity: 0.45;
-}
-@keyframes node-light {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  48% {
-    opacity: 0.64;
-  }
 }
 .arch-group .arch-node {
   min-width: clamp(112px, 12cqw, 154px);
@@ -313,13 +298,6 @@
     box-shadow 0.3s,
     border-color 0.3s;
 }
-.architecture:not([data-static="true"]) .arch-core {
-  animation: core-energy 3.6s ease-in-out infinite;
-}
-@keyframes core-energy {
-  0%, 100% { box-shadow: 0 0 36px #507dff35, inset 0 0 18px #4154f133; }
-  52% { box-shadow: 0 0 58px #507dff75, inset 0 0 30px #4154f166; }
-}
 .arch-core:before {
   content: "";
   position: absolute;
@@ -339,31 +317,13 @@
     #628bff
   );
   opacity: 0.76;
-  animation: hub-light var(--cycle);
 }
 .arch-core svg {
   width: 55%;
   height: auto;
 }
-@keyframes hub-light {
-  0%,
-  100% {
-    opacity: 0.44;
-  }
-  59% {
-    opacity: 1;
-  }
-}
-.architecture[data-static="true"] .arch-trace,
-.architecture[data-static="true"] .arch-node::before,
-.architecture[data-static="true"] .arch-core::after,
-.architecture[data-static="true"] .arch-core {
-  animation: none;
-}
-.architecture[data-stop="true"] *,
-.architecture[data-stop="true"] *:before,
-.architecture[data-stop="true"] *:after {
-  animation-play-state: paused !important;
+.architecture[data-stop="true"] .arch-flow {
+  animation-play-state: paused;
 }
 @container (max-width:900px) {
   .arch-group .arch-node {

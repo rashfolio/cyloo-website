@@ -5,6 +5,14 @@ import { AudioWaveform } from "lucide-react";
 import { connect, groups, nodes, type NodeName } from "./technology-graph";
 import "./technology.css";
 
+// Equal insets at both ends feather the band symmetrically along the path.
+// One period includes the whole path plus the band, so reversals happen offscreen.
+const bandWidth = 30;
+const period = 100 + bandWidth;
+const layers = [0, 2, 4, 6, 8].map((inset) =>
+  [0, inset, bandWidth - inset * 2, period - bandWidth + inset].join(" "),
+);
+
 function useConnections() {
   const canvas = useRef<HTMLDivElement>(null),
     core = useRef<HTMLDivElement>(null),
@@ -107,6 +115,26 @@ export function TechnologyArchitecture() {
                 <circle cx={end[0]} cy={end[1]} r="2" />
               </g>
             ))}
+            {/* Paint above every base stroke where mobile routes share a spine. */}
+            {!stationary &&
+              paths.map(({ name, side, d }, i) => (
+                <g
+                  key={"flow-" + name}
+                  data-flow={name}
+                  data-group={side}
+                  className="arch-flow"
+                  style={{ animationDelay: -((i * 0.381966) % 1) * 2.8 + "s" }}
+                >
+                  {layers.map((dashes) => (
+                    <path
+                      key={dashes}
+                      d={d}
+                      pathLength="100"
+                      strokeDasharray={dashes}
+                    />
+                  ))}
+                </g>
+              ))}
           </svg>
           {groups.map((g) => (
             <div

@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 for (const width of [375, 1440]) {
   test(
-    "Complete circuit paths illuminate together at " + width,
+    "Directional circuit bands follow fixed paths at " + width,
     async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -14,7 +14,7 @@ for (const width of [375, 1440]) {
       await expect(diagram.locator(".arch-node")).toHaveCount(16);
       await expect(diagram.locator("select,button")).toHaveCount(0);
       await expect(diagram).toHaveAttribute("data-stop", "false");
-      const signals = diagram.locator(".arch-trace");
+      const signals = diagram.locator(".arch-flow");
       await expect(signals).toHaveCount(16);
       const times = () =>
         signals.evaluateAll((list) =>
@@ -27,27 +27,48 @@ for (const width of [375, 1440]) {
           .toBe(true);
       };
       await moving();
-      const styles = await signals.evaluateAll((lines) =>
-        lines.map((line) => {
-          const style = getComputedStyle(line);
-          return [
-            style.strokeDasharray,
-            style.animationDuration,
-            style.strokeOpacity,
-          ];
+      const routes = await wires.evaluateAll((list) =>
+        list.map((w) => {
+          const base = w.querySelector(".arch-trace");
+          const flow = w.ownerSVGElement.querySelector(
+            `[data-flow="${w.dataset.link}"]`,
+          );
+          return {
+            side: w.dataset.group,
+            direction: getComputedStyle(flow).animationDirection,
+            fixed:
+              base.getAnimations().length === 0 &&
+              getComputedStyle(base).strokeDasharray === "none",
+            aligned: [...flow.children].every(
+              (p) =>
+                p.getAttribute("d") === base.getAttribute("d") &&
+                p.pathLength.baseVal === 100 &&
+                p.hasAttribute("stroke-dasharray"),
+            ),
+          };
         }),
       );
-      expect(new Set(styles.map((v) => v[1])).size).toBe(1);
-      expect(styles[0][0]).toBe("none");
-      expect(styles[0][1]).toBe("3.6s");
-      expect(
-        new Set(
-          await signals.evaluateAll((lines) =>
-            lines.map((line) => getComputedStyle(line).animationDelay),
+      for (const route of routes) {
+        expect(route.fixed && route.aligned).toBe(true);
+        expect(route.direction).toBe(
+          {
+            left: "reverse",
+            top: "alternate",
+            right: "normal",
+            bottom: "normal",
+          }[route.side],
+        );
+      }
+      const offsets = () =>
+        signals.evaluateAll((list) =>
+          list.map(
+            (el) => getComputedStyle(el.firstElementChild).strokeDashoffset,
           ),
-        ).size,
-      ).toBe(4);
-      await expect(diagram.locator(".arch-wires path")).toHaveCount(16);
+        );
+      const initial = await offsets();
+      await expect
+        .poll(async () => (await offsets()).every((v, i) => v !== initial[i]))
+        .toBe(true);
       await expect(diagram.locator(".arch-core svg")).toHaveCSS(
         "transform",
         "none",
@@ -71,7 +92,7 @@ for (const width of [375, 1440]) {
       await diagram.scrollIntoViewIfNeeded();
       await moving();
       await page.getByRole("button", { name: "Reduce diagram motion" }).click();
-      await expect(signals.first()).toHaveCSS("animation-name", "none");
+      await expect(signals).toHaveCount(0);
       await expect(wires).toHaveCount(16);
     },
   );
@@ -90,5 +111,6 @@ test("Reduced motion retains every static circuit on phones", async ({
     "animation-name",
     "none",
   );
+  await expect(diagram.locator(".arch-flow")).toHaveCount(0);
   await expect(diagram.locator(".arch-core")).toHaveText("");
 });
