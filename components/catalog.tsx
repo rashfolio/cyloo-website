@@ -98,7 +98,7 @@ export function ProductEcosystemGrid() {
     <section id="products" className="wrap section">
       <SectionHeading
         label="01 / Products"
-        title="One ecosystem. Endless possibilities."
+        title="One connected ecosystem."
         description="Connected business software designed around the way modern organisations operate."
       />
       <div className="catalog">
@@ -198,22 +198,30 @@ export function ConversionSection({ product }: { product?: Product }) {
           title={
             product
               ? "Talk to us about Cyloo " + product.name
-              : "Ready for what comes next?"
+              : "Be ready for what's next."
           }
-          description="Let’s explore what connected intelligence can do for your business."
+          description={
+            product
+              ? "Let’s explore what connected intelligence can do for your business."
+              : "Explore how Cyloo can help your business prepare for UAE E-Invoicing and connected financial operations."
+          }
         />
         <div className="actions">
           {product ? (
             <Enquiry product={product.name} />
           ) : (
             <Button asChild>
-              <Link href="/contact">
-                Start a conversation <ArrowUpRight size={16} />
+              <Link href="/e-invoicing#demo">
+                Book a demo <ArrowUpRight size={16} />
               </Link>
             </Button>
           )}
           <Button asChild variant="outline">
-            <Link href="/#products">Explore products</Link>
+            {product ? (
+              <Link href="/#products">Explore products</Link>
+            ) : (
+              <Link href="/contact">Talk to our team</Link>
+            )}
           </Button>
         </div>
         <div className="contactPhones">

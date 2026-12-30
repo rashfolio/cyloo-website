@@ -51,7 +51,9 @@ test("Mobile Escape closes the disclosure before returning focus to the menu but
   await page.goto("/");
   const menu = page.getByLabel("Toggle menu");
   await menu.click();
-  const products = page.locator("summary");
+  await expect(page.locator("header nav a").first()).toBeFocused();
+  await page.keyboard.press("Tab");
+  const products = page.locator("header summary");
   await expect(products).toBeFocused();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");

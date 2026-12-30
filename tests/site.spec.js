@@ -20,7 +20,7 @@ for (const width of [375, 768, 1440]) {
     await page.getByLabel("Toggle colour theme").click();
     for (const slug of ["crm", "erp", "e-invoicing", "property", "pos"]) {
       if (width <= 850) await page.getByLabel("Toggle menu").click();
-      await page.locator("summary").click();
+      await page.locator("header summary").click();
       await page.locator('nav a[href="/products/' + slug + '"]').click();
       await expect(page).toHaveURL("/products/" + slug);
       await expect(page.locator(".feature")).toHaveCount(4);
@@ -87,7 +87,10 @@ for (const width of [
             .evaluateAll((links) =>
               links
                 .filter(
-                  (a) => a.hash && !document.getElementById(a.hash.slice(1)),
+                  (a) =>
+                    a.pathname === "/" &&
+                    a.hash &&
+                    !document.getElementById(a.hash.slice(1)),
                 )
                 .map((a) => a.hash),
             ),
@@ -117,7 +120,7 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
       await button.innerText(),
     );
   }
-  await page.getByText("Start a conversation").click();
+  await page.getByText("Talk to our team").click();
   await expect(page).toHaveURL("/contact");
   await page.goBack();
   await page.locator(".product").first().click();
@@ -135,7 +138,7 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
 });
 test("Keyboard workflows retain focus and panel height", async ({ page }) => {
   await page.goto("/");
-  const tabs = page.getByRole("tab");
+  const tabs = page.locator(".stories").getByRole("tab");
   await tabs.first().focus();
   const h = await page.locator(".panels").evaluate((el) => el.clientHeight);
   for (const [key, i] of [
@@ -147,17 +150,17 @@ test("Keyboard workflows retain focus and panel height", async ({ page }) => {
     await page.keyboard.press(key);
     await expect(tabs.nth(i)).toBeFocused();
     await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+    await expect(page.locator(".stories").getByRole("tabpanel")).toHaveCount(1);
     expect(
       await page.locator(".panels").evaluate((el) => el.clientHeight),
     ).toBe(h);
   }
-  await page.locator("summary").focus();
+  await page.locator("header summary").focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  await expect(page.locator("nav a").first()).toBeFocused();
+  await expect(page.locator("nav details a").first()).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(page.locator("summary")).toBeFocused();
+  await expect(page.locator("header summary")).toBeFocused();
 });
 
 test("Cognitive loop follows scroll and temporary stage previews", async ({

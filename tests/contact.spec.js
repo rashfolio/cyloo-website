@@ -68,7 +68,7 @@ test("Contact navigation, metadata, directions and local handoff", async ({
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await expect(page.getByText("Talk to us", { exact: true })).toHaveAttribute(
+  await expect(page.getByText("Talk to our team", { exact: true })).toHaveAttribute(
     "href",
     "/contact",
   );
@@ -157,7 +157,7 @@ test("Every public page includes a single accessible WhatsApp shortcut", async (
     const url = new URL(await link.getAttribute("href"));
     expect(url.origin + url.pathname).toBe("https://wa.me/971541693343");
     expect(url.searchParams.get("text")).toBe(
-      "Hi Cyloo, I'd like to know more about your products and solutions.",
+      "Hello Cyloo, I would like to learn more about your UAE E-Invoicing platform and arrange a demo.",
     );
     await link.focus();
     await expect(link).toBeFocused();

@@ -62,7 +62,13 @@ const hints: Record<string, string> = {
   message: "Tell us a little about your enquiry.",
 };
 
-export function ContactForm({ enabled }: { enabled: boolean }) {
+export function ContactForm({
+  enabled,
+  demo = false,
+}: {
+  enabled: boolean;
+  demo?: boolean;
+}) {
   const [status, setStatus] = useState<keyof typeof feedback>("idle");
   const [errors, setErrors] = useState<string[]>([]);
   const [link, setLink] = useState("");
@@ -84,7 +90,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
   return (
     <form
       className={s.form}
-      aria-label="Contact Cyloo"
+      aria-label={demo ? "Request an E-Invoicing demo" : "Contact Cyloo"}
       method="post"
       noValidate
       onInput={(event) => {
@@ -114,6 +120,14 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
           return setStatus("invalid");
         }
         const topic = String(data.get("interest"));
+        if (demo)
+          data.set(
+            "message",
+            "UAE E-Invoicing demo · Current invoicing system — " +
+              (data.get("system") || "Unspecified") +
+              "\n" +
+              data.get("message"),
+          );
         const mail = "mailto:" + recipient(topic);
         setLink(mail);
         setStatus("pending");
@@ -149,7 +163,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
         }
       }}
     >
-      <h2>Start a conversation.</h2>
+      <h2>{demo ? "Request a walkthrough" : "Start a conversation."}</h2>
       <p>Tell us a little about what you have in mind.</p>
       <fieldset disabled={pending}>
         {fields.map(({ label, ...props }) => (
@@ -162,35 +176,52 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
             {error(props.name)}
           </div>
         ))}
-        <div className={s.full}>
-          <label htmlFor="interest">I&apos;m interested in</label>
-          <div className={s.select}>
-            <select
-              id="interest"
-              name="interest"
-              defaultValue=""
-              required
-              {...attributes("interest")}
-            >
-              <option value="" disabled>
-                Select a topic
-              </option>
-              {interests.map((topic) => (
-                <option key={topic}>{topic}</option>
-              ))}
-            </select>
-            <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
+        {demo ? (
+          <div className={s.full}>
+            <input type="hidden" name="interest" value="E-Invoicing" />
+            <label htmlFor="system">
+              Current invoicing system <span>(optional)</span>
+            </label>
+            <input
+              name="system"
+              id="system"
+              maxLength={100}
+              placeholder="ERP, spreadsheet or accounting software"
+            />
           </div>
-          {error("interest")}
-        </div>
+        ) : (
+          <div className={s.full}>
+            <label htmlFor="interest">I&apos;m interested in</label>
+            <div className={s.select}>
+              <select
+                id="interest"
+                name="interest"
+                defaultValue=""
+                required
+                {...attributes("interest")}
+              >
+                <option value="" disabled>
+                  Select a topic
+                </option>
+                {interests.map((topic) => (
+                  <option key={topic}>{topic}</option>
+                ))}
+              </select>
+              <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            {error("interest")}
+          </div>
+        )}
         <div className={s.full}>
-          <label htmlFor="message">How can we help?</label>
+          <label htmlFor="message">
+            {demo ? "Business requirements" : "How can we help?"}
+          </label>
           <textarea
             id="message"
             name="message"
             rows={3}
             placeholder="Tell us about your requirements..."
-            maxLength={3000}
+            maxLength={demo ? 2800 : 3000}
             required
             {...attributes("message")}
           />

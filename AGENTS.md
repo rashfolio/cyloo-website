@@ -25,3 +25,8 @@
 - Use “One connected ecosystem”, “Our ecosystem” and “Together with Starline Group.” Keep #collaboration and ordinary partnership enquiry categories. Avoid claims of ownership, merger or subsidiary status.
 - Before publishing, compare Chrome screenshots for desktop and mobile in both themes, inspect multiple timestamps, keyboard focus, menu dismissal, reduced motion and the seven routes at 320–1920px. Compare LCP and CLS on the same URL and settings. Distinguish lab samples from field metrics. Avoid extra dependencies and per-frame React renders.
 - Follow the Git and Vercel checks above. Verify both cyloo-website and cyloo-website-kcg4 deployment statuses for the pushed SHA and check the actual lockup, original asset bytes, theme changes and live navigation on https://cyloo-website-kcg4.vercel.app/#collaboration as well.
+
+## UAE E-Invoicing
+- Check docs/uae-e-invoicing-research.md and recheck MoF legislation and FTA guidance before publishing date or scope changes. Update lib/uae-e-invoicing-regulations.ts, evidence dates and Dubai boundary tests together. Never infer a universal deadline or an exact filing hour.
+- The provider relationship is confidential. Cyloo supplies business software. Never imply Cyloo accreditation or publish provider identities, endpoints or unverified product capabilities. Keep examples explicitly illustrative.
+- Include /e-invoicing in the eight-route checks. Exercise private readiness results, the guide, both countdown states and /e-invoicing#demo on mobile and desktop. Verify draft routing without sending test mail or collecting assessment answers. Inspect both directional diagrams over time and with reduced motion.

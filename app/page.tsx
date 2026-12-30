@@ -1,17 +1,24 @@
 import { CylooInteractiveProductExperience } from "@/components/cyloo-demo";
 import { pageMetadata } from "@/lib/seo";
+import {
+  Flagship,
+  Education,
+  Questions,
+  NetworkFlow,
+  Benefits,
+} from "@/components/invoicing/sections";
+import { Schedule, Showcase, Readiness } from "@/components/invoicing/tools";
 export const metadata = pageMetadata(
-  "Cyloo — Intelligent Business Platform",
-  "Explore connected business software, automation and AI from Dubai for sales, operations and finance in the UAE and beyond.",
+  "Cyloo | UAE E-Invoicing & Intelligent Business Software",
+  "Explore UAE E-Invoicing deadlines, check your business readiness and connect invoicing to finance, sales and operations with Cyloo.",
   "/",
 );
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+import { ArrowUpRight } from "lucide-react";
+
 import { Loop } from "@/components/loop";
 import {
-  Hero,
   SectionHeading,
   ProductEcosystemGrid,
   EditorialFeature,
@@ -62,7 +69,8 @@ function ConnectedEcosystem() {
         label="One connected ecosystem"
         title={
           <>
-            <span>United by vision.</span> <span>Connected by innovation.</span>
+            <span>Built on innovation.</span>{" "}
+            <span>Strengthened by experience.</span>
           </>
         }
       />
@@ -107,27 +115,14 @@ function ConnectedEcosystem() {
 export default function Home() {
   return (
     <>
-      <Hero
-        showcase={<CylooInteractiveProductExperience />}
-        label="Intelligent business platform"
-        title={
-          <>
-            <span>Connected intelligence.</span> <em>Smarter business.</em>
-          </>
-        }
-        description="Software, automation and AI in one connected ecosystem for sales, operations and finance."
-      >
-        <Button asChild>
-          <Link href="#products">
-            Explore products <ArrowRight size={17} />
-          </Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/contact">
-            Talk to us <ArrowUpRight size={17} />
-          </Link>
-        </Button>
-      </Hero>
+      <Flagship />
+      <Schedule>
+        <Education />
+      </Schedule>
+      <Showcase />
+      <NetworkFlow />
+      <Benefits />
+      <Readiness />
       <ProductEcosystemGrid />
       <section className="soft">
         <div className="wrap section">
@@ -159,6 +154,13 @@ export default function Home() {
           </Stories>
         </div>
       </section>
+      <section className="wrap section">
+        <SectionHeading
+          label="Explore Cyloo CRM"
+          title="Connected intelligence. Smarter business."
+        />
+        <CylooInteractiveProductExperience />
+      </section>
       <TechnologyBentoGrid />
       <IntegrationMarquee />
       <section className="wrap section" id="industries">
@@ -171,6 +173,7 @@ export default function Home() {
       </section>
       <BrandStory />
       <ConnectedEcosystem />
+      <Questions />
       <ConversionSection />
     </>
   );

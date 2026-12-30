@@ -40,7 +40,7 @@ export const whatsapp =
   phones[0].number.slice(1) +
   "?text=" +
   encodeURIComponent(
-    "Hi Cyloo, I'd like to know more about your products and solutions.",
+    "Hello Cyloo, I would like to learn more about your UAE E-Invoicing platform and arrange a demo.",
   ).replaceAll("'", "%27");
 
 export const interests = [

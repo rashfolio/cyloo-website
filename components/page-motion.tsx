@@ -18,7 +18,7 @@ export function PageMotion({ children }: { children: React.ReactNode }) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
-          if (target.matches("[data-ambient],.horizonLines")) {
+          if (target.matches("[data-ambient],.horizonLines,[data-flow]")) {
             target.classList.toggle("in-view", isIntersecting);
           } else if (isIntersecting) {
             target.classList.add("revealed");
@@ -30,7 +30,7 @@ export function PageMotion({ children }: { children: React.ReactNode }) {
     );
     root
       .querySelectorAll(
-        "[data-reveal],.heading,.horizonLines,[data-ambient],.feature",
+        "[data-reveal],.heading,.horizonLines,[data-ambient],[data-flow],.feature",
       )
       .forEach((el) => {
         if (!el.closest("#technology,.partner .heading")) observer.observe(el);

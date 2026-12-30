@@ -72,9 +72,12 @@ export default async function Product({ params }: Props) {
         <SectionHeading label={"Cyloo " + p.name} title={p.position} />
         {slug === "e-invoicing" && (
           <p className="notice">
-            Cyloo is not an accredited service provider. Regulated invoice
-            exchange and reporting will depend on integration with an accredited
-            ASP and applicable requirements.
+            Cyloo is not an accredited service provider. Cyloo works with
+            accredited provider infrastructure for regulated exchange and
+            reporting.{" "}
+            <Link href="/e-invoicing">
+              See UAE requirements and book a demo →
+            </Link>
           </p>
         )}
 

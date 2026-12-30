@@ -24,6 +24,10 @@ const productIcons: Record<string, typeof Users> = {
 function Logo() {
   return <span className="logo" role="img" aria-label="Cyloo" />;
 }
+const order = ["e-invoicing", "crm", "erp", "pos", "property"];
+const menuProducts = [...products].sort(
+  (a, b) => order.indexOf(a.slug) - order.indexOf(b.slug),
+);
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -60,6 +64,8 @@ export function Header() {
         : "light";
     };
     scheme.addEventListener("change", sync);
+    // The OS preference may change between the first paint and hydration.
+    sync();
     return () => {
       wide.removeEventListener("change", closeMenu);
       window.removeEventListener("popstate", closeMenu);
@@ -95,12 +101,19 @@ export function Header() {
           aria-label="Main"
           className={open ? "links open" : "links"}
         >
+          <Link
+            href="/e-invoicing"
+            aria-current={pathname === "/e-invoicing" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            E-Invoicing
+          </Link>
           <details data-current={pathname.startsWith("/products/")}>
             <summary>
               Products <ChevronDown size={14} />
             </summary>
             <div>
-              {products.map((p) => {
+              {menuProducts.map((p) => {
                 const Icon = productIcons[p.slug];
                 return (
                   <Link
@@ -159,8 +172,8 @@ export function Header() {
             <Moon className="moon" size={19} />
           </button>
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/contact" onClick={() => setOpen(false)}>
-              Let&apos;s talk <ArrowUpRight size={16} />
+            <Link href="/e-invoicing#demo" onClick={() => setOpen(false)}>
+              Book a demo <ArrowUpRight size={16} />
             </Link>
           </Button>
           <button
@@ -174,10 +187,10 @@ export function Header() {
                 .querySelector("details")!.open = false;
               setOpen(!open);
               if (!open) {
-                const summary = e.currentTarget
+                const firstLink = e.currentTarget
                   .closest("header")!
-                  .querySelector("summary");
-                requestAnimationFrame(() => summary?.focus());
+                  .querySelector<HTMLAnchorElement>("nav a");
+                requestAnimationFrame(() => firstLink?.focus());
               }
             }}
           >
@@ -189,7 +202,10 @@ export function Header() {
   );
 }
 const groups = {
-  Products: products.map((p) => [p.name, "/products/" + p.slug]),
+  Products: products.map((p) => [
+    p.name,
+    p.slug === "e-invoicing" ? "/e-invoicing" : "/products/" + p.slug,
+  ]),
   Technology: [
     ["Artificial intelligence", "/#ai"],
     ["Business automation", "/#automation"],

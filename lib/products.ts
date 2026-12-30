@@ -61,13 +61,13 @@ export const products = [
       "Invoice management",
       "Financial workflows",
       "Document tracking",
-      "Planned accredited ASP connectivity",
+      "Accredited provider connectivity",
     ],
     benefits: [
       "Keep invoices organised for review.",
       "Coordinate invoice work with finance.",
       "Follow documents through the invoicing process.",
-      "Prepare for future exchange through an accredited provider.",
+      "Plan exchange through an accredited provider.",
     ],
   },
   {
