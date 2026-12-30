@@ -1,3 +1,4 @@
+import { starline, publishable } from "@/lib/trust";
 import { WhatsApp } from "@/components/whatsapp";
 import { office, phones, profiles } from "@/lib/contact";
 import { origin, preview, StructuredData } from "@/lib/seo";
@@ -58,7 +59,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         />
         <Header />
         <PageMotion>{children}</PageMotion>
-        <Footer />
+        <Footer
+          ecosystem={publishable(starline) ? starline.displayLabel : null}
+        />
         <WhatsApp />
       </body>
     </html>

@@ -1,7 +1,6 @@
 .studio,
 .comparison,
-.network,
-.art {
+.network {
   --mint: #3ece90;
   --tint: color-mix(in srgb, var(--accent) 7%, var(--paper));
   --mesh: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -23,8 +22,7 @@
   max-width: 1120px;
 }
 .studio:before,
-.network:before,
-.art {
+.network:before {
   background-image:
     linear-gradient(var(--mesh) 1px, transparent 1px),
     linear-gradient(90deg, var(--mesh) 1px, transparent 1px);
@@ -437,25 +435,6 @@
   border-top: 1px solid #374362;
   padding: 12px;
 }
-.art {
-  display: block;
-  width: 100%;
-  margin: 0 0 24px;
-  border-radius: 10px;
-  background-color: var(--tint);
-  stroke: var(--accent);
-  stroke-width: 1.4;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.art rect {
-  fill: var(--paper);
-}
-.art path:last-child {
-  stroke: #23976d;
-  stroke-width: 2.4;
-}
 @keyframes send {
   to {
     stroke-dashoffset: -100;
@@ -662,5 +641,31 @@
   }
   .comparison button {
     font-size: 0.76rem;
+  }
+}
+
+.supplier {
+  width: clamp(40px, 14cqw, 74px);
+  aspect-ratio: 600/176;
+  background: url(/brand/cyloo-reverse.svg) center/contain no-repeat;
+  margin-bottom: 3px;
+}
+.diagram > .reports {
+  top: 61%;
+  padding: 0 6px;
+  background: #0b1732;
+  border-radius: 5px;
+}
+.diagram g:nth-child(n + 4) .packet {
+  stroke: #87baff;
+}
+.diagram button {
+  background-image: linear-gradient(125deg, #778ffe19, transparent 64%);
+  box-shadow: inset 0 1px #ffffff0c;
+}
+@media (max-width: 520px) {
+  .diagram > .reports {
+    top: 60%;
+    font-size: 0.62rem;
   }
 }

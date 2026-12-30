@@ -34,3 +34,8 @@
 ## Visual system
 - Use Geist and the shared paper, soft, text, muted, line and accent tokens. Reserve Cyloo blue #2f40cf for brand and action, green #3ece90 for positive states and data movement. Use existing design tokens for theme-aware text contrast.
 - Keep examples clearly labelled. Reuse the invoice values across field mapping, workflow and module views. Keep manual selection accessible, pause demonstrations offscreen and provide reduced-motion alternatives. Inspect both themes at 320–1920px with a separate mobile layout. Confirm the five-corner paths, provider responsibilities and branch timing independently of the protected technology diagram.
+
+## Trust and visual evidence
+- Review docs/trust.md and lib/trust.ts before changing regulatory attribution, geography, customer evidence, provider copy or co-brand assets. Keep evidence private. Require current evidence, exact approved wording and explicit publication status. Logo rights are a separate gate. Use text links by default.
+- Keep Cyloo in the supplier business-system context. Preserve the five successful transmission paths, parallel reporting and separate status-message disclaimer. Keep the world map conceptual with only the confirmed Dubai base. Test animation pause, reduced motion, light and dark logos, all seven module tabs and both onboarding links.
+- Use the existing illustration library and motion tokens. Archive screenshots outside the working tree and verify the published SHA on both Vercel projects.

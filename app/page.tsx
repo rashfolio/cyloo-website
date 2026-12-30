@@ -5,7 +5,6 @@ import {
   Education,
   Questions,
   NetworkFlow,
-  Benefits,
 } from "@/components/invoicing/sections";
 import { Schedule, Showcase, Readiness } from "@/components/invoicing/tools";
 export const metadata = pageMetadata(
@@ -13,6 +12,13 @@ export const metadata = pageMetadata(
   "Explore UAE E-Invoicing deadlines, check your business readiness and connect invoicing to finance, sales and operations with Cyloo.",
   "/",
 );
+import {
+  Framework,
+  Advantages,
+  GettingStarted,
+  GlobalPresence,
+} from "@/components/trust/sections";
+import { allowedLogo, publishable, starline } from "@/lib/trust";
 import Image from "next/image";
 
 import { ArrowUpRight } from "lucide-react";
@@ -63,14 +69,15 @@ function BrandStory() {
   );
 }
 function ConnectedEcosystem() {
+  if (!publishable(starline)) return null;
+  const mark = allowedLogo(starline);
   return (
     <section className="wrap partner section" id="collaboration" data-reveal>
       <SectionHeading
         label="One connected ecosystem"
         title={
           <>
-            <span>Built on innovation.</span>{" "}
-            <span>Strengthened by experience.</span>
+            <span>United by vision.</span> <span>Connected by innovation.</span>
           </>
         }
       />
@@ -78,33 +85,27 @@ function ConnectedEcosystem() {
         <div className="lockup">
           <span className="logo" role="img" aria-label="Cyloo" />
           <span aria-hidden="true">×</span>
-          <span className="starline" role="img" aria-label="Starline Group">
-            <Image
-              src="/brands/starline/starline-logo.png"
-              width={1115}
-              height={314}
-              unoptimized
-              alt=""
-            />
-            <Image
-              src="/brands/starline/starline-logo-white.png"
-              width={1115}
-              height={314}
-              unoptimized
-              alt=""
-            />
-          </span>
+          {mark ? (
+            <span className="starline" role="img" aria-label="Starline Group">
+              <Image src={mark} width={1115} height={314} unoptimized alt="" />
+              <Image
+                src={starline.darkLogo}
+                width={1115}
+                height={314}
+                unoptimized
+                alt=""
+              />
+            </span>
+          ) : (
+            starline.displayLabel
+          )}
         </div>
-        <p>
-          Cyloo and Starline Group bring technology, industry experience and a
-          shared vision together to build what&apos;s next.
-        </p>
+        <p>{starline.relationshipDescription}</p>
         <a
           className="more"
           href="https://starlinetrack.com/"
           target="_blank"
           rel="noopener noreferrer"
-          title="Explore Starline Group’s industry experience since 2005"
         >
           Explore Starline Group <ArrowUpRight aria-hidden="true" />
         </a>
@@ -116,12 +117,14 @@ export default function Home() {
   return (
     <>
       <Flagship />
+      <Framework />
       <Schedule>
+        <Advantages />
         <Education />
       </Schedule>
       <Showcase />
       <NetworkFlow />
-      <Benefits />
+
       <Readiness />
       <ProductEcosystemGrid />
       <section className="soft">
@@ -172,7 +175,9 @@ export default function Home() {
         <IndustryExplorer />
       </section>
       <BrandStory />
+      <GlobalPresence />
       <ConnectedEcosystem />
+      <GettingStarted />
       <Questions />
       <ConversionSection />
     </>

@@ -1,3 +1,4 @@
+import { provider, publishable } from "@/lib/trust";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,13 +9,7 @@ import {
   dateLabel,
   sources,
 } from "@/lib/uae-e-invoicing-regulations";
-import {
-  InvoicePreview,
-  NextDate,
-  Comparison,
-  Corners,
-  BenefitArt,
-} from "./visuals";
+import { InvoicePreview, NextDate, Comparison, Corners } from "./visuals";
 import s from "./invoice.module.css";
 
 export function Flagship({ guide = false }: { guide?: boolean }) {
@@ -48,14 +43,15 @@ export function Flagship({ guide = false }: { guide?: boolean }) {
         description={
           guide
             ? "See what changes for your finance team, which dates apply and how to prepare your systems."
-            : "Prepare for UAE E-Invoicing with Cyloo. Connect invoices, finance and business operations through one intelligent platform."
+            : "One intelligent platform for electronic invoicing, financial operations and connected business management."
         }
         showcase={
           <>
             <InvoicePreview guide={guide} />
             <p className={s.trust}>
-              Built for UAE businesses. Connected through accredited service
-              provider infrastructure.
+              {guide && <span>Built for UAE businesses</span>}
+              {publishable(provider) && <span>{provider.displayLabel}</span>}
+              <span>Connected financial operations</span>
             </p>
           </>
         }
@@ -124,12 +120,12 @@ export function NetworkFlow() {
     <section id="invoice-data-flow" className={s.navy}>
       <div className={"wrap section " + s.split}>
         <div>
-          <span className="eyebrow">The UAE five-corner model</span>
+          <span className="eyebrow">Connected E-Invoicing infrastructure</span>
           <h2>Every transaction. Intelligently connected.</h2>
           <p>
-            Cyloo helps your business prepare and track invoices. Regulated
-            exchange and tax reporting run through accredited service providers.
-            Cyloo is not an ASP.
+            In the UAE five-corner model, Cyloo helps suppliers prepare and
+            track invoices. Regulated exchange and tax reporting run through
+            accredited service providers. Cyloo is not an ASP.
           </p>
           <p>
             The supplier’s ASP validates the data, exchanges XML with the
@@ -146,49 +142,31 @@ export function NetworkFlow() {
     </section>
   );
 }
-export function Benefits({ guide = false }: { guide?: boolean }) {
-  const items = guide
-    ? [
-        [
-          "01 / Define scope",
-          "List legal entities and sales channels. A retailer may have both consumer receipts and B2B invoices. A contractor may need to separate government orders.",
-        ],
-        [
-          "02 / Map your ERP",
-          "Compare a sample export with required fields. Check party identifiers, invoice dates, currencies, line amounts, VAT breakdowns and totals.",
-        ],
-        [
-          "03 / Agree responsibilities",
-          "Ask your ASP about supported formats, onboarding and test access. Decide where approvals, exception handling and reporting checks belong.",
-        ],
-        [
-          "04 / Rehearse the lifecycle",
-          "Test creation, validation, transmission and receipt. Check status messages, credit notes and record retrieval before switching over.",
-        ],
-      ]
-    : [
-        [
-          "Less manual work.",
-          "Reuse invoice data across finance and operations to reduce manual entry and transcription errors.",
-        ],
-        [
-          "Clearer financial operations.",
-          "Give sales and finance a shared document reference for reviews, follow-ups and corrections.",
-        ],
-        [
-          "Built to scale.",
-          "Standardise how teams check records and prepare for changes to reporting requirements.",
-        ],
-      ];
+export function Benefits() {
+  const items = [
+    [
+      "01 / Define scope",
+      "List legal entities and sales channels. A retailer may have both consumer receipts and B2B invoices. A contractor may need to separate government orders.",
+    ],
+    [
+      "02 / Map your ERP",
+      "Compare a sample export with required fields. Check party identifiers, invoice dates, currencies, line amounts, VAT breakdowns and totals.",
+    ],
+    [
+      "03 / Agree responsibilities",
+      "Ask your ASP about supported formats, onboarding and test access. Decide where approvals, exception handling and reporting checks belong.",
+    ],
+    [
+      "04 / Rehearse the lifecycle",
+      "Test creation, validation, transmission and receipt. Check status messages, credit notes and record retrieval before switching over.",
+    ],
+  ];
   return (
     <section className={"wrap section " + s.benefits}>
-      <h2>
-        {guide ? "From first review to go-live." : "Built for better business."}
-      </h2>
+      <h2>From first review to go-live.</h2>
       <div>
-        {items.map(([title, text], index) => (
+        {items.map(([title, text]) => (
           <div key={title}>
-            {!guide && <BenefitArt index={index} />}
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -238,7 +216,9 @@ const faq = [
   ],
   [
     "Is Cyloo an Accredited Service Provider?",
-    "No. Cyloo provides business software and works with accredited service provider infrastructure.",
+    publishable(provider)
+      ? "No. Cyloo provides business software and works with accredited service provider infrastructure."
+      : "No. Cyloo provides business software. Regulated exchange requires an accredited service provider.",
   ],
   [
     "How does Cyloo connect with accredited infrastructure?",

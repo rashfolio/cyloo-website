@@ -330,13 +330,18 @@ export function Corners() {
             onClick={() => set(i === focus ? null : i)}
             aria-pressed={focus === i}
           >
-            <Icon />
+            {i === 0 ? (
+              <span className={v.supplier} role="img" aria-label="Cyloo" />
+            ) : (
+              <Icon aria-hidden="true" />
+            )}
             <small>C{i + 1}</small>
             {name}
           </button>
         ))}
+        <span className={v.reports}>Tax data</span>
         <span>
-          XML <ArrowRight />
+          XML <ArrowRight aria-hidden="true" />
         </span>
       </div>
       <div className={v.caption}>
@@ -354,55 +359,5 @@ export function Corners() {
       </div>
       <small>Successful exchange · Status messages omitted</small>
     </div>
-  );
-}
-
-export function BenefitArt({ index }: { index: number }) {
-  return (
-    <svg
-      viewBox="0 0 300 134"
-      className={v.art}
-      data-flow=""
-      aria-hidden="true"
-    >
-      {index === 0 ? (
-        <>
-          {[30, 67, 104].map((y) => (
-            <g key={y}>
-              <path d={`M85 ${y}H132Q142 ${y} 142 67H211`} />
-              <rect x={30} y={y - 13} width="71" height="26" rx="5" />
-              <path d={`M42 ${y}h36`} />
-            </g>
-          ))}
-          <rect x="192" y="34" width="72" height="66" rx="9" />
-          <path d="M212 66l10 10 21-23" />
-        </>
-      ) : index === 1 ? (
-        <>
-          {[0, 1, 2].map((i) => (
-            <g key={i} transform={`translate(${33 + i * 64} ${46 - i * 15})`}>
-              <rect width="100" height="74" rx="7" />
-              <path d="M14 16H64M14 27H42" />
-              {i === 2 ? (
-                <path d="M17 59L36 44 50 50 80 26" />
-              ) : (
-                <path d="M14 50H43M14 58H38" />
-              )}
-            </g>
-          ))}
-        </>
-      ) : (
-        <>
-          {[35, 150, 265].map((x) => (
-            <g key={x}>
-              <path d={`M150 47V70H${x}V99`} />
-              <rect x={x - 23} y="93" width="46" height="26" rx="5" />
-            </g>
-          ))}
-          <rect x="127" y="13" width="46" height="38" rx="6" />
-          <path d="M141 31h18M150 22v18" />
-        </>
-      )}
-    </svg>
   );
 }

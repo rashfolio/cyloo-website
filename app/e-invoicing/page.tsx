@@ -1,3 +1,4 @@
+import { Framework } from "@/components/trust/sections";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { origin, pageMetadata, StructuredData } from "@/lib/seo";
@@ -45,6 +46,7 @@ export default function Invoicing() {
         }}
       />
       <Flagship guide />
+      <Framework guide />
       <Schedule>
         <Education guide />
       </Schedule>
@@ -114,7 +116,7 @@ export default function Invoicing() {
           </div>
         </div>
       </section>
-      <Benefits guide />
+      <Benefits />
       <Readiness />
       <Questions guide />
       <section id="demo" className="soft">

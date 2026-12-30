@@ -788,3 +788,29 @@
     padding-left: 14px;
   }
 }
+.flagship .trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+  justify-content: center;
+}
+.trust span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  line-height: 1.5;
+}
+.trust span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ece90;
+}
+@media (max-width: 600px) {
+  .flagship .trust {
+    font-size: 0.79rem;
+    flex-direction: column;
+  }
+}

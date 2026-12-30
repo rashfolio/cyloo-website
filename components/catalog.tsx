@@ -226,7 +226,7 @@ export function ConversionSection({ product }: { product?: Product }) {
             {product ? (
               <Link href="/#products">Explore products</Link>
             ) : (
-              <Link href="/contact">Talk to our team</Link>
+              <Link href="/contact">Contact our team</Link>
             )}
           </Button>
         </div>

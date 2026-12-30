@@ -225,7 +225,7 @@ const groups = {
     ["Finance", emails.finance],
   ].map(([label, address]) => [label, "mailto:" + address]),
 };
-export function Footer() {
+export function Footer({ecosystem}:{ecosystem:string|null}) {
   return (
     <footer>
       <div className="wrap">
@@ -261,7 +261,7 @@ export function Footer() {
           ))}
         </div>
         <div className="footbottom">
-          <span>Together with Starline Group.</span>
+          {ecosystem&&<span>Together with {ecosystem}.</span>}
           <nav className="socialLinks" aria-label="Social profiles">
             {profiles.map(({ name, url }) => (
               <a
