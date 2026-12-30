@@ -3,6 +3,8 @@ import { office, phones, profiles } from "@/lib/contact";
 import { origin, preview, StructuredData } from "@/lib/seo";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
+import "./motion.css";
+import { PageMotion } from "@/components/page-motion";
 import { Header, Footer } from "@/components/site";
 export const metadata = {
   metadataBase: origin,
@@ -16,7 +18,12 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html className={GeistSans.variable} lang="en" suppressHydrationWarning>
+    <html
+      data-scroll-behavior="smooth"
+      className={GeistSans.variable}
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -50,7 +57,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <Header />
-        <main id="main">{children}</main>
+        <PageMotion>{children}</PageMotion>
         <Footer />
         <WhatsApp />
       </body>

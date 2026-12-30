@@ -1,0 +1,242 @@
+:root {
+  --motion-instant: 100ms;
+  --motion-micro: 180ms;
+  --motion-standard: 260ms;
+  --motion-reveal: 450ms;
+  --motion-section: 650ms;
+  --motion-hero: 850ms;
+  --motion-ambient: 12s;
+  --motion-step: 70ms;
+  --ease-incoming: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-outgoing: cubic-bezier(0.4, 0, 1, 1);
+}
+@keyframes lift-in {
+  from {
+    opacity: 0.45;
+    translate: 0 10px;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0.4;
+  }
+}
+@keyframes route-in {
+  from {
+    opacity: 0.84;
+  }
+}
+@keyframes line-in {
+  from {
+    clip-path: inset(-0.12em -0.12em 38%);
+    translate: 0 0.13em;
+  }
+  to {
+    clip-path: inset(-0.12em);
+    translate: 0;
+  }
+}
+@keyframes wrapped-lines {
+  from {
+    clip-path: inset(-0.12em -0.12em calc(100% - 0.62lh));
+    translate: 0 0.13em;
+  }
+  35% {
+    clip-path: inset(-0.12em -0.12em max(-0.12em, 100% - 1.04lh));
+  }
+  70% {
+    clip-path: inset(-0.12em -0.12em max(-0.12em, 100% - 2.04lh));
+  }
+  to {
+    clip-path: inset(-0.12em);
+    translate: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-1%);
+  }
+  to {
+    transform: translateY(1%);
+  }
+}
+.nav :is(a, summary):focus-visible,
+.footerIdentity > a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.navinner > a:focus:not(:focus-visible) {
+  outline: none;
+}
+.links [aria-current],
+.links details[data-current="true"] summary {
+  color: var(--accent);
+}
+.links > [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+@media (max-width: 850px) {
+  html:has(.links.open) {
+    overflow: hidden;
+  }
+  .links {
+    overscroll-behavior: contain;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep programmatic restoration and cross-route navigation instantaneous. */
+  html:has(a[href^="#"]:focus) {
+    scroll-behavior: smooth;
+  }
+  .route-arrival {
+    animation: route-in var(--motion-standard) var(--ease-incoming);
+  }
+  body,
+  .soft,
+  footer,
+  .heading,
+  .iconbtn,
+  .nav,
+  .partner h2 span,
+  .introMotion h1 span,
+  .heroCopy em,
+  .heroCopy p,
+  .partner p {
+    transition:
+      background-color var(--motion-standard),
+      color var(--motion-standard),
+      box-shadow var(--motion-standard);
+  }
+  .nav details::details-content {
+    opacity: 0;
+    translate: 0 -5px;
+    transition:
+      opacity var(--motion-micro),
+      translate var(--motion-micro) var(--ease-incoming),
+      content-visibility var(--motion-micro) allow-discrete;
+  }
+  .nav details[open]::details-content {
+    transition-property: opacity, translate;
+    opacity: 1;
+    translate: 0;
+  }
+  @media (max-width: 850px) {
+    .links {
+      transition:
+        visibility var(--motion-micro),
+        opacity var(--motion-micro),
+        translate var(--motion-micro) var(--ease-outgoing);
+    }
+    .links.open {
+      transition-property: opacity, translate;
+      transition-timing-function: var(--ease-incoming);
+    }
+  }
+  :is(.heroCopy, .introMotion) .eyebrow {
+    animation: fade-in var(--motion-reveal) var(--ease-incoming);
+  }
+  :is(.heroCopy, .introMotion, .partner.revealed) :is(h1, h2) > :is(span, em) {
+    display: block;
+    animation: line-in var(--motion-hero) var(--ease-incoming) backwards;
+  }
+  :is(.heroCopy, .introMotion, .partner.revealed) :is(h1, h2) > :nth-child(2) {
+    animation-delay: var(--motion-step);
+  }
+  /* Let product titles wrap naturally. Unmask one line-height at a time. */
+  .producthero .heroCopy h1 > span {
+    animation-name: wrapped-lines;
+  }
+  .introActions p,
+  .introMotion p,
+  .introActions .actions,
+  .introMotion > a,
+  .partner.revealed :is(.logo, .starline, p, .more) {
+    animation: lift-in var(--motion-reveal) var(--ease-incoming)
+      var(--motion-step) backwards;
+  }
+  .partner.revealed .lockup > [aria-hidden] {
+    animation: fade-in var(--motion-reveal) var(--ease-incoming)
+      calc(2 * var(--motion-step)) backwards;
+  }
+  .partner.revealed p,
+  .introActions .actions,
+  .introMotion > a {
+    animation-delay: calc(2 * var(--motion-step));
+  }
+  .partner.revealed .more {
+    animation-delay: calc(3 * var(--motion-step));
+  }
+  .revealed:is(
+    .heading,
+    .feature,
+    .product,
+    [data-reveal]:not(.partner, .editorial)
+  ),
+  .producthero .editorial.revealed {
+    animation: lift-in var(--motion-section) var(--ease-incoming) backwards;
+  }
+  .revealed:is(.feature, .product):nth-child(even) {
+    animation-delay: var(--motion-step);
+  }
+  .horizonLines,
+  [data-ambient] {
+    animation: drift var(--motion-ambient) ease-in-out infinite alternate paused;
+  }
+  main:not(.suspended) :is(.horizonLines, [data-ambient]).in-view {
+    animation-play-state: running;
+  }
+  .cy-action {
+    transition:
+      translate var(--motion-micro) var(--ease-incoming),
+      background-color var(--motion-micro),
+      border-color var(--motion-micro);
+  }
+  .footgrid a:not(.footerIdentity a) {
+    transition:
+      color var(--motion-micro),
+      translate var(--motion-micro) var(--ease-incoming);
+  }
+  .cy-action svg,
+  .socialLinks svg,
+  details a svg {
+    transition: translate var(--motion-micro) var(--ease-incoming);
+  }
+  @media (hover: hover) {
+    .cy-action:enabled:hover,
+    a.cy-action:hover,
+    .socialLinks a:hover svg {
+      translate: 0 -2px;
+    }
+    .actions .cy-action:hover .lucide-arrow-right {
+      translate: 3px;
+    }
+    .actions .cy-action:hover .lucide-arrow-left {
+      translate: -3px;
+    }
+    .actions .cy-action:hover .lucide-arrow-up-right,
+    .nav .cy-action:hover svg,
+    .partner .more:hover svg {
+      translate: 2px -2px;
+    }
+    .footgrid a:not(.footerIdentity a):hover,
+    details a:hover svg {
+      translate: 2px;
+    }
+    .actions .border:hover {
+      border-color: var(--accent);
+    }
+    .whatsapp:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+  }
+  :is(a, button).cy-action:active,
+  .product:active .window,
+  .whatsapp:active {
+    transition-duration: var(--motion-instant);
+    translate: 0 1px;
+    transform: none;
+  }
+}

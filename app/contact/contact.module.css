@@ -66,7 +66,7 @@
   margin: 22px 0;
   font-size: clamp(3rem, 5.5vw, 5rem);
 }
-.copy h1 span {
+.copy h1 span:last-child {
   display: block;
   color: var(--accent);
 }
@@ -155,9 +155,9 @@
   border: 1px solid color-mix(in srgb, var(--muted) 64%, var(--paper));
   border-radius: 8px;
   transition:
-    border-color 0.16s,
-    box-shadow 0.16s,
-    background-color 0.16s;
+    border-color var(--motion-micro),
+    box-shadow var(--motion-micro),
+    background-color var(--motion-micro);
   scroll-margin-bottom: 88px;
 }
 .form ::placeholder {
@@ -461,13 +461,22 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .copy,
   .form {
-    animation: arrive 0.32s ease-out;
+    animation: lift-in var(--motion-reveal) var(--ease-incoming);
+  }
+  .form small,
+  .form [role="status"]:not(:empty) {
+    animation: fade-in var(--motion-micro) var(--ease-incoming);
+  }
+  .directory a svg {
+    transition: translate var(--motion-micro) var(--ease-incoming);
+  }
+  .directory a:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
   }
   .directory strong,
   .select svg {
-    transition: color 0.18s;
+    transition: color var(--motion-micro);
   }
   .select:focus-within svg {
     color: var(--accent);
@@ -476,7 +485,7 @@
   .copy a svg,
   .action svg,
   .submit button svg {
-    transition: transform 0.18s;
+    transition: transform var(--motion-micro);
   }
   .copy a:hover svg {
     transform: translateY(2px);
@@ -485,12 +494,6 @@
   .action:hover svg,
   .submit button:enabled:hover svg {
     transform: translate(2px, -2px);
-  }
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

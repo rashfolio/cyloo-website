@@ -223,7 +223,7 @@ details > div {
   border: 1px solid var(--line);
   width: 420px;
   border-radius: 18px;
-  animation: enter 0.25s ease-out;
+
   max-height: 70dvh;
   overflow: auto;
 }
@@ -299,9 +299,7 @@ p {
 .hero {
   padding: clamp(40px, 5vw, 80px) 0 3vw;
 }
-.heroCopy {
-  animation: enter 0.6s ease-out;
-}
+
 .hero .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -351,10 +349,10 @@ em {
 }
 .more svg {
   width: 17px;
-  transition: translate 0.2s;
+  transition: translate var(--motion-micro) var(--ease-incoming);
 }
-.more:hover svg,
-.product:hover .more svg {
+.more:is(:hover, :focus-visible) svg,
+.product:is(:hover, :focus-visible) .more svg {
   translate: 4px;
 }
 .catalog,
@@ -387,9 +385,7 @@ em {
 .product .more {
   margin-top: auto;
 }
-.product:hover .window {
-  translate: 0 -4px;
-}
+
 .editorial,
 .story,
 .partner,
@@ -471,7 +467,7 @@ em {
   top: 0;
   right: 0;
   width: 56%;
-  animation: enter 0.35s ease-out;
+  animation: lift-in var(--motion-reveal) var(--ease-incoming);
 }
 .industryPanel h3 {
   margin-top: 24px;
@@ -535,12 +531,6 @@ footer a {
   padding: 8px 20px;
   max-width: 740px;
 }
-@keyframes enter {
-  from {
-    opacity: 0.55;
-    translate: 0 10px;
-  }
-}
 @media (max-width: 1024px) {
   .links {
     gap: 20px;
@@ -561,10 +551,10 @@ footer a {
     height: 64px;
   }
   .links {
-    display: none;
-  }
-  .links.open {
-    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -6px;
+    pointer-events: none;
     align-items: stretch;
     position: absolute;
     top: 100%;
@@ -577,6 +567,12 @@ footer a {
     max-height: calc(100dvh - 64px);
     overflow: auto;
     border-bottom: 1px solid var(--line);
+  }
+  .links.open {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
   }
   .links > a,
   summary {
@@ -713,7 +709,7 @@ footer a {
 }
 .stories .editorial {
   margin-top: 40px;
-  animation: enter 0.35s ease-out;
+  animation: lift-in var(--motion-reveal) var(--ease-incoming);
 }
 .stories .screen:has(.workspace) {
   min-height: 260px;
@@ -875,7 +871,7 @@ details a b {
   font-weight: inherit;
 }
 details summary svg {
-  transition: rotate 0.2s;
+  transition: rotate var(--motion-micro) var(--ease-incoming);
 }
 details[open] summary svg {
   rotate: 180deg;
@@ -996,22 +992,69 @@ details[open] summary svg {
 .lockup {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: clamp(14px, 1.6vw, 24px);
   margin-bottom: 24px;
   font-size: var(--type-subheading);
   font-weight: var(--weight-heading);
   letter-spacing: var(--tracking-card);
 }
-.lockup span + span {
+.lockup > [aria-hidden] {
   color: var(--muted);
   font-weight: var(--weight-body);
 }
 .lockup .logo {
-  width: clamp(92px, 8vw, 124px);
+  width: clamp(92px, 9vw, 132px);
 }
-.partner {
-  border-top: 1px solid var(--line);
+.starline {
+  width: clamp(130px, 13vw, 192px);
+  aspect-ratio: 1115/314;
+  position: relative;
+  top: -0.13em;
 }
+.starline img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+}
+.starline img:last-child,
+[data-theme="dark"] .starline img:first-child {
+  visibility: hidden;
+}
+[data-theme="dark"] .starline img:last-child {
+  visibility: visible;
+}
+.partner h2 span {
+  display: block;
+}
+.partner h2 span:last-child {
+  color: var(--accent);
+}
+.partner h2 {
+  font-size: clamp(2rem, 3.85vw, 3.4rem);
+}
+.partner > div:last-child {
+  width: 100%;
+  max-width: 490px;
+}
+@media (max-width: 850px) {
+  .partner {
+    gap: 32px;
+  }
+  .partner h2 {
+    font-size: clamp(1.65rem, 7.7vw, 2.8rem);
+  }
+  .lockup .logo {
+    width: min(28vw, 120px);
+  }
+  .starline {
+    width: min(40vw, 176px);
+  }
+  .lockup {
+    margin-bottom: 18px;
+  }
+}
+
 .contact {
   background: var(--soft);
 }
@@ -1048,18 +1091,6 @@ details[open] summary svg {
     opacity: 0.35;
   }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  details:not(:focus-within)::details-content {
-    opacity: 0;
-    transition:
-      opacity 0.18s,
-      content-visibility 0.18s allow-discrete;
-  }
-  details[open]:not(:focus-within)::details-content {
-    opacity: 1;
-  }
-}
-
 .footerIdentity h2 {
   margin: 24px 0 6px;
 }

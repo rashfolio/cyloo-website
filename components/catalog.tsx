@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { products } from "@/lib/products";
 import { AtmosphericBackdrop, ProductShowcase } from "./showcase";
-import { Reveal } from "./site";
+
 import { Button } from "./ui/button";
 export function SectionHeading({
   label,
@@ -59,7 +59,7 @@ export function Hero({
       <div className="wrap">
         <div className="heroCopy">
           <div className="eyebrow">{label}</div>
-          <h1>{title}</h1>
+          <h1>{typeof title === "string" ? <span>{title}</span> : title}</h1>
           <div className="introActions">
             <p>{description}</p>
             <div className="actions">{children}</div>
@@ -79,7 +79,7 @@ export function Hero({
 }
 function ProductCard({ p }: { p: Product }) {
   return (
-    <Link className="product" href={"/products/" + p.slug}>
+    <Link data-reveal className="product" href={"/products/" + p.slug}>
       <ProductShowcase
         product={p.slug}
         variant="bento"
@@ -129,7 +129,7 @@ export function EditorialFeature({
   detail?: boolean;
 }) {
   return (
-    <Reveal className={"editorial " + (reverse ? "reverse" : "")}>
+    <div data-reveal className={"editorial " + (reverse ? "reverse" : "")}>
       <div>
         <span className="eyebrow">{label}</span>
         <h3>{title}</h3>
@@ -147,7 +147,7 @@ export function EditorialFeature({
         variant={detail ? "detail" : "split"}
         backgroundVariant={background}
       />
-    </Reveal>
+    </div>
   );
 }
 export function TechnologyBentoGrid() {

@@ -44,7 +44,7 @@
   margin: clamp(36px, 4vw, 64px) auto 0;
   overflow: visible;
   padding: 0;
-  animation: enter 0.65s ease-out;
+  animation: lift-in var(--motion-section) var(--ease-incoming);
 }
 .window {
   position: relative;
@@ -627,10 +627,13 @@ figcaption {
 }
 .product .window {
   transition:
-    translate 0.25s,
-    box-shadow 0.25s;
+    translate var(--motion-standard) var(--ease-incoming),
+    border-color var(--motion-standard),
+    box-shadow var(--motion-standard);
 }
-.product:hover .window {
+.product:is(:hover, :focus-visible) .window {
+  translate: 0 -3px;
+  border-color: color-mix(in srgb, var(--line) 72%, var(--accent));
   box-shadow: 0 2cqw 5cqw #23326024;
 }
 .pipeline > div > div {

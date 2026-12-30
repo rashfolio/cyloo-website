@@ -59,6 +59,7 @@ const contacts = [
 function SignalLines() {
   return (
     <svg
+      data-ambient
       className={s.signal}
       aria-hidden="true"
       viewBox="0 0 720 230"
@@ -97,10 +98,10 @@ export default function Contact() {
       />
       <section className={s.hero}>
         <div className={"wrap " + s.grid}>
-          <div className={s.copy}>
+          <div className={s.copy + " introMotion"}>
             <div className={"eyebrow " + s.label}>CONTACT CYLOO</div>
             <h1>
-              Let&apos;s build <span>what&apos;s next.</span>
+              <span>Let&apos;s build</span> <span>what&apos;s next.</span>
             </h1>
             <p>
               From intelligent business systems to new possibilities, we&apos;re
@@ -120,7 +121,7 @@ export default function Contact() {
         </div>
       </section>
       <section id="teams" className={"wrap section " + s.grid}>
-        <div className={s.heading}>
+        <div data-reveal className={s.heading}>
           <h2>The right conversation starts here.</h2>
           <p>Connect directly with the team that can help.</p>
         </div>
@@ -141,7 +142,7 @@ export default function Contact() {
       </section>
       <section className={"soft section " + s.location}>
         <div className={"wrap " + s.grid}>
-          <div className={s.heading}>
+          <div data-reveal className={s.heading}>
             <h2>
               Based in Dubai. <span>Built for what&apos;s next.</span>
             </h2>

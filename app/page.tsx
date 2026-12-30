@@ -5,6 +5,7 @@ export const metadata = pageMetadata(
   "Explore connected business software, automation and AI from Dubai for sales, operations and finance in the UAE and beyond.",
   "/",
 );
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -54,30 +55,50 @@ function BrandStory() {
     </section>
   );
 }
-function StrategicCollaboration() {
+function ConnectedEcosystem() {
   return (
-    <section className="wrap partner section" id="collaboration">
+    <section className="wrap partner section" id="collaboration" data-reveal>
       <SectionHeading
-        label="Strategic collaboration"
-        title="Built on innovation. Strengthened by experience."
+        label="One connected ecosystem"
+        title={
+          <>
+            <span>United by vision.</span> <span>Connected by innovation.</span>
+          </>
+        }
       />
       <div>
         <div className="lockup">
           <span className="logo" role="img" aria-label="Cyloo" />
-          <span aria-hidden="true">×</span>Starline Group
+          <span aria-hidden="true">×</span>
+          <span className="starline" role="img" aria-label="Starline Group">
+            <Image
+              src="/brands/starline/starline-logo.png"
+              width={1115}
+              height={314}
+              unoptimized
+              alt=""
+            />
+            <Image
+              src="/brands/starline/starline-logo-white.png"
+              width={1115}
+              height={314}
+              unoptimized
+              alt=""
+            />
+          </span>
         </div>
         <p>
-          Our strategic collaboration brings together Starline Group’s industry
-          experience dating back to 2005 and Cyloo’s focus on software and
-          automation.
+          Cyloo and Starline Group bring technology, industry experience and a
+          shared vision together to build what&apos;s next.
         </p>
         <a
           className="more"
           href="https://starlinetrack.com/"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
+          title="Explore Starline Group’s industry experience since 2005"
         >
-          Explore Starline <ArrowUpRight />
+          Explore Starline Group <ArrowUpRight aria-hidden="true" />
         </a>
       </div>
     </section>
@@ -91,7 +112,7 @@ export default function Home() {
         label="Intelligent business platform"
         title={
           <>
-            Connected intelligence. <em>Smarter business.</em>
+            <span>Connected intelligence.</span> <em>Smarter business.</em>
           </>
         }
         description="Software, automation and AI in one connected ecosystem for sales, operations and finance."
@@ -149,7 +170,7 @@ export default function Home() {
         <IndustryExplorer />
       </section>
       <BrandStory />
-      <StrategicCollaboration />
+      <ConnectedEcosystem />
       <ConversionSection />
     </>
   );

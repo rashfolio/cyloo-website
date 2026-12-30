@@ -3,7 +3,7 @@ import { emails, office, profiles } from "@/lib/contact";
 import { OfficePhones } from "./office-phones";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, Sun, Moon, X } from "lucide-react";
 import { Button } from "./ui/button";
 import {
@@ -25,13 +25,19 @@ function Logo() {
   return <span className="logo" role="img" aria-label="Cyloo" />;
 }
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const scroll = () =>
-      document
-        .querySelector("header")!
-        .classList.toggle("scrolled", window.scrollY > 12);
     const header = document.querySelector("header")!;
+    const scroll = () =>
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    const wide = matchMedia("(min-width: 851px)");
+    const closeMenu = () => {
+      setOpen(false);
+      header.querySelector("details")!.open = false;
+    };
+    wide.addEventListener("change", closeMenu);
+    window.addEventListener("popstate", closeMenu);
     const closeOutside = (event: Event) => {
       if (!(event.target instanceof Node)) return;
       const menu = header.querySelector("details")!;
@@ -44,13 +50,19 @@ export function Header() {
     window.addEventListener("scroll", scroll, { passive: true });
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     const sync = () => {
-      if (!localStorage.getItem("cyloo-theme"))
-        document.documentElement.dataset.theme = scheme.matches
-          ? "dark"
-          : "light";
+      try {
+        if (localStorage.getItem("cyloo-theme")) return;
+      } catch {
+        /* System preference only */
+      }
+      document.documentElement.dataset.theme = scheme.matches
+        ? "dark"
+        : "light";
     };
     scheme.addEventListener("change", sync);
     return () => {
+      wide.removeEventListener("change", closeMenu);
+      window.removeEventListener("popstate", closeMenu);
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("focusin", closeOutside);
       window.removeEventListener("scroll", scroll);
@@ -62,12 +74,15 @@ export function Header() {
       className="nav"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          setOpen(false);
           const header = e.currentTarget;
-          header.querySelector("details")!.open = false;
-          header
-            .querySelector<HTMLElement>(open ? ".mobile" : "summary")
-            ?.focus();
+          const products = header.querySelector("details")!;
+          if (products.open) {
+            products.open = false;
+            products.querySelector("summary")?.focus();
+          } else if (open) {
+            setOpen(false);
+            header.querySelector<HTMLElement>(".mobile")?.focus();
+          }
         }
       }}
     >
@@ -75,8 +90,12 @@ export function Header() {
         <Link href="/" aria-label="Cyloo home" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <nav aria-label="Main" className={open ? "links open" : "links"}>
-          <details>
+        <nav
+          id="main-links"
+          aria-label="Main"
+          className={open ? "links open" : "links"}
+        >
+          <details data-current={pathname.startsWith("/products/")}>
             <summary>
               Products <ChevronDown size={14} />
             </summary>
@@ -87,6 +106,9 @@ export function Header() {
                   <Link
                     key={p.slug}
                     href={"/products/" + p.slug}
+                    aria-current={
+                      pathname === "/products/" + p.slug ? "page" : undefined
+                    }
                     onClick={(e) => {
                       e.currentTarget.closest("details")!.open = false;
                       setOpen(false);
@@ -106,7 +128,12 @@ export function Header() {
             ["About", "/#about"],
             ["Contact", "/contact"],
           ].map(([n, u]) => (
-            <Link key={n} href={u} onClick={() => setOpen(false)}>
+            <Link
+              aria-current={pathname === u ? "page" : undefined}
+              key={n}
+              href={u}
+              onClick={() => setOpen(false)}
+            >
               {n}
             </Link>
           ))}
@@ -139,8 +166,12 @@ export function Header() {
           <button
             className="mobile iconbtn"
             aria-label="Toggle menu"
+            aria-controls="main-links"
             aria-expanded={open}
             onClick={(e) => {
+              e.currentTarget
+                .closest("header")!
+                .querySelector("details")!.open = false;
               setOpen(!open);
               if (!open) {
                 const summary = e.currentTarget
@@ -157,27 +188,6 @@ export function Header() {
     </header>
   );
 }
-export function Reveal({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 const groups = {
   Products: products.map((p) => [p.name, "/products/" + p.slug]),
   Technology: [
@@ -190,7 +200,7 @@ const groups = {
     ["About Cyloo", "/#about"],
     ["Contact", "/contact"],
     ["Our philosophy", "/#philosophy"],
-    ["Strategic collaboration", "/#collaboration"],
+    ["Our ecosystem", "/#collaboration"],
   ],
   Connect: [
     ["General enquiries", emails.general],
@@ -235,7 +245,7 @@ export function Footer() {
           ))}
         </div>
         <div className="footbottom">
-          <span>In strategic collaboration with Starline Group.</span>
+          <span>Together with Starline Group.</span>
           <nav className="socialLinks" aria-label="Social profiles">
             {profiles.map(({ name, url }) => (
               <a
