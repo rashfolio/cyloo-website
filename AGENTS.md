@@ -19,7 +19,7 @@
 - Do not claim production success based only on a local build or a queued deployment.
 
 ## Cyloo motion and brand system
-- Use the CSS variables in app/motion.css. The motion durations in milliseconds are instant 100, micro 160, standard 240, reveal 360, section 550, hero 750 and step 65. Ambient waves use 12s. Use --ease-incoming and --ease-outgoing for transitions.
+- Use the CSS variables in app/motion.css. The motion durations in milliseconds are instant 100, micro 120, button 180, standard 240, reveal 450, section 650, hero 750 and step 65. Ambient waves use 12s. Use --ease-incoming and --ease-outgoing for transitions.
 - Prefer opacity, translate and small masks. Use data-reveal for one-time entrances and data-ambient for decorative waves. PageMotion handles viewport and document visibility. Keep content visible in server HTML. Keep native scrolling, history, hash targets, accessible focus and reduced-motion fallbacks. Preserve the circuit paths and directional energy animation.
 - Preserve public/brand/cyloo-primary.svg and cyloo-reverse.svg. The approved transparent 1115 × 314 Starline PNGs are public/brands/starline/starline-logo.png for light and starline-logo-white.png for dark. Switch by theme, reserve the same space, and never recolour, crop or distort either mark.
 - Use “One connected ecosystem”, “Our ecosystem” and “Together with Starline Group.” Keep #collaboration and ordinary partnership enquiry categories. Avoid claims of ownership, merger or subsidiary status.
@@ -37,5 +37,7 @@
 
 ## Trust and visual evidence
 - Review docs/trust.md and lib/trust.ts before changing regulatory attribution, geography, customer evidence, provider copy or co-brand assets. Keep evidence private. Require current evidence, exact approved wording and explicit publication status. Logo rights are a separate gate. Use text links by default.
-- Keep Cyloo in the supplier business-system context. Preserve the five successful transmission paths, parallel reporting and separate status-message disclaimer. Keep the world map conceptual with only the confirmed Dubai base. Test animation pause, reduced motion, light and dark logos, all seven module tabs and both onboarding links.
+- Keep Cyloo in the supplier business-system context. Preserve the five successful transmission paths, parallel reporting and separate status-message disclaimer. Keep the globe conceptual with only the confirmed Dubai base. Test animation pause, reduced motion, light and dark logos, all seven module tabs and both onboarding links.
 - Use the existing illustration library and motion tokens. Archive screenshots outside the working tree and verify the published SHA on both Vercel projects.
+- In the regulatory directory keep the three invoicing sources and readable endorsement disclosure. Any TDRA reference belongs only in the separate digital-government context. See docs/trust.md for mark permissions. Verify all four external links and the city-level projection on the globe.
+- In the software row check the entire logo artboard through a loop boundary. Keep the speed, start offset and observer inset consistent. Never apply a gradient to the strip or claim a vendor relationship from a logo.

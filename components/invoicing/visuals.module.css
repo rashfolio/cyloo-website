@@ -220,10 +220,11 @@
 }
 .cable path,
 .diagram > svg path {
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 .cable path:first-child {
-  opacity: 0.45;
+  opacity: 0.72;
 }
 .cable path + path,
 .diagram .packet {
@@ -370,10 +371,10 @@
   color: var(--accent);
 }
 .diagram button small {
-  font-size: 0.67em;
+  font-size: clamp(0.625rem, 2cqw, 0.75rem);
   position: absolute;
-  left: 8%;
-  top: 10%;
+  left: 7%;
+  top: 9%;
   color: #c0ccf6;
 }
 .diagram button:nth-of-type(2),
@@ -657,7 +658,8 @@
   border-radius: 5px;
 }
 .diagram g:nth-child(n + 4) .packet {
-  stroke: #87baff;
+  stroke: #a4d5ff;
+  stroke-width: 2.8;
 }
 .diagram button {
   background-image: linear-gradient(125deg, #778ffe19, transparent 64%);

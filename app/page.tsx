@@ -166,6 +166,7 @@ export default function Home() {
       </section>
       <TechnologyBentoGrid />
       <IntegrationMarquee />
+      <GlobalPresence />
       <section className="wrap section" id="industries">
         <SectionHeading
           label="03 / Industries"
@@ -175,7 +176,6 @@ export default function Home() {
         <IndustryExplorer />
       </section>
       <BrandStory />
-      <GlobalPresence />
       <ConnectedEcosystem />
       <GettingStarted />
       <Questions />

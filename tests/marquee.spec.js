@@ -39,3 +39,42 @@ for (const width of [390, 768, 1440]) {
     await expect(strip.getByRole("img", { name: "IFS" })).toBeInViewport();
   });
 }
+test("Logo artboards enter intact without a gradient mask", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const strip = page.getByRole("group", { name: "Business software logos" });
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 840 });
+    await strip.scrollIntoViewIfNeeded();
+    await strip.focus();
+    await expect(strip).toHaveCSS("mask-image", "none");
+    await strip
+      .locator("img")
+      .evaluateAll((images) => Promise.all(images.map((i) => i.decode())));
+    for (const ms of [0, 1800, 3700, 5600, 11200]) {
+      await strip.locator("div").evaluate((track, time) => {
+        track.getAnimations()[0].currentTime = time;
+      }, ms);
+      await expect
+        .poll(() =>
+          strip.evaluate((viewport, time) => {
+            const frame = viewport.getBoundingClientRect();
+            const visible = [...viewport.querySelectorAll("img")].filter(
+              (i) => Number(getComputedStyle(i.parentElement).opacity) > 0,
+            );
+            const intact = visible.every((i) => {
+              const r = i.getBoundingClientRect();
+              return r.left >= frame.left - 0.1 && r.right <= frame.right + 0.1;
+            });
+            return (
+              intact &&
+              visible.length > 0 &&
+              (time !== 0 || visible.some((i) => i.src.endsWith("/sap.png")))
+            );
+          }, ms),
+        )
+        .toBe(true);
+    }
+  }
+});

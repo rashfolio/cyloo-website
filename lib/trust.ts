@@ -66,11 +66,18 @@ export const resources: Claim[] = [
     "peppol",
     "Peppol",
     "resource",
-    "Electronic exchange framework",
+    "International electronic exchange framework",
     sources.framework,
   ),
-  { ...withheld, claimId: "tdra", displayLabel: "TDRA", claimType: "resource" },
 ];
+// A digital-government reading link only. Keep out of the invoicing directory.
+export const digitalGovernment = reviewed(
+  "tdra",
+  "TDRA",
+  "resource",
+  "UAE digital government",
+  "https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government",
+);
 export const adoption: Claim = {
   ...withheld,
   claimId: "active-uae-e-invoicing",

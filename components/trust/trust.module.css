@@ -1,5 +1,5 @@
 .framework {
-  padding-block: clamp(44px, 5vw, 78px);
+  padding-block: clamp(52px, 6.5vw, 100px);
 }
 .intro,
 .coverage,
@@ -24,7 +24,7 @@
   line-height: 1.08;
 }
 .framework h2 {
-  max-width: 24ch;
+  max-width: 30ch;
   font-size: clamp(1.85rem, 3vw, 2.8rem);
 }
 .intro p,
@@ -52,7 +52,7 @@
 .directory a {
   position: relative;
   display: grid;
-  gap: 5px;
+  gap: 8px;
   align-content: start;
   padding: 6px 35px 6px 0;
 }
@@ -60,10 +60,47 @@
   border-left: 1px solid var(--line);
   padding-left: clamp(18px, 3vw, 48px);
 }
+.directory .domain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.83rem;
+  margin-bottom: 12px;
+}
+.domain b {
+  font-size: 0.73rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid var(--line);
+  padding-right: 10px;
+}
+.mark {
+  height: 56px;
+  width: 170px;
+  object-fit: contain;
+  background: white;
+}
+.disclosure {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.directory a {
+  border-top: 2px solid transparent;
+  padding-top: 22px;
+}
+.directory {
+  padding-top: 0;
+}
+.directory a:is(:hover, :focus-visible) {
+  border-top-color: var(--accent);
+}
 .directory svg {
   position: absolute;
   right: 7%;
-  top: 11px;
+  top: 24px;
   color: var(--accent);
 }
 .directory strong,
@@ -126,7 +163,7 @@
 }
 .features h3,
 .start h3 {
-  margin: 18px 0 10px;
+  margin: 20px 0 12px;
 }
 .features p,
 .start p {
@@ -139,7 +176,7 @@
 }
 .features a > svg,
 .start li svg {
-  width: clamp(66px, 6vw, 84px);
+  width: clamp(64px, 5.2vw, 72px);
   height: auto;
 }
 .start {
@@ -179,7 +216,7 @@
 }
 .global > div {
   align-items: center;
-  padding-block: clamp(52px, 6vw, 94px);
+  padding-block: clamp(48px, 4vw, 72px);
 }
 .global > div > div {
   grid-column: span 5;
@@ -195,32 +232,50 @@
   display: flex;
   gap: clamp(14px, 2.5vw, 40px);
 }
+.future {
+  white-space: nowrap;
+}
 .global dt {
-  font-size: 1.25rem;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
   font-weight: 500;
 }
 .global figure {
+  align-self: center;
   grid-column: 6/-1;
   position: relative;
 }
-.global figure:before,
 .global figure > svg {
-  display: block;
   width: 100%;
-  aspect-ratio: 720/300;
-}
-.global figure:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #9ab6ff99 1.15px, transparent 1.45px) 0
-    0/4.4px 4.4px;
-  mask: url(/brand/world-land.svg) center/contain no-repeat;
-}
-.global figure > svg {
-  position: relative;
+  max-width: 660px;
+  margin: auto;
+  display: block;
+  aspect-ratio: 600/432;
   fill: none;
-  overflow: visible;
+}
+.digital {
+  margin-top: 32px;
+  font-size: 0.86rem;
+}
+.digital span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.digital a {
+  color: #a5eed9;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.digital svg {
+  flex: none;
+}
+.digital a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .global figure > svg path {
   stroke: #8facff;
@@ -233,11 +288,8 @@
 }
 .global text {
   fill: white;
-  font-size: clamp(16px, 2.8vw, 24px);
+  font-size: 23px;
   font-weight: 500;
-  stroke: #10224a;
-  stroke-width: 6;
-  paint-order: stroke;
 }
 .global figcaption {
   text-align: center;
@@ -259,12 +311,16 @@
     + path {
     animation-play-state: running;
   }
+  .directory a {
+    transition:
+      border-color var(--motion-standard),
+      color var(--motion-micro);
+  }
   .features a > svg,
   .directory svg,
   .coverage svg,
   .features h3 svg,
   .features h3,
-  .directory a,
   .coverage a {
     transition:
       transform var(--motion-standard) var(--ease-incoming),
@@ -354,8 +410,11 @@
   .directory a + a {
     border-top: 1px solid var(--line);
   }
+  .directory .domain {
+    margin-bottom: 0;
+  }
   .directory svg {
-    top: 26px;
+    top: 19px;
   }
   .coverage {
     margin-top: 30px;
@@ -371,7 +430,7 @@
   .features a,
   .start li {
     display: grid;
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 64px 1fr;
     gap: 0 14px;
     padding: 24px 0;
   }
@@ -384,7 +443,7 @@
   }
   .features a > svg,
   .start li svg {
-    width: 56px;
+    width: 64px;
   }
   .features h3,
   .start h3 {
@@ -408,20 +467,10 @@
   .start .intro > div + div {
     flex-wrap: wrap;
   }
-  .global figure:before {
-    background-size: 3px 3px;
-    background-image: radial-gradient(circle, #a9bcff99 0.8px, transparent 1px);
-  }
   .global figure > svg {
-    width: 110%;
-    margin-left: -5%;
-  }
-  .global figure:before {
-    width: 110%;
-    left: -5%;
-  }
-  .global text {
-    font-size: 31px;
+    width: 115%;
+    max-width: none;
+    margin-inline: -7.5%;
   }
   .global dd {
     font-size: 0.76rem;
@@ -431,6 +480,7 @@
   }
   .global figcaption {
     font-size: 0.8rem;
+    padding-inline: 8px 54px;
   }
 }
 
@@ -481,7 +531,7 @@
   }
   .directory svg {
     right: 5px;
-    top: 7px;
+    top: 24px;
   }
 }
 @media (max-width: 700px) {
@@ -491,10 +541,13 @@
   .start .intro :global(.more) {
     min-height: 44px;
   }
-  .coverage a {
-    padding-right: 4px;
+  .coverage > div + div {
+    margin-right: max(0px, calc(68px - 5vw));
+  }
+  .coverage svg {
+    display: none;
   }
   .global h2 {
-    max-width: 16ch;
+    max-width: 17ch;
   }
 }

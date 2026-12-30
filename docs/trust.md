@@ -36,3 +36,14 @@ No evidence authorising Cyloo to publish direct government approval, ASP status,
 The Wafeq reference foregrounds direct accreditation. Cyloo explains provider roles near the invoice and links to primary sources instead. Stripe and Linear informed the short task-based sequence. SAP and Microsoft informed the placement of evidence beside business needs. Zoho informed cross-product discovery. No benchmark assets or claims are reused.
 
 Keep the approved two-line UAE headline. Integrate resource links and use cases into a single band. Replace the prior three benefit sketches with six navigable illustrations. Use the three-step introduction on the homepage and retain the detailed implementation checklist on the guide. Keep the landing page focused on planning.
+
+## Institutional identity review, 30 December 2026
+
+The following are research references only. No files were imported or hotlinked. Keep the name, role, official link and non-endorsement statement until the applicable permission is documented.
+
+- Ministry of Finance — [media kit](https://mof.gov.ae/en/media-center/media-kit/) and [horizontal identity](https://mof.gov.ae/wp-content/uploads/2025/09/UAE_MOF_brandmark_Horizontal_CMYK_E-1-scaled.jpg). The [copyright notice](https://mof.gov.ae/en/copyright/) provides no confirmed permission for this commercial placement.
+- Federal Tax Authority — [standalone identity](https://tax.gov.ae/en/images/header/logo-fta.webp), [terms §9.2](https://tax.gov.ae/en/content/terms.conditions.aspx). Require written consent. The separate 478 × 150 transparent local WebP reads “Accredited by Federal Tax Authority”.
+- OpenPeppol — [official site](https://peppol.org/) and [identity](https://peppol.org/wp-content/uploads/2022/03/1-Digital-Peppol-StraplineBelow-SingleColour.png). No commercial permission established. Reference interoperability only.
+- TDRA — [identity](https://tdra.gov.ae/Assets/images/TDRA-final-logo.svg) and [copyright](https://tdra.gov.ae/en/Pages/Copyright). No approval for reproduction. Link only to [digital government](https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government) outside the invoicing references.
+
+The current public/brand/globe.svg uses the public-domain Natural Earth land source above with an orthographic projection centred at 40° E, 16° N. The marker uses [Dubai city coordinates](https://ungegn.un.org/dashboard/cities/details?id=1893), 55.28° E, 25.252222° N. The product total comes from the catalogue. No office or adoption counts are implied.

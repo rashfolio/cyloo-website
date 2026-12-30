@@ -1,9 +1,10 @@
 :root {
   --motion-instant: 100ms;
-  --motion-micro: 160ms;
+  --motion-micro: 120ms;
+  --motion-button: 180ms;
   --motion-standard: 240ms;
-  --motion-reveal: 360ms;
-  --motion-section: 550ms;
+  --motion-reveal: 450ms;
+  --motion-section: 650ms;
   --motion-hero: 750ms;
   --motion-ambient: 12s;
   --motion-step: 65ms;
@@ -191,9 +192,9 @@
   }
   .cy-action {
     transition:
-      translate var(--motion-micro) var(--ease-incoming),
-      background-color var(--motion-micro),
-      border-color var(--motion-micro);
+      translate var(--motion-button) var(--ease-incoming),
+      background-color var(--motion-button),
+      border-color var(--motion-button);
   }
   .footgrid a:not(.footerIdentity a) {
     transition:

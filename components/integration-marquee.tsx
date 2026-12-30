@@ -35,6 +35,24 @@ export function IntegrationMarquee() {
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
+  // Transition a complete artboard before its ink can touch the clipping edge.
+  // The 8px inset covers the 120ms exit at 35px/s, even with a late frame.
+  useEffect(() => {
+    const root = strip.current;
+    if (!root || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          entry.target.toggleAttribute(
+            "data-edge",
+            entry.intersectionRatio < 0.999,
+          );
+      },
+      { root, rootMargin: "0px -8px", threshold: 0.999 },
+    );
+    root.querySelectorAll("li").forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
   return (
     <section
       className={`wrap ${styles.section}`}

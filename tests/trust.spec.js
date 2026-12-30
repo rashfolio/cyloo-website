@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const {
   resources,
+  digitalGovernment,
   pending,
   adoption,
   adoptionTitle,
@@ -14,7 +15,8 @@ test("Evidence, approval and exact claim are independent release conditions", ()
     expect(publishable({ ...claim, publishEnabled: true })).toBe(false);
   expect(publishable(provider)).toBe(true);
   expect(allowedLogo(starline)).toMatch(/starline-logo.png$/);
-  for (const r of resources) expect(allowedLogo(r)).toBeNull();
+  for (const r of [...resources, digitalGovernment])
+    expect(allowedLogo(r)).toBeNull();
   const sample = {
     ...adoption,
     verifiedValue: 17,
@@ -52,8 +54,21 @@ test("Institutional references are text only and customer claims stay unpublishe
         .evaluateAll((items) => items.map((a) => a.hostname)),
     ).toEqual(["mof.gov.ae", "tax.gov.ae", "peppol.org"]);
     await expect(page.locator("main")).not.toContainText(
-      /5,?000\+|TDRA|accredited by federal|government approved|peppol certified/i,
+      /5,?000\+|TDRA (registration|approval|approved|accredited)|accredited by federal|government approved|peppol certified/i,
     );
+    await expect(directory).not.toContainText(/TDRA/);
+    await expect(directory).toContainText("do not imply endorsement");
+    const digitalLinks = page.locator('main a[href*="tdra.gov.ae"]');
+    await expect(digitalLinks).toHaveCount(route === "/" ? 1 : 0);
+    if (route === "/") {
+      await expect(page.locator("#global-presence aside a")).toHaveAttribute(
+        "href",
+        digitalGovernment.evidenceReference,
+      );
+      await expect(page.locator("#global-presence dt").nth(1)).toHaveText(
+        String(await page.locator(".product").count()),
+      );
+    }
     const diagram = page.locator("#invoice-data-flow");
     await expect(
       diagram.getByRole("button", { name: /Cyloo.*Supplier/ }),
