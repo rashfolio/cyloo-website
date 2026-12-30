@@ -200,7 +200,7 @@ summary,
   padding-block: 6px;
 }
 .links {
-  gap: clamp(14px,2.3vw,36px);
+  gap: clamp(14px, 2.3vw, 36px);
 }
 summary {
   gap: 6px;
@@ -1247,4 +1247,61 @@ footer .wrap {
 }
 html {
   scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
+/* Shared catalogue and navigation rhythm */
+@media (min-width: 851px) {
+  .catalog .product:first-child {
+    grid-column: span 7;
+  }
+  .catalog .product:nth-child(2) {
+    grid-column: span 5;
+  }
+  .links > a {
+    padding-block: 12px;
+  }
+  .navinner .iconbtn:not(.mobile) {
+    border: 1px solid var(--line);
+    width: 40px;
+    height: 40px;
+  }
+  .navinner .bg-brand {
+    padding-inline: 22px;
+    letter-spacing: -0.01em;
+  }
+}
+@media (min-width: 851px) and (max-width: 950px) {
+  .navinner .bg-brand {
+    padding-inline: 10px;
+  }
+  .navinner .logo {
+    width: 95px;
+  }
+  .links {
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 850px) and (min-width: 621px) {
+  .catalog .product:first-child {
+    grid-column: span 12;
+  }
+  .catalog .product:last-child {
+    grid-column: span 6;
+  }
+}
+footer h2 {
+  letter-spacing: -0.012em;
+}
+.footgrid a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.whatsapp {
+  box-shadow:
+    0 6px 16px #09284921,
+    0 1px 3px #09284920;
+}
+.contact .heading h2 {
+  letter-spacing: -0.045em;
 }

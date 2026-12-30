@@ -123,7 +123,11 @@ test("Workflow stories, enquiry, navigation and discovery", async ({
   await page.getByText("Talk to our team").click();
   await expect(page).toHaveURL("/contact");
   await page.goBack();
-  await page.locator(".product").first().click();
+  await expect(page.locator(".product").first()).toHaveAttribute(
+    "href",
+    "/products/e-invoicing",
+  );
+  await page.locator('.product[href="/products/crm"]').click();
   await expect(page).toHaveURL("/products/crm");
   await page.goBack();
   await expect(page.locator(".product")).toHaveCount(5);

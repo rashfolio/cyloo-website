@@ -8,19 +8,25 @@ import {
   dateLabel,
   sources,
 } from "@/lib/uae-e-invoicing-regulations";
-import { InvoicePreview } from "./tools";
+import {
+  InvoicePreview,
+  NextDate,
+  Comparison,
+  Corners,
+  BenefitArt,
+} from "./visuals";
 import s from "./invoice.module.css";
 
 export function Flagship({ guide = false }: { guide?: boolean }) {
   return (
-    <div className={s.flagship}>
+    <div className={s.flagship} data-guide={guide}>
       {!guide && (
         <a
           className={s.strip}
           href="#implementation-timeline"
           id="regulatory-announcement"
         >
-          UAE E-Invoicing{" "}
+          UAE E-Invoicing <NextDate />
           <span>
             View implementation timeline <ArrowRight size={15} />
           </span>
@@ -46,7 +52,7 @@ export function Flagship({ guide = false }: { guide?: boolean }) {
         }
         showcase={
           <>
-            <InvoicePreview />
+            <InvoicePreview guide={guide} />
             <p className={s.trust}>
               Built for UAE businesses. Connected through accredited service
               provider infrastructure.
@@ -70,8 +76,8 @@ export function Flagship({ guide = false }: { guide?: boolean }) {
 }
 export function Education({ guide = false }: { guide?: boolean }) {
   return (
-    <section id="why-e-invoicing" className="soft">
-      <div className={"wrap section " + s.split}>
+    <section id="why-e-invoicing" className={"soft section " + s.education}>
+      <div className={"wrap " + s.split}>
         <div>
           <span className="eyebrow">Structured exchange</span>
           <h2>
@@ -99,28 +105,16 @@ export function Education({ guide = false }: { guide?: boolean }) {
             </Link>
           )}
         </div>
-        <div className={s.compare} data-reveal>
-          <div>
-            <small>PDF by email</small>
-            <h3>A document to read</h3>
-            <p>
-              A person can read the total. A PDF alone does not meet UAE
-              structured exchange requirements.
-            </p>
-          </div>
-          <div>
-            <small>Structured invoice</small>
-            <h3>Data systems can use</h3>
-            <code>
-              &lt;PayableAmount currencyID=&quot;AED&quot;&gt;
-              <br />
-              　1050.00
-              <br />
-              &lt;/PayableAmount&gt;
-            </code>
-            <small>Illustrative field • XML excerpt</small>
-          </div>
+        <div>
+          <h3>One invoice, two formats.</h3>
+          <p>
+            A PDF alone does not meet UAE structured exchange requirements.
+            Select a field to see its machine-readable equivalent.
+          </p>
         </div>
+      </div>
+      <div className="wrap">
+        <Comparison />
       </div>
     </section>
   );
@@ -147,46 +141,7 @@ export function NetworkFlow() {
             Explore the Ministry’s model <ArrowUpRight size={16} />
           </a>
         </div>
-        <div className={s.network}>
-          <div className={s.diagram} data-flow="">
-            <svg
-              viewBox="0 0 320 300"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              {[
-                "M72 60V112",
-                "M144 142H176",
-                "M248 112V60",
-                "M72 172V193Q72 205 84 205H128Q140 205 140 217V240",
-                "M248 172V193Q248 205 236 205H192Q180 205 180 217V240",
-              ].map((d, i) => (
-                <g key={d}>
-                  <path d={d} />
-                  <path
-                    d={d}
-                    className={s.trace}
-                    pathLength="100"
-                    style={{ animationDelay: [0, -1, -2, -1, -2][i] + "s" }}
-                  />
-                </g>
-              ))}
-            </svg>
-            {[
-              "Supplier",
-              "Supplier ASP",
-              "Buyer ASP",
-              "Buyer",
-              "Tax reporting",
-            ].map((name, i) => (
-              <span key={name}>
-                <small>C{1 + i}</small>
-                {name}
-              </span>
-            ))}
-          </div>
-          <small>Successful exchange · Status messages omitted</small>
-        </div>
+        <Corners />
       </div>
     </section>
   );
@@ -213,15 +168,15 @@ export function Benefits({ guide = false }: { guide?: boolean }) {
       ]
     : [
         [
-          "Less rekeying",
+          "Less manual work.",
           "Reuse invoice data across finance and operations to reduce manual entry and transcription errors.",
         ],
         [
-          "Clearer handoffs",
+          "Clearer financial operations.",
           "Give sales and finance a shared document reference for reviews, follow-ups and corrections.",
         ],
         [
-          "Room to grow",
+          "Built to scale.",
           "Standardise how teams check records and prepare for changes to reporting requirements.",
         ],
       ];
@@ -231,8 +186,9 @@ export function Benefits({ guide = false }: { guide?: boolean }) {
         {guide ? "From first review to go-live." : "Built for better business."}
       </h2>
       <div>
-        {items.map(([title, text]) => (
+        {items.map(([title, text], index) => (
           <div key={title}>
+            {!guide && <BenefitArt index={index} />}
             <h3>{title}</h3>
             <p>{text}</p>
           </div>

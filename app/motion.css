@@ -1,13 +1,14 @@
 :root {
   --motion-instant: 100ms;
-  --motion-micro: 180ms;
-  --motion-standard: 260ms;
-  --motion-reveal: 450ms;
-  --motion-section: 650ms;
-  --motion-hero: 850ms;
+  --motion-micro: 160ms;
+  --motion-standard: 240ms;
+  --motion-reveal: 360ms;
+  --motion-section: 550ms;
+  --motion-hero: 750ms;
   --motion-ambient: 12s;
-  --motion-step: 70ms;
+  --motion-step: 65ms;
   --ease-incoming: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-outgoing: cubic-bezier(0.4, 0, 1, 1);
 }
 @keyframes lift-in {

@@ -93,6 +93,7 @@ function ProductCard({ p }: { p: Product }) {
     </Link>
   );
 }
+const productOrder = ["e-invoicing", "crm", "erp", "pos", "property"];
 export function ProductEcosystemGrid() {
   return (
     <section id="products" className="wrap section">
@@ -102,9 +103,14 @@ export function ProductEcosystemGrid() {
         description="Connected business software designed around the way modern organisations operate."
       />
       <div className="catalog">
-        {products.map((p) => (
-          <ProductCard key={p.slug} p={p} />
-        ))}
+        {[...products]
+          .sort(
+            (a, b) =>
+              productOrder.indexOf(a.slug) - productOrder.indexOf(b.slug),
+          )
+          .map((p) => (
+            <ProductCard key={p.slug} p={p} />
+          ))}
       </div>
     </section>
   );

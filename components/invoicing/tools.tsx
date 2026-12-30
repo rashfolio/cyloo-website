@@ -5,11 +5,23 @@ import {
   Check,
   ChevronDown,
   FileText,
-  Braces,
-  Network,
+  Landmark,
+  TrendingUp,
+  ShoppingCart,
+  Boxes,
+  ChartColumn,
+  ChartPie,
+  Pause,
+  Play,
+  CalendarDays,
+  ShieldCheck,
+  ClipboardCheck,
+  ListChecks,
+  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  dubaiStart,
   category,
   phases,
   dateLabel,
@@ -21,74 +33,6 @@ import {
   type Phase,
 } from "@/lib/uae-e-invoicing-regulations";
 import s from "./invoice.module.css";
-
-export function InvoicePreview() {
-  const [view, setView] = useState(0);
-  const steps = [
-    [FileText, "Prepare", "Start with an invoice from your finance system."],
-    [Braces, "Structure", "Match each value to a machine-readable field."],
-    [Network, "Exchange", "Your provider checks the data before exchange."],
-  ] as const;
-  return (
-    <div className={s.preview}>
-      <div className={s.sheet}>
-        <div className={s.row}>
-          <span className="logo" role="img" aria-label="Cyloo" />
-          <small>Illustrative invoice</small>
-        </div>
-        <div className={s.total}>
-          <small>Amount due</small>
-          <strong>AED 1,050.00</strong>
-        </div>
-        <div key={view} className={s.values}>
-          {[
-            ["Invoice number", "ID", "INV-001"],
-            ["Net amount", "TaxExclusiveAmount", "1,000.00"],
-            ["VAT · 5%", "TaxAmount", "50.00"],
-            ["Currency", "DocumentCurrencyCode", "AED"],
-          ].map(([label, field, value]) => (
-            <div className={s.row} key={field}>
-              <span>{view === 1 ? <code>{field}</code> : label}</span>
-              <span>
-                {view === 2 && <Check aria-hidden size={15} />}
-                {value}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className={s.rail} data-flow="">
-        <small>Explore the invoice flow</small>
-        {steps.map(([Icon, title, copy], i) => (
-          <button
-            type="button"
-            aria-pressed={view === i}
-            onClick={() => setView(i)}
-            key={title}
-          >
-            {view === i && (
-              <svg
-                key={i}
-                className={s.progress}
-                viewBox="0 0 100 2"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path className={s.trace} d="M0 1H100" pathLength="100" />
-              </svg>
-            )}
-            <Icon size={21} />
-            <span>
-              {title}
-              <small>{copy}</small>
-            </span>
-          </button>
-        ))}
-        <p className={s.mobileTip}>{steps[view][2]}</p>
-      </div>
-    </div>
-  );
-}
 
 function Clock({ group }: { group: string }) {
   const [now, setNow] = useState<number>();
@@ -154,42 +98,61 @@ function Clock({ group }: { group: string }) {
         {time <= now ? "Due today" : "Until the start of the date in Dubai"}
       </div>
       <button className={s.pause} onClick={() => pause(!paused)}>
+        {paused ? <Play size={14} /> : <Pause size={14} />}
         {paused ? "Resume live countdown" : "Pause countdown"}
       </button>
     </div>
   );
 }
 export function Schedule({ children }: { children?: React.ReactNode }) {
+  const [today, setToday] = useState<number>();
+  useEffect(() => {
+    const sync = () => setToday(Date.now());
+    sync();
+    const id = setInterval(sync, 60000);
+    return () => clearInterval(id);
+  }, []);
+  function state(day: string) {
+    if (today === undefined) return "Published";
+    const delta = today - dubaiStart(day);
+    return delta < 0 ? "Upcoming" : delta < 86400000 ? "Today" : "Date reached";
+  }
   const [group, setGroup] = useState("");
   return (
     <>
-      <section id="countdown" className={s.navy}>
+      <section id="countdown" className={s.navy + " " + s.countdown}>
         <div className={"wrap " + s.split}>
           <div>
             <h2>The countdown to E‑Invoicing has begun.</h2>
             <label htmlFor="business-phase">
               Find your implementation timeline
             </label>
-            <select
-              id="business-phase"
-              value={group}
-              onChange={(e) => setGroup(e.target.value)}
-            >
-              <option value="">Next published milestone</option>
-              {phases.map((p) => (
-                <option key={p.phaseId} value={p.phaseId}>
-                  {category(p)}
-                </option>
-              ))}
-              <option value="unsure">Unsure or B2C only</option>
-            </select>
+            <div className={s.selector}>
+              <CalendarDays size={18} />
+              <select
+                id="business-phase"
+                value={group}
+                onChange={(e) => setGroup(e.target.value)}
+              >
+                <option value="">Next published milestone</option>
+                {phases.map((p) => (
+                  <option key={p.phaseId} value={p.phaseId}>
+                    {category(p)}
+                  </option>
+                ))}
+                <option value="unsure">Unsure or B2C only</option>
+              </select>
+              <ChevronDown size={17} />
+            </div>
           </div>
-          <Clock key={group} group={group} />
+          <div className={s.clock}>
+            <Clock key={group} group={group} />
+          </div>
         </div>
       </section>
       {children}
       <section
-        className={"wrap section " + s.split}
+        className={"wrap section " + s.roadmap}
         id="implementation-timeline"
       >
         <div>
@@ -219,11 +182,19 @@ export function Schedule({ children }: { children?: React.ReactNode }) {
                 {category(p)}
                 <ChevronDown size={16} />
               </strong>
-              <span>
+              <span
+                data-past={state(p.aspAppointmentDeadline) === "Date reached"}
+              >
                 Appoint an ASP<b>{dateLabel(p.aspAppointmentDeadline)}</b>
+                <small>{state(p.aspAppointmentDeadline)}</small>
               </span>
-              <span>
+              <span
+                data-past={
+                  state(p.mandatoryImplementationDate) === "Date reached"
+                }
+              >
                 Implement by<b>{dateLabel(p.mandatoryImplementationDate)}</b>
+                <small>{state(p.mandatoryImplementationDate)}</small>
               </span>
               {group === p.phaseId && (
                 <small>
@@ -364,20 +335,58 @@ export function Readiness() {
             Up to six questions, no contact details. Your answers stay on this
             page.
           </p>
-        </div>
-        <div ref={box} tabIndex={-1} aria-live="polite">
-          {step === -1 ? (
+          {step === -1 && (
             <Button onClick={() => go(0)}>
               Check your readiness <ArrowRight size={16} />
             </Button>
+          )}
+        </div>
+        <div
+          ref={box}
+          className={s.assessment}
+          tabIndex={-1}
+          aria-live="polite"
+        >
+          {step === -1 ? (
+            <>
+              <small>Assessment preview</small>
+              <h3>Your preparation plan</h3>
+              {[
+                ["Organisation and revenue", "Identify a potential phase"],
+                [
+                  "Sales and invoicing systems",
+                  "Review your transaction types",
+                ],
+                ["Provider and preparation", "Get suggested next steps"],
+              ].map(([label, desc], i) => {
+                const Icon = [ShieldCheck, ClipboardCheck, ListChecks][i];
+                return (
+                  <div className={s.plan} key={label}>
+                    <Icon />
+                    <div>
+                      {label}
+                      <small>{desc}</small>
+                    </div>
+                  </div>
+                );
+              })}
+            </>
           ) : (
             <>
               {question ? (
                 <>
                   <small>
-                    Question {step + 1} of {questions.length}
+                    Question {step + 1 - Number(answers[0] === 1 && step > 1)}{" "}
+                    of {questions.length - Number(answers[0] === 1 && step > 0)}
                   </small>
-                  <h3>{question[0]}</h3>
+                  <div className={s.steps} aria-hidden="true">
+                    {questions.map((q, i) =>
+                      answers[0] === 1 && i === 1 && step > 0 ? null : (
+                        <span key={q[0]} data-done={i <= step} />
+                      ),
+                    )}
+                  </div>
+                  <h3 key={step}>{question[0]}</h3>
                   {question[1].map((choice, i) => (
                     <button
                       key={choice}
@@ -412,6 +421,7 @@ export function Readiness() {
                     );
                   }}
                 >
+                  <ArrowLeft size={16} />
                   {question ? "Back" : "Start again"}
                 </button>
               </div>
@@ -425,58 +435,93 @@ export function Readiness() {
 
 const modules = [
   [
+    FileText,
     "Electronic invoicing",
     "Prepare a document for review",
-    "Invoice",
-    "Finance review",
-    "Document tracking",
+    "Invoice register",
+    "Amount · AED",
+    [
+      ["INV-001", "Checked", "1,050.00"],
+      ["INV-002", "In review", "825.00"],
+      ["INV-003", "Draft", "630.00"],
+    ],
   ],
   [
+    Landmark,
     "Accounting and finance",
     "Trace an open balance back to its invoice",
-    "Invoice",
-    "Receivables",
-    "Payment",
+    "Account",
+    "Balance · AED",
+    [
+      ["Receivables", "Open", "1,050.00"],
+      ["Payables", "Due", "620.00"],
+      ["Cash and bank", "Available", "2,410.00"],
+    ],
   ],
   [
+    TrendingUp,
     "Sales management",
     "Follow a sale from the first quote",
-    "Quotation",
-    "Order",
-    "Sales invoice",
+    "Sales record",
+    "Reference",
+    [
+      ["Quotation", "Approved", "QT-001"],
+      ["Order", "Fulfilled", "SO-001"],
+      ["Sales invoice", "Issued", "INV-001"],
+    ],
   ],
   [
+    ShoppingCart,
     "Purchase management",
     "Match a supplier bill to the original order",
-    "Order",
-    "Receipt",
-    "Purchase invoice",
+    "Purchase record",
+    "Units",
+    [
+      ["Purchase order", "Approved", "120"],
+      ["Goods receipt", "Received", "120"],
+      ["Supplier bill", "Matched", "120"],
+    ],
   ],
   [
+    Boxes,
     "Inventory management",
     "Check quantities before billing",
-    "Item",
-    "Stock ledger",
-    "Delivery",
+    "Item 042 · Location",
+    "Units",
+    [
+      ["Warehouse A", "On hand", "180"],
+      ["In transit", "Transfer", "30"],
+      ["Warehouse B", "On hand", "65"],
+    ],
   ],
   [
+    ChartColumn,
     "Financial reporting",
     "Review the effect of an invoice at month end",
-    "Register",
-    "Ledger",
     "Statement",
+    "Amount · AED",
+    [
+      ["Net sales", "Credit", "1,000.00"],
+      ["VAT payable", "Credit", "50.00"],
+      ["Receivables", "Debit", "1,050.00"],
+    ],
   ],
   [
+    ChartPie,
     "Business intelligence",
     "Investigate overdue balances",
-    "Due date",
     "Ageing",
-    "Follow-up",
+    "Amount · AED",
+    [
+      ["Current", "Open", "1,050.00"],
+      ["1–30 days", "Overdue", "630.00"],
+      ["31–60 days", "Overdue", "315.00"],
+    ],
   ],
-];
+] as const;
 export function Showcase() {
   const [active, select] = useState(0);
-  const [, title, ...steps] = modules[active];
+  const [ModuleIcon, name, title, record, measure, rows] = modules[active];
   return (
     <section id="product-platform" className={"wrap section " + s.platform}>
       <h2>
@@ -488,7 +533,7 @@ export function Showcase() {
           aria-label="Connected finance workflows"
           aria-orientation="vertical"
         >
-          {modules.map(([name], i) => (
+          {modules.map(([Icon, name], i) => (
             <button
               role="tab"
               aria-selected={active === i}
@@ -512,8 +557,9 @@ export function Showcase() {
                 document.getElementById("module-" + next)?.focus();
               }}
             >
+              <Icon size={20} />
               {name}
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </button>
           ))}
         </div>
@@ -523,16 +569,53 @@ export function Showcase() {
           tabIndex={0}
           aria-labelledby={"module-" + active}
         >
-          <small>Illustrative workflow</small>
-          <h3>{title}</h3>
-          <ol key={active}>
-            {steps.map((step, i) => (
-              <li key={step}>
-                <span>0{i + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
+          <div className={s.windowBar}>
+            <ModuleIcon size={18} />
+            {name}
+            <small>Illustrative data</small>
+          </div>
+          <div key={active} className={s.ledger}>
+            <h3>{title}</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>{record}</th>
+                  <th>Status</th>
+                  <th>{measure}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(([item, status, value]) => (
+                  <tr key={item}>
+                    <td>{item}</td>
+                    <td>
+                      <span>{status}</span>
+                    </td>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {active === 2 || active === 3 ? (
+              <div className={s.pipeline}>
+                {rows.map(([item, , val]) => (
+                  <span key={item}>
+                    <Check size={16} />
+                    {active === 2 ? val : item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className={s.bars} aria-hidden="true">
+                {rows.map(([item, , value]) => (
+                  <span
+                    key={item}
+                    style={{ flexGrow: Number(value.replace(",", "")) }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
           <p>
             Explore this workflow with our team. Module availability and
             integration depend on your setup.

@@ -1,0 +1,5 @@
+# Visual review · 30 December 2026
+
+Baseline 5da5b90, Chrome desktop and mobile, both themes. The existing waves compete with the numbers. The sample invoice and its three text rows do not show where the data goes. Successive split layouts give the PDF comparison, dates and benefits the same weight. Modules change labels without demonstrating work. The readiness entry has no preview. Diagram boxes lack role differentiation. On mobile the feature lists and sparse panels lengthen the path to the CTA.
+
+Use one sample invoice across the hero, mapping and ledger. Combine a light document, Cyloo routing mark, ink data inspector and directional traces. Vary composition through a compact deadline band, broad comparison, dated tracks, interactive workbench, role-based diagram, illustrated outcomes and guided assessment. Keep the established Geist scale, focus handling and exact logo colours (#2f40cf and #3ece90). Keep dates sourced from the shared rules and product examples expressly illustrative. Review narrow screens independently and reserve shortcut clearance.
